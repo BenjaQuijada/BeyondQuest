@@ -1,0 +1,47 @@
+[
+    {
+        "id": 1,
+        "titulo": "Prueba 3",
+        "tipo": "Tareas",
+        "preguntas": [
+            {
+                "id": 1,
+                "titulo": "Pregunta 1",
+                "objetivo": "Crea una función que multiplique por 2",
+                "casos_prueba": [
+                    {
+                        "input": "1",
+                        "output": "2"
+                    },
+                    {
+                        "input": "2",
+                        "output": "4"
+                    },
+                    {
+                        "input": "3",
+                        "output": "6"
+                    }
+                ]
+            },
+            {
+                "id": 2,
+                "titulo": "Pregunta 2",
+                "objetivo": "Crea una función que multiplique por 5",
+                "casos_prueba": [
+                    {
+                        "input": "1",
+                        "output": "5"
+                    },
+                    {
+                        "input": "2",
+                        "output": "10"
+                    },
+                    {
+                        "input": "3",
+                        "output": "15"
+                    }
+                ]
+            }
+        ]
+    }
+]
