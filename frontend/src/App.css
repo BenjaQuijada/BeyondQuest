@@ -1,0 +1,350 @@
+/* App.css - Estilo BQ */
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&family=Inter:wght@400;600;800&display=swap');
+
+:root {
+  --bg-dark: #0d0e15;
+  --bg-panel: #161824;
+  --neon-cyan: #00f0ff;
+  --neon-purple: #bd00ff;
+  --text-main: #e0e2ea;
+  --text-muted: #8b8d98;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  font-family: 'Inter', sans-serif;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+/* Navegación Superior */
+.navegacion-superior {
+  display: flex;
+  align-items: center;
+  padding: 15px 30px;
+  background-color: var(--bg-panel);
+  border-bottom: 2px solid var(--neon-purple);
+  box-shadow: 0 0 15px rgba(189, 0, 255, 0.2);
+}
+
+.logo-clearn {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--neon-cyan);
+  text-shadow: 0 0 10px var(--neon-cyan);
+  margin-right: 40px;
+}
+
+.breadcrumb {
+  flex-grow: 1;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.breadcrumb span {
+  color: var(--text-main);
+  margin: 0 10px;
+}
+
+.iconos-usuario {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.perfil-iniciales {
+  background: linear-gradient(45deg, var(--neon-purple), var(--neon-cyan));
+  color: white;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+}
+
+/* Contenedor Principal */
+.contenedor-principal {
+  display: flex;
+  flex-grow: 1;
+  overflow: hidden;
+}
+
+/* Sidebar (Lista Ejercicios) */
+.lista-ejercicios {
+  width: 250px;
+  background-color: var(--bg-panel);
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 20px 0;
+}
+
+.lista-ejercicios ul {
+  list-style: none;
+}
+
+.lista-ejercicios li {
+  padding: 15px 30px;
+  cursor: pointer;
+  color: var(--text-muted);
+  transition: all 0.3s ease;
+  border-left: 3px solid transparent;
+}
+
+.lista-ejercicios li:hover {
+  color: var(--text-main);
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.lista-ejercicios li.activo {
+  color: var(--neon-cyan);
+  background-color: rgba(0, 240, 255, 0.1);
+  border-left: 3px solid var(--neon-cyan);
+  text-shadow: 0 0 5px rgba(0, 240, 255, 0.5);
+}
+
+/* Espacio de Trabajo */
+.espacio-trabajo {
+  display: flex;
+  flex-grow: 1;
+}
+
+/* Panel Enunciado */
+.panel-enunciado {
+  flex: 1;
+  padding: 40px;
+  overflow-y: auto;
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.panel-enunciado h1 {
+  color: var(--neon-purple);
+  margin-bottom: 20px;
+}
+
+.panel-enunciado h2 {
+  color: var(--neon-cyan);
+  margin-top: 30px;
+  margin-bottom: 15px;
+}
+
+.panel-enunciado p,
+.panel-enunciado ul {
+  line-height: 1.6;
+  font-size: 16px;
+  color: var(--text-main);
+}
+
+.panel-enunciado ul {
+  margin-top: 15px;
+  padding-left: 20px;
+}
+
+/* Panel Editor */
+.panel-editor {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: #090a0f;
+}
+
+.editor-tab {
+  background-color: var(--bg-panel);
+  padding: 10px 20px;
+  font-family: 'Fira Code', monospace;
+  font-size: 14px;
+  color: var(--text-muted);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.caja-codigo {
+  flex-grow: 1;
+  background-color: transparent;
+  color: #00ff66;
+  /* Verde estilo terminal */
+  font-family: 'Fira Code', monospace;
+  font-size: 15px;
+  padding: 20px;
+  border: none;
+  resize: none;
+  outline: none;
+  line-height: 1.5;
+}
+
+/* --- NUEVOS ESTILOS: CURSOS Y DASHBOARD --- */
+.pantalla-centrada {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-grow: 1;
+  padding: 40px;
+}
+
+.titulo-pantalla {
+  font-size: 2.5rem;
+  color: var(--text-main);
+  margin-bottom: 40px;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+}
+
+/* Tarjetas de Cursos */
+.grid-cursos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  width: 100%;
+  max-width: 1000px;
+}
+
+.tarjeta-curso {
+  background-color: var(--bg-panel);
+  border: 1px solid rgba(189, 0, 255, 0.3);
+  border-radius: 12px;
+  padding: 30px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.tarjeta-curso:hover {
+  transform: translateY(-5px);
+  border-color: var(--neon-cyan);
+  box-shadow: 0 5px 20px rgba(0, 240, 255, 0.2);
+}
+
+.tarjeta-curso h2 {
+  color: var(--neon-purple);
+  margin-bottom: 10px;
+}
+
+/* Estructura del Dashboard */
+.dashboard-contenedor {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px;
+  flex-grow: 1;
+  overflow-y: auto;
+}
+
+.header-dashboard {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 20px;
+}
+
+.btn-crear {
+  background: linear-gradient(45deg, var(--neon-purple), var(--neon-cyan));
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.3);
+  transition: transform 0.2s;
+}
+
+.btn-crear:hover {
+  transform: scale(1.05);
+}
+
+/* Secciones del Dashboard (Interrogaciones, Tareas) */
+.seccion-evaluaciones {
+  margin-bottom: 40px;
+  background-color: var(--bg-panel);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.cabecera-seccion {
+  background-color: rgba(255, 255, 255, 0.05);
+  padding: 15px 20px;
+  font-weight: 800;
+  color: var(--text-main);
+  display: flex;
+  justify-content: space-between;
+}
+
+.item-evaluacion {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.item-evaluacion:hover {
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+.item-info h3 {
+  color: var(--neon-cyan);
+  font-size: 1.1rem;
+  margin-bottom: 5px;
+}
+
+.item-info p {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.item-estado {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.badge-estado {
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+
+.estado-enviada {
+  border: 1px solid #eab308;
+  color: #eab308;
+}
+
+.estado-completada {
+  border: 1px solid #22c55e;
+  color: #22c55e;
+}
+
+.estado-pendiente {
+  border: 1px solid #ef4444;
+  color: #ef4444;
+}
+
+.circulo-nota {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  border: 2px solid var(--neon-purple);
+}
