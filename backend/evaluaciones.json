@@ -43,5 +43,24 @@
                 ]
             }
         ]
+    },
+    {
+        "id": 2,
+        "titulo": "1",
+        "tipo": "Interrogaciones",
+        "curso_id": 1777148480252,
+        "preguntas": [
+            {
+                "id": 1,
+                "titulo": "Pregunta 1",
+                "objetivo": "resuelve",
+                "casos_prueba": [
+                    {
+                        "input": "1",
+                        "output": "2"
+                    }
+                ]
+            }
+        ]
     }
 ]

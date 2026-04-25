@@ -1,5 +1,6 @@
 import subprocess
 import datetime
+import time
 from fastapi import APIRouter
 from models import EnvioEjercicio, CodigoGuardar, EnvioPersonalizado
 from database import leer_evaluaciones, leer_codigo_guardado, escribir_codigo_guardado
@@ -21,12 +22,19 @@ def ejecutar_codigo(envio: EnvioEjercicio):
     
     if not pregunta or not pregunta.get("casos_prueba"):
         try:
+            inicio = time.time()
             resultado = subprocess.run(
                 ["python", "-c", envio.codigo], 
                 capture_output=True, text=True, timeout=5
             )
+            fin = time.time()
+            duracion_ms = round((fin - inicio) * 1000, 2)
+            
             if resultado.returncode == 0:
-                return {"status": "completado", "salida": resultado.stdout, "errores": ""}
+                salida = resultado.stdout
+                if not salida:
+                    salida = f"[Ejecutado sin salida en {duracion_ms}ms]"
+                return {"status": "completado", "salida": salida, "errores": ""}
             else:
                 return {"status": "error_codigo", "salida": resultado.stdout, "errores": resultado.stderr}
         except subprocess.TimeoutExpired:
@@ -43,6 +51,7 @@ def ejecutar_codigo(envio: EnvioEjercicio):
         output_esperado = caso.get("output", "").strip()
         
         try:
+            inicio = time.time()
             resultado = subprocess.run(
                 ["python", "-c", envio.codigo],
                 input=input_data,
@@ -50,6 +59,8 @@ def ejecutar_codigo(envio: EnvioEjercicio):
                 text=True,
                 timeout=3
             )
+            fin = time.time()
+            duracion_ms = round((fin - inicio) * 1000, 2)
             
             output_obtenido = resultado.stdout.strip()
             
@@ -57,20 +68,23 @@ def ejecutar_codigo(envio: EnvioEjercicio):
                 resultados_tests.append({
                     "test": idx + 1,
                     "estado": "error",
-                    "error": resultado.stderr.strip()
+                    "error": resultado.stderr.strip(),
+                    "duracion": duracion_ms
                 })
             elif output_obtenido == output_esperado:
                 tests_pasados += 1
                 resultados_tests.append({
                     "test": idx + 1,
-                    "estado": "pasado"
+                    "estado": "pasado",
+                    "duracion": duracion_ms
                 })
             else:
                 resultados_tests.append({
                     "test": idx + 1,
                     "estado": "fallado",
                     "esperado": output_esperado,
-                    "obtenido": output_obtenido
+                    "obtenido": output_obtenido,
+                    "duracion": duracion_ms
                 })
                 
         except subprocess.TimeoutExpired:
@@ -83,8 +97,9 @@ def ejecutar_codigo(envio: EnvioEjercicio):
     
     salida_consola = f"--- RESULTADOS DE EVALUACIÓN ---\nTests Pasados: {tests_pasados}/{len(casos)}\n\n"
     for r in resultados_tests:
+        tiempo = f"({r.get('duracion', 0)}ms)" if 'duracion' in r else ""
         if r["estado"] == "pasado":
-            salida_consola += f"✅ Test {r['test']}: OK\n"
+            salida_consola += f"✅ Test {r['test']}: OK {tiempo}\n"
         elif r["estado"] == "fallado":
             salida_consola += f"❌ Test {r['test']}: Falló\n   Esperado: {r['esperado']}\n   Obtenido: {r['obtenido']}\n"
         elif r["estado"] == "error":
@@ -117,6 +132,9 @@ def guardar_codigo(datos: CodigoGuardar):
         "resultados_tests": datos.resultados_tests
     })
     
+    if len(historial[key]) > 10:
+        historial[key] = historial[key][-10:]
+    
     escribir_codigo_guardado(historial)
     return {"status": "guardado", "mensaje": "Código guardado exitosamente."}
 
@@ -126,10 +144,20 @@ def obtener_codigo_guardado(id_evaluacion: int, id_pregunta: int):
     key = f"{id_evaluacion}-{id_pregunta}"
     return historial.get(key, [])
 
+@router.get("/codigo_guardado/todos")
+def obtener_todos_codigos_guardados():
+    historial = leer_codigo_guardado()
+    res = {}
+    for key, entregas in historial.items():
+        if entregas:
+            res[key] = entregas[-1] # Solo la última entrega
+    return res
+
 @router.post("/ejecutar_personalizado")
 def ejecutar_personalizado(envio: EnvioPersonalizado):
     try:
         input_texto = envio.input_data.replace("\\n", "\n")
+        inicio = time.time()
         resultado = subprocess.run(
             ["python", "-c", envio.codigo],
             input=input_texto,
@@ -137,8 +165,14 @@ def ejecutar_personalizado(envio: EnvioPersonalizado):
             text=True,
             timeout=5
         )
+        fin = time.time()
+        duracion_ms = round((fin - inicio) * 1000, 2)
+        
         if resultado.returncode == 0:
-            return {"status": "completado", "salida": resultado.stdout, "errores": ""}
+            salida = resultado.stdout
+            if not salida:
+                salida = f"[Ejecutado sin salida en {duracion_ms}ms]"
+            return {"status": "completado", "salida": salida, "errores": ""}
         else:
             return {"status": "error_codigo", "salida": resultado.stdout, "errores": resultado.stderr}
     except subprocess.TimeoutExpired:

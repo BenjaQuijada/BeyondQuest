@@ -1,4 +1,4 @@
-from typing import List
+from typing import List, Optional
 from pydantic import BaseModel
 
 class EnvioEjercicio(BaseModel):
@@ -19,6 +19,8 @@ class Pregunta(BaseModel):
 class Evaluacion(BaseModel):
     titulo: str
     tipo: str
+    contenido: Optional[str] = ""
+    curso_id: int = 1
     preguntas: List[Pregunta]
 
 class CodigoGuardar(BaseModel):

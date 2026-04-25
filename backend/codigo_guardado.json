@@ -1,12 +1,203 @@
 {
     "1-1": [
         {
-            "fecha": "2026-04-24 23:16:40",
-            "codigo": "numero = int(input())\r\nresultado = numero * 2\r\nprint(resultado)"
+            "fecha": "2026-04-25 16:53:45",
+            "codigo": "nu",
+            "resultados_tests": [
+                {
+                    "test": 1,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nNameError: name 'nu' is not defined"
+                },
+                {
+                    "test": 2,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nNameError: name 'nu' is not defined"
+                },
+                {
+                    "test": 3,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nNameError: name 'nu' is not defined"
+                }
+            ]
         },
         {
-            "fecha": "2026-04-25 15:46:11",
-            "codigo": "numero = int(input())\r\nresultado = numero * 2\r\nprint(resultado)",
+            "fecha": "2026-04-25 16:54:01",
+            "codigo": "num",
+            "resultados_tests": [
+                {
+                    "test": 1,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nNameError: name 'num' is not defined. Did you mean: 'sum'?"
+                },
+                {
+                    "test": 2,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nNameError: name 'num' is not defined. Did you mean: 'sum'?"
+                },
+                {
+                    "test": 3,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nNameError: name 'num' is not defined. Did you mean: 'sum'?"
+                }
+            ]
+        },
+        {
+            "fecha": "2026-04-25 16:54:16",
+            "codigo": "nume",
+            "resultados_tests": [
+                {
+                    "test": 1,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nNameError: name 'nume' is not defined"
+                },
+                {
+                    "test": 2,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nNameError: name 'nume' is not defined"
+                },
+                {
+                    "test": 3,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nNameError: name 'nume' is not defined"
+                }
+            ]
+        },
+        {
+            "fecha": "2026-04-25 16:54:20",
+            "codigo": "numer",
+            "resultados_tests": [
+                {
+                    "test": 1,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nNameError: name 'numer' is not defined. Did you mean: 'super'?"
+                },
+                {
+                    "test": 2,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nNameError: name 'numer' is not defined. Did you mean: 'super'?"
+                },
+                {
+                    "test": 3,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nNameError: name 'numer' is not defined. Did you mean: 'super'?"
+                }
+            ]
+        },
+        {
+            "fecha": "2026-04-25 16:54:23",
+            "codigo": "numero",
+            "resultados_tests": [
+                {
+                    "test": 1,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nNameError: name 'numero' is not defined"
+                },
+                {
+                    "test": 2,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nNameError: name 'numero' is not defined"
+                },
+                {
+                    "test": 3,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nNameError: name 'numero' is not defined"
+                }
+            ]
+        },
+        {
+            "fecha": "2026-04-25 16:54:29",
+            "codigo": "numero =",
+            "resultados_tests": [
+                {
+                    "test": 1,
+                    "estado": "error",
+                    "error": "File \"<string>\", line 1\n    numero =\n            ^\nSyntaxError: invalid syntax"
+                },
+                {
+                    "test": 2,
+                    "estado": "error",
+                    "error": "File \"<string>\", line 1\n    numero =\n            ^\nSyntaxError: invalid syntax"
+                },
+                {
+                    "test": 3,
+                    "estado": "error",
+                    "error": "File \"<string>\", line 1\n    numero =\n            ^\nSyntaxError: invalid syntax"
+                }
+            ]
+        },
+        {
+            "fecha": "2026-04-25 16:54:42",
+            "codigo": "numero = intput()",
+            "resultados_tests": [
+                {
+                    "test": 1,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nNameError: name 'intput' is not defined. Did you mean: 'input'?"
+                },
+                {
+                    "test": 2,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nNameError: name 'intput' is not defined. Did you mean: 'input'?"
+                },
+                {
+                    "test": 3,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nNameError: name 'intput' is not defined. Did you mean: 'input'?"
+                }
+            ]
+        },
+        {
+            "fecha": "2026-04-25 16:54:47",
+            "codigo": "numero = input()",
+            "resultados_tests": [
+                {
+                    "test": 1,
+                    "estado": "fallado",
+                    "esperado": "2",
+                    "obtenido": ""
+                },
+                {
+                    "test": 2,
+                    "estado": "fallado",
+                    "esperado": "4",
+                    "obtenido": ""
+                },
+                {
+                    "test": 3,
+                    "estado": "fallado",
+                    "esperado": "6",
+                    "obtenido": ""
+                }
+            ]
+        },
+        {
+            "fecha": "2026-04-25 17:41:06",
+            "codigo": "numero = input()\r\nprint(numero * 2)",
+            "resultados_tests": [
+                {
+                    "test": 1,
+                    "estado": "fallado",
+                    "esperado": "2",
+                    "obtenido": "11"
+                },
+                {
+                    "test": 2,
+                    "estado": "fallado",
+                    "esperado": "4",
+                    "obtenido": "22"
+                },
+                {
+                    "test": 3,
+                    "estado": "fallado",
+                    "esperado": "6",
+                    "obtenido": "33"
+                }
+            ]
+        },
+        {
+            "fecha": "2026-04-25 17:41:20",
+            "codigo": "numero = int(input())\r\nprint(numero * 2)",
             "resultados_tests": [
                 {
                     "test": 1,
@@ -56,6 +247,105 @@
                 },
                 {
                     "test": 3,
+                    "estado": "pasado"
+                }
+            ]
+        },
+        {
+            "fecha": "2026-04-25 16:34:22",
+            "codigo": "nume",
+            "resultados_tests": [
+                {
+                    "test": 1,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nNameError: name 'nume' is not defined"
+                },
+                {
+                    "test": 2,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nNameError: name 'nume' is not defined"
+                },
+                {
+                    "test": 3,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nNameError: name 'nume' is not defined"
+                }
+            ]
+        },
+        {
+            "fecha": "2026-04-25 16:34:47",
+            "codigo": "numero = int(input())\r\nprint(numero * 5)",
+            "resultados_tests": [
+                {
+                    "test": 1,
+                    "estado": "pasado"
+                },
+                {
+                    "test": 2,
+                    "estado": "pasado"
+                },
+                {
+                    "test": 3,
+                    "estado": "pasado"
+                }
+            ]
+        },
+        {
+            "fecha": "2026-04-25 17:54:34",
+            "codigo": "numero = int(input())\r\nprint(numero)",
+            "resultados_tests": [
+                {
+                    "test": 1,
+                    "estado": "fallado",
+                    "esperado": "5",
+                    "obtenido": "1",
+                    "duracion": 95.48
+                },
+                {
+                    "test": 2,
+                    "estado": "fallado",
+                    "esperado": "10",
+                    "obtenido": "2",
+                    "duracion": 51.12
+                },
+                {
+                    "test": 3,
+                    "estado": "fallado",
+                    "esperado": "15",
+                    "obtenido": "3",
+                    "duracion": 76.71
+                }
+            ]
+        },
+        {
+            "fecha": "2026-04-25 18:12:43",
+            "codigo": "numero = int(input())\r\nprint(numero * 5)",
+            "resultados_tests": [
+                {
+                    "test": 1,
+                    "estado": "pasado",
+                    "duracion": 74.15
+                },
+                {
+                    "test": 2,
+                    "estado": "pasado",
+                    "duracion": 44.67
+                },
+                {
+                    "test": 3,
+                    "estado": "pasado",
+                    "duracion": 38.8
+                }
+            ]
+        }
+    ],
+    "2-1": [
+        {
+            "fecha": "2026-04-25 16:22:06",
+            "codigo": "print(1+1)",
+            "resultados_tests": [
+                {
+                    "test": 1,
                     "estado": "pasado"
                 }
             ]

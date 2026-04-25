@@ -32,6 +32,8 @@ def crear_evaluacion(evaluacion: Evaluacion):
         "id": nuevo_id,
         "titulo": evaluacion.titulo,
         "tipo": evaluacion.tipo,
+        "contenido": evaluacion.contenido,
+        "curso_id": evaluacion.curso_id,
         "preguntas": preguntas_con_id
     }
     
@@ -56,9 +58,22 @@ def editar_evaluacion(eval_id: int, evaluacion: Evaluacion):
             
             evaluaciones[i]["titulo"] = evaluacion.titulo
             evaluaciones[i]["tipo"] = evaluacion.tipo
+            evaluaciones[i]["contenido"] = evaluacion.contenido
+            evaluaciones[i]["curso_id"] = evaluacion.curso_id
             evaluaciones[i]["preguntas"] = preguntas_con_id
             
             guardar_evaluaciones(evaluaciones)
             return {"status": "editado", "evaluacion": evaluaciones[i]}
             
     return {"status": "error", "mensaje": "Evaluación no encontrada"}
+
+@router.delete("/{eval_id}")
+def eliminar_evaluacion(eval_id: int):
+    evaluaciones = leer_evaluaciones()
+    nuevas_evaluaciones = [e for e in evaluaciones if e["id"] != eval_id]
+    
+    if len(nuevas_evaluaciones) == len(evaluaciones):
+        return {"status": "error", "mensaje": "Evaluación no encontrada"}
+        
+    guardar_evaluaciones(nuevas_evaluaciones)
+    return {"status": "eliminado", "mensaje": "Evaluación eliminada exitosamente"}

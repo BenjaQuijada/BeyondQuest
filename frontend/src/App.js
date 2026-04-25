@@ -10,6 +10,7 @@ function App() {
   const [evaluacionEditandoId, setEvaluacionEditandoId] = useState(null);
   const [titulo, setTitulo] = useState('');
   const [tipo, setTipo] = useState('Tareas');
+  const [contenidoEvaluacion, setContenidoEvaluacion] = useState('');
   const [preguntas, setPreguntas] = useState([
     { titulo: 'Pregunta 1', objetivo: '', casos_prueba: [{ input: '', output: '' }] }
   ]);
@@ -17,26 +18,13 @@ function App() {
   const [evaluaciones, setEvaluaciones] = useState([]);
   const tiposDisponibles = ["Interrogaciones", "Tareas", "Sets", "Actividades", "Compilados"];
 
-  const cargarEvaluaciones = async () => {
-    try {
-      const respuesta = await fetch("http://127.0.0.1:8000/evaluaciones");
-      if (respuesta.ok) {
-        const datos = await respuesta.json();
-        setEvaluaciones(datos);
-      }
-    } catch (error) {
-      console.error("Error cargando evaluaciones:", error);
-    }
-  };
 
-  useEffect(() => {
-    cargarEvaluaciones();
-  }, []);
 
   const abrirModalCrear = () => {
     setEvaluacionEditandoId(null);
     setTitulo('');
     setTipo('Tareas');
+    setContenidoEvaluacion('');
     setPreguntas([{ titulo: 'Pregunta 1', objetivo: '', casos_prueba: [{ input: '', output: '' }] }]);
     setModalAbierto(true);
   };
@@ -45,6 +33,7 @@ function App() {
     setEvaluacionEditandoId(evaluacion.id);
     setTitulo(evaluacion.titulo);
     setTipo(evaluacion.tipo || 'Tareas');
+    setContenidoEvaluacion(evaluacion.contenido || '');
     setPreguntas(evaluacion.preguntas || []);
     setModalAbierto(true);
   };
@@ -59,9 +48,22 @@ function App() {
     setPreguntas(nuevas);
   };
 
-  const agregarCasoPrueba = (pIndex) => {
+  const agregarCasoPrueba = (preguntaIndex) => {
     const nuevas = [...preguntas];
-    nuevas[pIndex].casos_prueba.push({ input: '', output: '' });
+    nuevas[preguntaIndex].casos_prueba.push({ input: "", output: "" });
+    setPreguntas(nuevas);
+  };
+
+  const eliminarCasoPrueba = (preguntaIndex, casoIndex) => {
+    const nuevas = [...preguntas];
+    nuevas[preguntaIndex].casos_prueba.splice(casoIndex, 1);
+    setPreguntas(nuevas);
+  };
+
+  const eliminarPregunta = (preguntaIndex) => {
+    if(!window.confirm("¿Seguro que deseas eliminar esta pregunta?")) return;
+    const nuevas = [...preguntas];
+    nuevas.splice(preguntaIndex, 1);
     setPreguntas(nuevas);
   };
 
@@ -84,6 +86,8 @@ function App() {
         body: JSON.stringify({
           titulo: titulo,
           tipo: tipo,
+          contenido: contenidoEvaluacion,
+          curso_id: cursoActivo ? cursoActivo.id : 1,
           preguntas: preguntas
         })
       });
@@ -106,10 +110,60 @@ function App() {
   const [ejecutando, setEjecutando] = useState(false);
   const [pantallaCompleta, setPantallaCompleta] = useState(false);
 
+  const [cursos, setCursos] = useState(() => {
+    const guardados = localStorage.getItem('clearn_cursos');
+    if (guardados) return JSON.parse(guardados);
+    return [
+      { id: 1, nombre: 'Programación Avanzada', sigla: 'IIC2233' }
+    ];
+  });
+  const [cursoActivo, setCursoActivo] = useState(null);
+
+  useEffect(() => {
+    localStorage.setItem('clearn_cursos', JSON.stringify(cursos));
+  }, [cursos]);
+
+  const [modalCursoAbierto, setModalCursoAbierto] = useState(false);
+  const [cursoEditando, setCursoEditando] = useState(null);
+
+  const abrirModalEditarCurso = (e, curso) => {
+    e.stopPropagation();
+    setCursoEditando(curso);
+    setModalCursoAbierto(true);
+  };
+
+  const eliminarCurso = (id) => {
+    if(window.confirm("¿Seguro que deseas eliminar este curso? Se borrará de tu vista local.")) {
+      setCursos(cursos.filter(c => c.id !== id));
+      if (cursoActivo && cursoActivo.id === id) {
+        setCursoActivo(null);
+      }
+      setModalCursoAbierto(false);
+    }
+  };
+
+  const eliminarEvaluacion = async (id) => {
+    if(!window.confirm("¿Seguro que deseas eliminar esta evaluación permanentemente?")) return;
+    try {
+      const resp = await fetch(`http://127.0.0.1:8000/evaluaciones/${id}`, { method: 'DELETE' });
+      if(resp.ok) {
+        cargarEvaluaciones();
+        setModalAbierto(false);
+      } else {
+        alert("Error al eliminar la evaluación");
+      }
+    } catch (e) {
+      alert("Error de conexión al eliminar");
+    }
+  };
+
+  const [codigoUltimoGuardado, setCodigoUltimoGuardado] = useState({});
+
   const sesionKey = `${evaluacionActivaId}-${preguntaActivaId}`;
   const codigoActual = sesiones[sesionKey]?.codigo ?? 'print("¡Hola BQ! Escribe tu código aquí...")';
   const consolaActual = sesiones[sesionKey]?.consola ?? 'Esperando ejecución...';
   const resultadosActuales = sesiones[sesionKey]?.resultados_tests ?? [];
+  const codigoSinCambios = codigoUltimoGuardado[sesionKey] !== undefined && codigoActual === codigoUltimoGuardado[sesionKey];
 
   const [pestanaActiva, setPestanaActiva] = useState('instrucciones');
   const [testSeleccionado, setTestSeleccionado] = useState(0);
@@ -117,6 +171,49 @@ function App() {
   const [historialCodigos, setHistorialCodigos] = useState([]);
   const [inputPersonalizado, setInputPersonalizado] = useState("");
   const [ejecutandoPersonalizado, setEjecutandoPersonalizado] = useState(false);
+
+  const cargarEvaluaciones = async () => {
+    try {
+      const respuesta = await fetch("http://127.0.0.1:8000/evaluaciones");
+      if (respuesta.ok) {
+        const datos = await respuesta.json();
+        setEvaluaciones(datos);
+      }
+      
+      const respTodos = await fetch("http://127.0.0.1:8000/codigo_guardado/todos");
+      if (respTodos.ok) {
+        const todosHistorial = await respTodos.json();
+        
+        setSesiones(prev => {
+          const nuevasSesiones = { ...prev };
+          Object.keys(todosHistorial).forEach(key => {
+            if (!nuevasSesiones[key] || nuevasSesiones[key].codigo === 'print("¡Hola BQ! Escribe tu código aquí...")') {
+               nuevasSesiones[key] = {
+                 codigo: todosHistorial[key].codigo,
+                 resultados_tests: todosHistorial[key].resultados_tests || [],
+                 consola: 'Esperando ejecución...'
+               };
+            }
+          });
+          return nuevasSesiones;
+        });
+        
+        setCodigoUltimoGuardado(prev => {
+          const nuevosUltimos = { ...prev };
+          Object.keys(todosHistorial).forEach(key => {
+            nuevosUltimos[key] = todosHistorial[key].codigo;
+          });
+          return nuevosUltimos;
+        });
+      }
+    } catch (error) {
+      console.error("Error cargando evaluaciones o historial:", error);
+    }
+  };
+
+  useEffect(() => {
+    cargarEvaluaciones();
+  }, []);
 
   const cargarHistorial = async () => {
     try {
@@ -132,7 +229,7 @@ function App() {
   };
 
   useEffect(() => {
-    if (preguntaActivaId === 'revisar') return;
+    if (preguntaActivaId === 'revisar' || preguntaActivaId === 'contenidos') return;
     
     const fetchLatestCode = async () => {
       try {
@@ -141,6 +238,11 @@ function App() {
           const datos = await resp.json();
           if (datos && datos.length > 0) {
             const ultimoGuardado = datos[datos.length - 1];
+            
+            setCodigoUltimoGuardado(prev => ({
+              ...prev,
+              [`${evaluacionActivaId}-${preguntaActivaId}`]: ultimoGuardado.codigo
+            }));
             
             setSesiones(prev => {
               const key = `${evaluacionActivaId}-${preguntaActivaId}`;
@@ -245,9 +347,11 @@ function App() {
         if (datos.resultados_tests) {
           actualizarSesion('resultados_tests', datos.resultados_tests);
           guardarCodigoBackend(codigoActual, datos.resultados_tests, true);
+          setCodigoUltimoGuardado(prev => ({...prev, [sesionKey]: codigoActual}));
           setPestanaActiva('comparacion'); // Switch to comparison tab automatically
         } else {
           guardarCodigoBackend(codigoActual, [], true);
+          setCodigoUltimoGuardado(prev => ({...prev, [sesionKey]: codigoActual}));
         }
       } else {
         actualizarSesion('consola', `Error del servidor:\n${datos.mensaje}`);
@@ -261,16 +365,80 @@ function App() {
 
   const renderPantallaCursos = () => (
     <div className="pantalla-centrada">
-      <h1 className="titulo-pantalla">Tus Cursos</h1>
-      <div className="grid-cursos">
-        <div className="tarjeta-curso" onClick={() => setVistaActual('dashboard')}>
-          <h2>Programación Avanzada</h2>
-          <p>Sigla: IIC2233</p>
-          <div style={{ marginTop: '20px', color: 'var(--neon-cyan)', fontSize: '0.9rem' }}>
-            Acceder al curso ➔
+      <div style={{ textAlign: 'center', marginBottom: '50px', marginTop: '-20px' }}>
+        <h1 style={{ fontSize: '4.5rem', fontWeight: '800', color: 'var(--neon-cyan)', textShadow: '0 0 25px rgba(0, 240, 255, 0.5)', letterSpacing: '2px', margin: '0' }}>
+          BeyondQuest
+        </h1>
+        <p style={{ color: 'var(--text-muted)', fontSize: '1.2rem', marginTop: '10px' }}>Plataforma de Aprendizaje Avanzado</p>
+      </div>
+      
+      <div style={{ width: '100%', maxWidth: '1000px', display: 'flex', justifyContent: 'flex-start', marginBottom: '20px' }}>
+        <h2 style={{ color: 'var(--text-main)', fontSize: '1.8rem', borderBottom: '2px solid rgba(255,255,255,0.1)', paddingBottom: '10px', width: '100%', textAlign: 'left' }}>
+          Mis Cursos
+        </h2>
+      </div>
+      
+      <div className="grid-cursos" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(250px, 1fr))', gap: '20px', width: '100%', maxWidth: '1000px' }}>
+        {cursos.map(c => (
+          <div key={c.id} className="tarjeta-curso" onClick={() => { setCursoActivo(c); setVistaActual('dashboard'); }} style={{ position: 'relative' }}>
+            <button 
+              onClick={(e) => abrirModalEditarCurso(e, c)} 
+              style={{ position: 'absolute', top: '10px', right: '10px', background: 'rgba(255, 255, 255, 0.1)', color: 'white', border: 'none', borderRadius: '5px', width: '30px', height: '30px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+              title="Editar curso"
+            >
+              ✎
+            </button>
+            <h2>{c.nombre}</h2>
+            <p>Sigla: {c.sigla}</p>
+            <div style={{ marginTop: '20px', color: 'var(--neon-cyan)', fontSize: '0.9rem' }}>
+              Acceder al curso ➔
+            </div>
           </div>
+        ))}
+        
+        <div className="tarjeta-curso" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', border: '1px dashed var(--text-muted)', background: 'transparent' }} onClick={() => {
+          const nombre = prompt("Nombre del nuevo curso:");
+          if (!nombre) return;
+          const sigla = prompt("Sigla del curso (ej: IIC1103):");
+          setCursos([...cursos, { id: Date.now(), nombre, sigla: sigla || '' }]);
+        }}>
+          <h1 style={{ color: 'var(--text-muted)', margin: 0, fontSize: '3rem' }}>+</h1>
+          <p style={{ color: 'var(--text-muted)' }}>Crear nuevo curso</p>
         </div>
       </div>
+
+      {modalCursoAbierto && cursoEditando && (
+        <div className="modal-overlay" onClick={() => setModalCursoAbierto(false)}>
+          <div className="modal-contenido" style={{ maxWidth: '400px' }} onClick={e => e.stopPropagation()}>
+            <div className="modal-header">
+              <h2>Editar Curso</h2>
+              <button className="btn-cerrar" onClick={() => setModalCursoAbierto(false)}>✕</button>
+            </div>
+            <div className="modal-body">
+               <div className="form-group">
+                 <label>Nombre del curso</label>
+                 <input className="input-neon" value={cursoEditando.nombre} onChange={e => setCursoEditando({...cursoEditando, nombre: e.target.value})} />
+               </div>
+               <div className="form-group">
+                 <label>Sigla</label>
+                 <input className="input-neon" value={cursoEditando.sigla} onChange={e => setCursoEditando({...cursoEditando, sigla: e.target.value})} />
+               </div>
+            </div>
+            <div className="modal-footer" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+               <button onClick={() => eliminarCurso(cursoEditando.id)} style={{ background: 'transparent', border: '1px solid #e74c3c', color: '#e74c3c', padding: '8px 15px', borderRadius: '5px', cursor: 'pointer', fontWeight: 'bold' }}>
+                 🗑 Eliminar Curso
+               </button>
+               <div style={{ display: 'flex', gap: '10px' }}>
+                 <button className="btn-secundario" onClick={() => setModalCursoAbierto(false)}>Cancelar</button>
+                 <button className="btn-crear" onClick={() => {
+                   setCursos(cursos.map(c => c.id === cursoEditando.id ? cursoEditando : c));
+                   setModalCursoAbierto(false);
+                 }}>Guardar</button>
+               </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 
@@ -302,7 +470,7 @@ function App() {
   const renderPantallaDashboard = () => (
     <div className="dashboard-contenedor">
       <div className="header-dashboard">
-        <h1 className="titulo-pantalla" style={{ marginBottom: 0 }}>Evaluaciones</h1>
+        <h1 className="titulo-pantalla" style={{ marginBottom: 0 }}>Evaluaciones - {cursoActivo ? cursoActivo.nombre : 'Programación Avanzada'}</h1>
         <button className="btn-crear" onClick={abrirModalCrear}>+ Crear Evaluación</button>
       </div>
 
@@ -313,7 +481,7 @@ function App() {
       )}
 
       {tiposDisponibles.map(t => {
-        const evalsDeTipo = evaluaciones.filter(e => e.tipo === t);
+        const evalsDeTipo = evaluaciones.filter(e => e.tipo === t && (e.curso_id === (cursoActivo ? cursoActivo.id : 1) || (!e.curso_id && (cursoActivo ? cursoActivo.id === 1 : true))));
         if (evalsDeTipo.length === 0) return null;
         
         return (
@@ -328,7 +496,7 @@ function App() {
                 <div key={item.id} className="item-evaluacion" style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
                   <div onClick={() => {
                     setEvaluacionActivaId(item.id);
-                    setPreguntaActivaId(item.preguntas?.[0]?.id || 1);
+                    setPreguntaActivaId('contenidos');
                     setVistaActual('editor');
                   }} style={{flexGrow: 1, display: 'flex', alignItems: 'center', gap: '20px'}}>
                     
@@ -357,12 +525,14 @@ function App() {
                       <p>ID: {item.id} | {item.preguntas?.length || 0} Preguntas</p>
                     </div>
                   </div>
-                  <button 
-                    onClick={(e) => { e.stopPropagation(); abrirModalEditar(item); }} 
-                    style={{background: 'var(--neon-purple)', color: 'white', border: 'none', padding: '8px 15px', borderRadius: '5px', cursor: 'pointer', fontWeight: 'bold'}}
-                  >
-                    ✎ Editar
-                  </button>
+                  <div style={{ display: 'flex', gap: '10px' }}>
+                    <button 
+                      onClick={(e) => { e.stopPropagation(); abrirModalEditar(item); }} 
+                      style={{background: 'var(--neon-purple)', color: 'white', border: 'none', padding: '8px 15px', borderRadius: '5px', cursor: 'pointer', fontWeight: 'bold'}}
+                    >
+                      ✎ Editar
+                    </button>
+                  </div>
                 </div>
               );
             })}
@@ -400,6 +570,21 @@ function App() {
               </button>
             </div>
             <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
+              <li
+                onClick={() => setPreguntaActivaId('contenidos')}
+                style={{
+                  padding: '15px 20px',
+                  cursor: 'pointer',
+                  background: preguntaActivaId === 'contenidos' ? 'rgba(0, 240, 255, 0.1)' : 'transparent',
+                  borderLeft: preguntaActivaId === 'contenidos' ? '4px solid var(--neon-cyan)' : '4px solid transparent',
+                  color: preguntaActivaId === 'contenidos' ? 'white' : 'var(--text-muted)',
+                  transition: 'all 0.2s',
+                  marginBottom: '10px',
+                  borderBottom: '1px solid #333'
+                }}
+              >
+                📖 Contenidos
+              </li>
               {evaluacionActual.preguntas?.map((p, index) => (
                 <li 
                   key={p.id}
@@ -442,7 +627,14 @@ function App() {
           width: pantallaCompleta ? '100vw' : '100%', height: pantallaCompleta ? '100vh' : '100%',
           zIndex: pantallaCompleta ? 9999 : 1, background: 'var(--bg-color)'
         }}>
-          {preguntaActivaId === 'revisar' ? (
+          {preguntaActivaId === 'contenidos' ? (
+            <div style={{ flexGrow: 1, padding: '40px', overflowY: 'auto', backgroundColor: 'var(--bg-dark)' }}>
+              <h1 style={{ color: 'var(--text-main)', marginBottom: '30px' }}>Contenidos y Material de Apoyo</h1>
+              <div style={{ background: 'var(--bg-panel)', borderRadius: '10px', padding: '30px', border: '1px solid #333', whiteSpace: 'pre-wrap', lineHeight: '1.6', fontSize: '1.1rem', color: 'var(--text-main)' }}>
+                {evaluacionActual.contenido || "No hay contenidos adicionales para esta evaluación."}
+              </div>
+            </div>
+          ) : preguntaActivaId === 'revisar' ? (
             <div style={{ flexGrow: 1, padding: '40px', overflowY: 'auto', backgroundColor: 'var(--bg-dark)' }}>
               <h1 style={{ color: 'var(--text-main)', marginBottom: '30px' }}>Resumen de Evaluación: {evaluacionActual.titulo}</h1>
               
@@ -460,7 +652,14 @@ function App() {
                   return (
                     <div key={p.id} style={{ background: 'var(--bg-panel)', borderRadius: '10px', padding: '20px', border: '1px solid #333' }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '15px' }}>
-                        <h3 style={{ margin: 0, color: 'var(--text-main)' }}>{idx + 1}. {p.titulo}</h3>
+                        <div>
+                          <h3 style={{ margin: 0, color: 'var(--text-main)' }}>{idx + 1}. {p.titulo}</h3>
+                          {resultados.length > 0 && (
+                            <span style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>
+                              Tiempo prom: {Math.round(resultados.reduce((acc, r) => acc + (r.duracion || 0), 0) / resultados.length)}ms
+                            </span>
+                          )}
+                        </div>
                         <div style={{ display: 'flex', gap: '15px', alignItems: 'center' }}>
                           <button 
                             onClick={() => setPreguntaActivaId(p.id)}
@@ -514,7 +713,7 @@ function App() {
                 <div className="acciones-derechas">
                   <button onClick={guardarCodigoBackend} className="btn-accion" title="Guardar Código"><Save size={20}/></button>
                   <button onClick={cargarHistorial} className="btn-accion" title="Cargar Historial"><FolderOpen size={20}/></button>
-                  <button onClick={manejarEjecucion} disabled={ejecutando} className="btn-play" title="Ejecutar Evaluador">
+                  <button onClick={manejarEjecucion} disabled={ejecutando || codigoSinCambios} className="btn-play" title="Ejecutar Evaluador" style={codigoSinCambios ? { opacity: 0.5, cursor: 'not-allowed', filter: 'grayscale(100%)' } : {}}>
                     <Play size={20}/>
                   </button>
                 </div>
@@ -621,7 +820,12 @@ function App() {
                           return (
                             <div>
                               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
-                                <h3 style={{ margin: 0, color: 'var(--text-main)' }}>Test Case Público # {idx + 1}</h3>
+                                <div>
+                                  <h3 style={{ margin: 0, color: 'var(--text-main)' }}>Test Case Público # {idx + 1}</h3>
+                                  {res && res.duracion !== undefined && (
+                                    <span style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>Tiempo de ejecución: {res.duracion}ms</span>
+                                  )}
+                                </div>
                                 <div style={{ padding: '8px 15px', borderRadius: '5px', background: headerBg, color: headerColor, fontWeight: 'bold' }}>
                                   {headerText}
                                 </div>
@@ -750,14 +954,13 @@ function App() {
   return (
     <div className="app-container">
       <header className="navegacion-superior">
-        <div className="logo-clearn" onClick={() => setVistaActual('cursos')} style={{ cursor: 'pointer' }}>BQ</div>
+        <div className="logo-clearn" onClick={() => setVistaActual('cursos')} style={{ cursor: 'pointer', marginRight: '30px' }}>BeyondQuest</div>
         <div className="breadcrumb">
-          <span>Estudiante</span> {vistaActual !== 'cursos' && <> {'>'} <span>Programación Avanzada</span> </>}
+          <span>Estudiante</span> {vistaActual !== 'cursos' && <> {'>'} <span>{cursoActivo ? cursoActivo.nombre : 'Programación Avanzada'}</span> </>}
           {vistaActual === 'editor' && <> {'>'} <span>Resolviendo...</span> </>}
         </div>
-        <div className="iconos-usuario">
-          <div className="icono-perfil" />
-          <div className="perfil-iniciales">BE</div>
+        <div className="iconos-usuario" style={{ display: 'flex', alignItems: 'center', gap: '0' }}>
+          <div className="logo-clearn" style={{ cursor: 'default', fontSize: '1.5rem', padding: '0', margin: '0' }}>BQ</div>
         </div>
       </header>
 
@@ -793,6 +996,17 @@ function App() {
                 </div>
               </div>
               
+              <div className="form-group" style={{ marginTop: '20px' }}>
+                <label>Contenidos (Material de apoyo)</label>
+                <textarea 
+                  className="textarea-neon" 
+                  rows="4" 
+                  placeholder="Escribe aquí las definiciones, fórmulas, o cualquier material de estudio útil para esta evaluación..."
+                  value={contenidoEvaluacion} 
+                  onChange={(e) => setContenidoEvaluacion(e.target.value)}
+                ></textarea>
+              </div>
+              
               <hr style={{ borderColor: '#333', margin: '30px 0' }}/>
               
               <div className="preguntas-section">
@@ -800,8 +1014,13 @@ function App() {
                 
                 {preguntas.map((pregunta, pIndex) => (
                   <div key={pIndex} style={{ background: 'rgba(255,255,255,0.02)', padding: '20px', borderRadius: '10px', marginBottom: '20px', border: '1px solid #333' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '15px' }}>
+                      <label style={{ margin: 0, fontWeight: 'bold', color: 'var(--text-main)' }}>Pregunta {pIndex + 1}</label>
+                      <button onClick={() => eliminarPregunta(pIndex)} style={{ background: 'transparent', border: 'none', color: '#e74c3c', cursor: 'pointer', fontWeight: 'bold' }}>🗑 Eliminar Pregunta</button>
+                    </div>
+                    
                     <div className="form-group">
-                      <label>Título de la Pregunta {pIndex + 1}</label>
+                      <label>Título</label>
                       <input type="text" className="input-neon" value={pregunta.titulo} onChange={(e) => actualizarPregunta(pIndex, 'titulo', e.target.value)} />
                     </div>
                     
@@ -813,13 +1032,14 @@ function App() {
                     <div className="casos-prueba-section" style={{ marginTop: '15px', background: 'rgba(0,0,0,0.3)', padding: '15px', borderRadius: '5px' }}>
                       <h4 style={{marginBottom: '10px', color: '#8b8d98'}}>Casos de Prueba</h4>
                       {pregunta.casos_prueba.map((caso, cIndex) => (
-                        <div key={cIndex} className="caso-prueba-row" style={{ display: 'flex', gap: '10px' }}>
-                          <div className="form-group" style={{ flex: 1 }}>
+                        <div key={cIndex} className="caso-prueba-row" style={{ display: 'flex', gap: '10px', alignItems: 'center', marginBottom: '10px' }}>
+                          <div className="form-group" style={{ flex: 1, margin: 0 }}>
                             <input type="text" className="input-neon" placeholder="Input" value={caso.input} onChange={(e) => actualizarCasoPrueba(pIndex, cIndex, 'input', e.target.value)} />
                           </div>
-                          <div className="form-group" style={{ flex: 1 }}>
+                          <div className="form-group" style={{ flex: 1, margin: 0 }}>
                             <input type="text" className="input-neon" placeholder="Output Esperado" value={caso.output} onChange={(e) => actualizarCasoPrueba(pIndex, cIndex, 'output', e.target.value)} />
                           </div>
+                          <button onClick={() => eliminarCasoPrueba(pIndex, cIndex)} style={{ background: 'transparent', border: 'none', color: '#e74c3c', cursor: 'pointer', fontSize: '1.2rem', padding: '0 5px' }} title="Eliminar Caso">✕</button>
                         </div>
                       ))}
                       <button className="btn-secundario" style={{ fontSize: '0.8rem', padding: '5px 10px' }} onClick={() => agregarCasoPrueba(pIndex)}>+ Añadir Caso a esta Pregunta</button>
@@ -831,9 +1051,21 @@ function App() {
               </div>
             </div>
             
-            <div className="modal-footer">
-              <button className="btn-secundario" onClick={() => setModalAbierto(false)}>Cancelar</button>
-              <button className="btn-crear" onClick={guardarEvaluacion}>Guardar Evaluación</button>
+            <div className="modal-footer" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <div>
+                {evaluacionEditandoId && (
+                  <button 
+                    onClick={() => eliminarEvaluacion(evaluacionEditandoId)} 
+                    style={{ background: 'transparent', border: '1px solid #e74c3c', color: '#e74c3c', padding: '8px 15px', borderRadius: '5px', cursor: 'pointer', fontWeight: 'bold' }}
+                  >
+                    🗑 Eliminar Evaluación
+                  </button>
+                )}
+              </div>
+              <div style={{ display: 'flex', gap: '10px' }}>
+                <button className="btn-secundario" onClick={() => setModalAbierto(false)}>Cancelar</button>
+                <button className="btn-crear" onClick={guardarEvaluacion}>Guardar Evaluación</button>
+              </div>
             </div>
           </div>
         </div>
