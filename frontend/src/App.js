@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import Editor from '@monaco-editor/react';
+import { Book, FlaskConical, Code2, PenLine, Save, FolderOpen, Play, Trash2 } from 'lucide-react';
 import './App.css';
 
 function App() {
@@ -108,6 +109,108 @@ function App() {
   const sesionKey = `${evaluacionActivaId}-${preguntaActivaId}`;
   const codigoActual = sesiones[sesionKey]?.codigo ?? 'print("¡Hola BQ! Escribe tu código aquí...")';
   const consolaActual = sesiones[sesionKey]?.consola ?? 'Esperando ejecución...';
+  const resultadosActuales = sesiones[sesionKey]?.resultados_tests ?? [];
+
+  const [pestanaActiva, setPestanaActiva] = useState('instrucciones');
+  const [testSeleccionado, setTestSeleccionado] = useState(0);
+  const [historialAbierto, setHistorialAbierto] = useState(false);
+  const [historialCodigos, setHistorialCodigos] = useState([]);
+  const [inputPersonalizado, setInputPersonalizado] = useState("");
+  const [ejecutandoPersonalizado, setEjecutandoPersonalizado] = useState(false);
+
+  const cargarHistorial = async () => {
+    try {
+      const resp = await fetch(`http://127.0.0.1:8000/codigo_guardado/${evaluacionActivaId}/${preguntaActivaId}`);
+      if (resp.ok) {
+        const datos = await resp.json();
+        setHistorialCodigos(datos);
+        setHistorialAbierto(true);
+      }
+    } catch (e) {
+      console.error(e);
+    }
+  };
+
+  useEffect(() => {
+    if (preguntaActivaId === 'revisar') return;
+    
+    const fetchLatestCode = async () => {
+      try {
+        const resp = await fetch(`http://127.0.0.1:8000/codigo_guardado/${evaluacionActivaId}/${preguntaActivaId}`);
+        if (resp.ok) {
+          const datos = await resp.json();
+          if (datos && datos.length > 0) {
+            const ultimoGuardado = datos[datos.length - 1];
+            
+            setSesiones(prev => {
+              const key = `${evaluacionActivaId}-${preguntaActivaId}`;
+              if (!prev[key] || prev[key].codigo === 'print("¡Hola BQ! Escribe tu código aquí...")') {
+                return {
+                  ...prev,
+                  [key]: {
+                    ...(prev[key] || { consola: 'Esperando ejecución...' }),
+                    codigo: ultimoGuardado.codigo,
+                    resultados_tests: ultimoGuardado.resultados_tests || []
+                  }
+                };
+              }
+              return prev;
+            });
+          }
+        }
+      } catch (e) {
+        console.error(e);
+      }
+    };
+    
+    fetchLatestCode();
+  }, [evaluacionActivaId, preguntaActivaId]);
+
+  const guardarCodigoBackend = async (codigo = codigoActual, resultados = resultadosActuales, silently = false) => {
+    try {
+      const resp = await fetch(`http://127.0.0.1:8000/guardar_codigo`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          id_evaluacion: evaluacionActivaId,
+          id_pregunta: preguntaActivaId,
+          codigo: codigo,
+          resultados_tests: resultados
+        })
+      });
+      if (resp.ok && !silently) {
+        alert("¡Código guardado exitosamente!");
+      }
+    } catch (e) {
+      if (!silently) alert("Error al guardar el código");
+    }
+  };
+
+  const ejecutarCustom = async () => {
+    setEjecutandoPersonalizado(true);
+    actualizarSesion('consola', "Ejecutando caso personalizado...");
+    setPestanaActiva('personalizado'); // Keep tab open
+    try {
+      const resp = await fetch(`http://127.0.0.1:8000/ejecutar_personalizado`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          codigo: codigoActual,
+          input_data: inputPersonalizado
+        })
+      });
+      const datos = await resp.json();
+      if (datos.status === "completado" || datos.status === "error_codigo") {
+        actualizarSesion('consola', "--- SALIDA PERSONALIZADA ---\n" + datos.salida + (datos.errores ? "\nErrores:\n" + datos.errores : ""));
+      } else {
+        actualizarSesion('consola', `Error:\n${datos.mensaje}`);
+      }
+    } catch (e) {
+      actualizarSesion('consola', "Error de conexión");
+    }
+    setEjecutandoPersonalizado(false);
+  };
+
 
   const actualizarSesion = (campo, valor) => {
     setSesiones(prev => ({
@@ -139,6 +242,13 @@ function App() {
 
       if (datos.status === "completado" || datos.status === "error_codigo") {
         actualizarSesion('consola', datos.salida + (datos.errores ? "\nErrores:\n" + datos.errores : ""));
+        if (datos.resultados_tests) {
+          actualizarSesion('resultados_tests', datos.resultados_tests);
+          guardarCodigoBackend(codigoActual, datos.resultados_tests, true);
+          setPestanaActiva('comparacion'); // Switch to comparison tab automatically
+        } else {
+          guardarCodigoBackend(codigoActual, [], true);
+        }
       } else {
         actualizarSesion('consola', `Error del servidor:\n${datos.mensaje}`);
       }
@@ -164,6 +274,31 @@ function App() {
     </div>
   );
 
+  const calcularPorcentajeEvaluacion = (evaluacion) => {
+    let testsTotales = 0;
+    let testsPasados = 0;
+    
+    if (!evaluacion.preguntas || evaluacion.preguntas.length === 0) return null;
+    
+    let tieneTests = false;
+    
+    evaluacion.preguntas.forEach(p => {
+      const casos = p.casos_prueba || [];
+      if (casos.length > 0) {
+        tieneTests = true;
+        testsTotales += casos.length;
+        
+        const key = `${evaluacion.id}-${p.id}`;
+        const resultados = sesiones[key]?.resultados_tests || [];
+        testsPasados += resultados.filter(r => r.estado === 'pasado').length;
+      }
+    });
+    
+    if (!tieneTests || testsTotales === 0) return null;
+    
+    return Math.round((testsPasados / testsTotales) * 100);
+  };
+
   const renderPantallaDashboard = () => (
     <div className="dashboard-contenedor">
       <div className="header-dashboard">
@@ -187,26 +322,50 @@ function App() {
               <span>{t}</span>
               <span>{evalsDeTipo.length}</span>
             </div>
-            {evalsDeTipo.map(item => (
-              <div key={item.id} className="item-evaluacion" style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
-                <div onClick={() => {
-                  setEvaluacionActivaId(item.id);
-                  setPreguntaActivaId(item.preguntas?.[0]?.id || 1);
-                  setVistaActual('editor');
-                }} style={{flexGrow: 1}}>
-                  <div className="item-info">
-                    <h3>{item.titulo}</h3>
-                    <p>ID: {item.id} | {item.preguntas?.length || 0} Preguntas</p>
+            {evalsDeTipo.map(item => {
+              const porcentaje = calcularPorcentajeEvaluacion(item);
+              return (
+                <div key={item.id} className="item-evaluacion" style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
+                  <div onClick={() => {
+                    setEvaluacionActivaId(item.id);
+                    setPreguntaActivaId(item.preguntas?.[0]?.id || 1);
+                    setVistaActual('editor');
+                  }} style={{flexGrow: 1, display: 'flex', alignItems: 'center', gap: '20px'}}>
+                    
+                    {porcentaje !== null && (
+                      <div style={{
+                        width: '50px', height: '50px', borderRadius: '50%', 
+                        display: 'flex', alignItems: 'center', justifyContent: 'center',
+                        background: `conic-gradient(var(--neon-cyan) ${porcentaje}%, transparent 0)`,
+                        border: '2px solid rgba(0, 240, 255, 0.2)',
+                        position: 'relative',
+                        flexShrink: 0
+                      }}>
+                        <div style={{ 
+                          position: 'absolute', width: '40px', height: '40px', 
+                          background: 'var(--bg-panel)', borderRadius: '50%', 
+                          display: 'flex', alignItems: 'center', justifyContent: 'center',
+                          fontWeight: 'bold', color: 'var(--text-main)', fontSize: '0.8rem'
+                        }}>
+                          {porcentaje}%
+                        </div>
+                      </div>
+                    )}
+
+                    <div className="item-info">
+                      <h3>{item.titulo}</h3>
+                      <p>ID: {item.id} | {item.preguntas?.length || 0} Preguntas</p>
+                    </div>
                   </div>
+                  <button 
+                    onClick={(e) => { e.stopPropagation(); abrirModalEditar(item); }} 
+                    style={{background: 'var(--neon-purple)', color: 'white', border: 'none', padding: '8px 15px', borderRadius: '5px', cursor: 'pointer', fontWeight: 'bold'}}
+                  >
+                    ✎ Editar
+                  </button>
                 </div>
-                <button 
-                  onClick={(e) => { e.stopPropagation(); abrirModalEditar(item); }} 
-                  style={{background: 'var(--neon-purple)', color: 'white', border: 'none', padding: '8px 15px', borderRadius: '5px', cursor: 'pointer', fontWeight: 'bold'}}
-                >
-                  ✎ Editar
-                </button>
-              </div>
-            ))}
+              );
+            })}
           </div>
         );
       })}
@@ -257,6 +416,21 @@ function App() {
                   &lt;/&gt; {p.titulo}
                 </li>
               ))}
+              <li
+                onClick={() => setPreguntaActivaId('revisar')}
+                style={{
+                  padding: '15px 20px',
+                  cursor: 'pointer',
+                  background: preguntaActivaId === 'revisar' ? 'rgba(0, 240, 255, 0.1)' : 'transparent',
+                  borderLeft: preguntaActivaId === 'revisar' ? '4px solid var(--neon-cyan)' : '4px solid transparent',
+                  color: preguntaActivaId === 'revisar' ? 'white' : 'var(--text-muted)',
+                  transition: 'all 0.2s',
+                  marginTop: '10px',
+                  borderTop: '1px solid #333'
+                }}
+              >
+                ≡ Revisar
+              </li>
             </ul>
           </aside>
         )}
@@ -265,24 +439,275 @@ function App() {
           display: 'flex', flexGrow: 1, 
           position: pantallaCompleta ? 'fixed' : 'relative',
           top: pantallaCompleta ? 0 : 'auto', left: pantallaCompleta ? 0 : 'auto',
-          width: pantallaCompleta ? '100vw' : 'auto', height: pantallaCompleta ? '100vh' : 'auto',
+          width: pantallaCompleta ? '100vw' : '100%', height: pantallaCompleta ? '100vh' : '100%',
           zIndex: pantallaCompleta ? 9999 : 1, background: 'var(--bg-color)'
         }}>
+          {preguntaActivaId === 'revisar' ? (
+            <div style={{ flexGrow: 1, padding: '40px', overflowY: 'auto', backgroundColor: 'var(--bg-dark)' }}>
+              <h1 style={{ color: 'var(--text-main)', marginBottom: '30px' }}>Resumen de Evaluación: {evaluacionActual.titulo}</h1>
+              
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '20px', maxWidth: '900px' }}>
+                {evaluacionActual.preguntas?.map((p, idx) => {
+                  const key = `${evaluacionActual.id}-${p.id}`;
+                  const resultados = sesiones[key]?.resultados_tests || [];
+                  const totalCasos = p.casos_prueba?.length || 0;
+                  const correctos = resultados.filter(r => r.estado === 'pasado').length;
+                  const fallidos = resultados.filter(r => r.estado === 'fallado').length;
+                  const errores = resultados.filter(r => r.estado === 'error').length;
+                  
+                  const puntajeObtenido = totalCasos > 0 ? Math.round((correctos / totalCasos) * 100) : 0;
+                  
+                  return (
+                    <div key={p.id} style={{ background: 'var(--bg-panel)', borderRadius: '10px', padding: '20px', border: '1px solid #333' }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '15px' }}>
+                        <h3 style={{ margin: 0, color: 'var(--text-main)' }}>{idx + 1}. {p.titulo}</h3>
+                        <div style={{ display: 'flex', gap: '15px', alignItems: 'center' }}>
+                          <button 
+                            onClick={() => setPreguntaActivaId(p.id)}
+                            style={{ background: 'var(--neon-purple)', color: 'white', border: 'none', padding: '8px 15px', borderRadius: '5px', cursor: 'pointer', fontWeight: 'bold' }}
+                          >
+                            👁 Ver respuesta
+                          </button>
+                          <div style={{ padding: '8px 15px', background: 'rgba(255,255,255,0.05)', borderRadius: '5px', fontWeight: 'bold', color: puntajeObtenido === 100 ? '#2ecc71' : (puntajeObtenido > 0 ? '#f1c40f' : 'var(--text-muted)') }}>
+                            Puntaje obtenido: {puntajeObtenido} / 100
+                          </div>
+                        </div>
+                      </div>
+                      
+                      <div style={{ width: '100%', height: '8px', backgroundColor: 'rgba(255,255,255,0.1)', borderRadius: '4px', display: 'flex', overflow: 'hidden' }}>
+                        {totalCasos > 0 && (
+                          <>
+                            <div style={{ width: `${(correctos / totalCasos) * 100}%`, backgroundColor: '#2ecc71' }}></div>
+                            <div style={{ width: `${(fallidos / totalCasos) * 100}%`, backgroundColor: '#e74c3c' }}></div>
+                            <div style={{ width: `${(errores / totalCasos) * 100}%`, backgroundColor: '#f1c40f' }}></div>
+                          </>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+              
+              <div style={{ marginTop: '30px', padding: '20px', background: 'rgba(0, 240, 255, 0.1)', borderRadius: '10px', display: 'inline-block', border: '1px solid var(--neon-cyan)' }}>
+                <h2 style={{ margin: 0, color: 'var(--neon-cyan)' }}>
+                  Puntaje total: {evaluacionActual.preguntas?.reduce((acc, p) => {
+                    const key = `${evaluacionActual.id}-${p.id}`;
+                    const resultados = sesiones[key]?.resultados_tests || [];
+                    const correctos = resultados.filter(r => r.estado === 'pasado').length;
+                    const total = p.casos_prueba?.length || 1;
+                    return acc + (p.casos_prueba?.length > 0 ? Math.round((correctos / total) * 100) : 0);
+                  }, 0)} / {(evaluacionActual.preguntas?.length || 0) * 100}
+                </h2>
+              </div>
+            </div>
+          ) : (
+            <>
           {!pantallaCompleta && (
-            <section className="panel-enunciado" style={{ flex: 1, overflowY: 'auto', padding: '40px' }}>
-              <h1 style={{ color: 'white', borderBottom: '2px solid #333', paddingBottom: '10px' }}>
-                {preguntaActual?.titulo || "Pregunta"}
-              </h1>
-              <h2 style={{ marginTop: '20px', color: 'var(--neon-purple)' }}>Objetivo</h2>
-              <p style={{ whiteSpace: 'pre-wrap', color: 'var(--text-main)', lineHeight: 1.6 }}>
-                {preguntaActual?.objetivo || "Sin objetivo definido."}
-              </p>
+            <section className="panel-izquierdo" style={{ width: '50%', flexBasis: '50%', flexShrink: 0, display: 'flex', flexDirection: 'column', minWidth: 0 }}>
+              <div className="barra-herramientas">
+                <div className="tabs-izquierdos">
+                  <button onClick={() => setPestanaActiva('instrucciones')} className={`btn-tab ${pestanaActiva === 'instrucciones' ? 'activo' : ''}`} title="Instrucciones"><Book size={20}/></button>
+                  <button onClick={() => setPestanaActiva('test_cases')} className={`btn-tab ${pestanaActiva === 'test_cases' ? 'activo' : ''}`} title="Test Cases Públicos"><FlaskConical size={20}/></button>
+                  <button onClick={() => setPestanaActiva('comparacion')} className={`btn-tab ${pestanaActiva === 'comparacion' ? 'activo' : ''}`} title="Comparación de outputs"><Code2 size={20}/></button>
+                  <button onClick={() => setPestanaActiva('personalizado')} className={`btn-tab ${pestanaActiva === 'personalizado' ? 'activo' : ''}`} title="Test Case Personalizado"><PenLine size={20}/></button>
+                </div>
+                <div className="acciones-derechas">
+                  <button onClick={guardarCodigoBackend} className="btn-accion" title="Guardar Código"><Save size={20}/></button>
+                  <button onClick={cargarHistorial} className="btn-accion" title="Cargar Historial"><FolderOpen size={20}/></button>
+                  <button onClick={manejarEjecucion} disabled={ejecutando} className="btn-play" title="Ejecutar Evaluador">
+                    <Play size={20}/>
+                  </button>
+                </div>
+              </div>
+
+              <div className="contenido-pestana">
+                {pestanaActiva === 'instrucciones' && (
+                  <>
+                    <h1>{preguntaActual?.titulo || "Pregunta"}</h1>
+                    <h2>Objetivo</h2>
+                    <p style={{ whiteSpace: 'pre-wrap' }}>{preguntaActual?.objetivo || "Sin objetivo definido."}</p>
+                  </>
+                )}
+
+                {pestanaActiva === 'test_cases' && (
+                  <>
+                    <h2>Test Cases Públicos</h2>
+                    {preguntaActual?.casos_prueba?.map((caso, idx) => (
+                      <div key={idx} className="test-case-item">
+                        <div className="test-case-header">
+                          <span>Público # {idx + 1}</span>
+                        </div>
+                        <div className="test-case-body" style={{flexDirection: 'column'}}>
+                          <div>
+                            <span style={{color: '#8b8d98'}}>Input:</span>
+                            <div className="test-case-box">{caso.input || "(Vacío)"}</div>
+                          </div>
+                          <div>
+                            <span style={{color: '#8b8d98'}}>Output Esperado:</span>
+                            <div className="test-case-box">{caso.output || "(Vacío)"}</div>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                    {(!preguntaActual?.casos_prueba || preguntaActual.casos_prueba.length === 0) && (
+                      <p>Esta pregunta no tiene casos de prueba definidos.</p>
+                    )}
+                  </>
+                )}
+
+                {pestanaActiva === 'comparacion' && (
+                  <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
+                    <div style={{ width: '100%', height: '12px', backgroundColor: 'rgba(255,255,255,0.1)', borderRadius: '6px', display: 'flex', overflow: 'hidden', marginBottom: '20px', flexShrink: 0 }}>
+                      {preguntaActual?.casos_prueba?.length > 0 && (
+                        <>
+                          <div style={{ width: `${(resultadosActuales.filter(r => r.estado === 'pasado').length / preguntaActual.casos_prueba.length) * 100}%`, backgroundColor: '#2ecc71', transition: 'width 0.3s' }}></div>
+                          <div style={{ width: `${(resultadosActuales.filter(r => r.estado === 'fallado').length / preguntaActual.casos_prueba.length) * 100}%`, backgroundColor: '#e74c3c', transition: 'width 0.3s' }}></div>
+                          <div style={{ width: `${(resultadosActuales.filter(r => r.estado === 'error').length / preguntaActual.casos_prueba.length) * 100}%`, backgroundColor: '#f1c40f', transition: 'width 0.3s' }}></div>
+                        </>
+                      )}
+                    </div>
+                    
+                    <div style={{ display: 'flex', gap: '20px', flexGrow: 1, overflow: 'hidden' }}>
+                      {/* Master list */}
+                      <div style={{ width: '80px', display: 'flex', flexDirection: 'column', gap: '10px', overflowY: 'auto', paddingRight: '5px' }}>
+                        {preguntaActual?.casos_prueba?.map((_, idx) => {
+                          const res = resultadosActuales[idx];
+                          let bgColor = 'rgba(255,255,255,0.02)';
+                          let textColor = 'var(--text-muted)';
+                          let borderCol = 'transparent';
+                          let icon = '⚪';
+                          if (res) {
+                            if (res.estado === 'pasado') { bgColor = 'rgba(46, 204, 113, 0.1)'; textColor = '#2ecc71'; borderCol = '#2ecc71'; icon = '✅'; }
+                            else if (res.estado === 'fallado') { bgColor = 'rgba(231, 76, 60, 0.1)'; textColor = '#e74c3c'; borderCol = '#e74c3c'; icon = '❌'; }
+                            else if (res.estado === 'error') { bgColor = 'rgba(241, 196, 15, 0.1)'; textColor = '#f1c40f'; borderCol = '#f1c40f'; icon = '⚠️'; }
+                          }
+                          return (
+                            <button 
+                              key={idx}
+                              onClick={() => setTestSeleccionado(idx)}
+                              style={{
+                                padding: '10px 5px', borderRadius: '8px', border: `1px solid ${testSeleccionado === idx ? borderCol : 'transparent'}`,
+                                background: testSeleccionado === idx ? bgColor : 'rgba(255,255,255,0.02)',
+                                color: textColor, cursor: 'pointer', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '5px',
+                                flexShrink: 0
+                              }}
+                            >
+                              <span>{String(idx + 1).padStart(3, '0')}</span>
+                              <span style={{ fontSize: '0.8rem' }}>{icon}</span>
+                            </button>
+                          )
+                        })}
+                      </div>
+
+                      {/* Detail view */}
+                      <div style={{ flex: 1, overflowY: 'auto', paddingRight: '10px' }}>
+                        {(() => {
+                          const idx = testSeleccionado;
+                          const caso = preguntaActual?.casos_prueba?.[idx];
+                          const res = resultadosActuales[idx];
+                          
+                          if (!caso) return <p style={{ color: 'var(--text-muted)' }}>No hay test seleccionado o la pregunta no tiene casos de prueba.</p>;
+                          
+                          let headerText = "Sin Ejecutar";
+                          let headerColor = "var(--text-muted)";
+                          let headerBg = "rgba(255,255,255,0.05)";
+                          
+                          if (res) {
+                            if (res.estado === 'pasado') { headerText = "Respuesta Correcta"; headerColor = "#2ecc71"; headerBg = "rgba(46, 204, 113, 0.1)"; }
+                            else if (res.estado === 'fallado') { headerText = "Respuesta Incorrecta"; headerColor = "#e74c3c"; headerBg = "rgba(231, 76, 60, 0.1)"; }
+                            else if (res.estado === 'error') { headerText = "Error de Ejecución"; headerColor = "#f1c40f"; headerBg = "rgba(241, 196, 15, 0.1)"; }
+                          }
+
+                          return (
+                            <div>
+                              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
+                                <h3 style={{ margin: 0, color: 'var(--text-main)' }}>Test Case Público # {idx + 1}</h3>
+                                <div style={{ padding: '8px 15px', borderRadius: '5px', background: headerBg, color: headerColor, fontWeight: 'bold' }}>
+                                  {headerText}
+                                </div>
+                              </div>
+                              
+                              <h4 style={{ color: 'var(--text-main)', marginBottom: '10px' }}>Comparación de outputs</h4>
+                              
+                              {res && (res.estado === 'fallado' || res.estado === 'pasado') ? (
+                                <div style={{ display: 'flex', gap: '15px', background: 'rgba(255,255,255,0.02)', padding: '15px', borderRadius: '8px', border: '1px solid #333' }}>
+                                  <div style={{ flex: 1, overflowX: 'auto' }}>
+                                    <span style={{color: '#8b8d98', display: 'block', marginBottom: '10px'}}>Output esperado</span>
+                                    <div className="test-case-box" style={{ background: 'rgba(0,0,0,0.5)', minHeight: '80px' }}>{res.esperado || caso.output}</div>
+                                  </div>
+                                  <div style={{ flex: 1, overflowX: 'auto' }}>
+                                    <span style={{color: '#8b8d98', display: 'block', marginBottom: '10px'}}>Tu output</span>
+                                    <div className="test-case-box" style={{ background: 'rgba(0,0,0,0.5)', minHeight: '80px' }}>{res.obtenido || caso.output}</div>
+                                  </div>
+                                </div>
+                              ) : res && res.estado === 'error' ? (
+                                <div style={{ background: 'rgba(255,255,255,0.02)', padding: '15px', borderRadius: '8px', border: '1px solid #333' }}>
+                                  <span style={{color: '#e74c3c', display: 'block', marginBottom: '10px'}}>Error</span>
+                                  <div className="test-case-box" style={{ color: '#e74c3c', background: 'rgba(0,0,0,0.5)', minHeight: '80px' }}>{res.error}</div>
+                                </div>
+                              ) : (
+                                <div style={{ background: 'rgba(255,255,255,0.02)', padding: '15px', borderRadius: '8px', border: '1px solid #333' }}>
+                                  <div style={{ display: 'flex', gap: '15px' }}>
+                                    <div style={{ flex: 1, overflowX: 'auto' }}>
+                                      <span style={{color: '#8b8d98', display: 'block', marginBottom: '10px'}}>Output esperado</span>
+                                      <div className="test-case-box" style={{ background: 'rgba(0,0,0,0.5)', minHeight: '80px' }}>{caso.output}</div>
+                                    </div>
+                                    <div style={{ flex: 1, overflowX: 'auto' }}>
+                                      <span style={{color: '#8b8d98', display: 'block', marginBottom: '10px'}}>Tu output</span>
+                                      <div className="test-case-box" style={{ background: 'rgba(0,0,0,0.5)', minHeight: '80px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#555' }}>
+                                        (Ejecuta tu código)
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              )}
+
+                              <h4 style={{ color: 'var(--text-main)', marginTop: '20px', marginBottom: '10px' }}>Input</h4>
+                              <div className="test-case-box" style={{ background: 'rgba(255,255,255,0.02)', border: '1px solid #333' }}>{caso.input || "(Vacío)"}</div>
+                            </div>
+                          );
+                        })()}
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {pestanaActiva === 'personalizado' && (
+                  <>
+                    <h2>Test Case Personalizado</h2>
+                    <p style={{marginBottom: '15px'}}>Ingresa un input personalizado para probar tu código.</p>
+                    <textarea 
+                      className="textarea-neon" 
+                      rows="6" 
+                      value={inputPersonalizado} 
+                      onChange={e => setInputPersonalizado(e.target.value)}
+                      placeholder="Escribe tu input aquí..."
+                      style={{fontFamily: 'monospace', marginBottom: '15px'}}
+                    ></textarea>
+                    <button 
+                      onClick={ejecutarCustom} 
+                      disabled={ejecutandoPersonalizado}
+                      className="btn-play" 
+                      style={{ width: '100%', padding: '12px', justifyContent: 'center', marginBottom: '20px' }}
+                    >
+                      {ejecutandoPersonalizado ? 'Ejecutando...' : 'Ejecutar Personalizado'}
+                    </button>
+                    
+                    {consolaActual && consolaActual !== 'Esperando ejecución...' && (
+                      <div style={{ background: 'rgba(0,0,0,0.5)', padding: '15px', borderRadius: '8px', border: '1px solid #333', fontFamily: 'monospace', color: '#00f0ff', whiteSpace: 'pre-wrap', overflowY: 'auto' }}>
+                        <span style={{color: '#8b8d98', display: 'block', marginBottom: '10px'}}>Output de Consola:</span>
+                        {consolaActual}
+                      </div>
+                    )}
+                  </>
+                )}
+              </div>
             </section>
           )}
 
-          <section className="panel-editor" style={{ flex: pantallaCompleta ? 1 : 1.2, display: 'flex', flexDirection: 'column', borderLeft: pantallaCompleta ? 'none' : '1px solid #333' }}>
+          <section className="panel-editor" style={{ width: pantallaCompleta ? '100%' : '50%', flexBasis: pantallaCompleta ? '100%' : '50%', flexGrow: 1, flexShrink: 0, display: 'flex', flexDirection: 'column', borderLeft: pantallaCompleta ? 'none' : '1px solid #333', minWidth: 0 }}>
             <div className="editor-tab" style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: '#1e1e1e', padding: '10px 20px', borderBottom: '1px solid #333'}}>
-              <span style={{ color: 'white', fontWeight: 'bold' }}>code.py - Python Editor</span>
+              <span style={{ color: 'white', fontWeight: 'bold' }}>code.py - Editor</span>
               
               <div style={{ display: 'flex', gap: '10px' }}>
                 <button 
@@ -295,21 +720,10 @@ function App() {
                 >
                   {pantallaCompleta ? '🗗 Restaurar' : '🗖 Expandir'}
                 </button>
-                <button 
-                  onClick={manejarEjecucion} 
-                  disabled={ejecutando}
-                  style={{
-                    background: 'var(--neon-purple)', color: 'white', border: 'none', 
-                    padding: '8px 20px', borderRadius: '5px', cursor: ejecutando ? 'not-allowed' : 'pointer',
-                    fontWeight: 'bold', opacity: ejecutando ? 0.7 : 1, transition: 'all 0.2s'
-                  }}
-                >
-                  {ejecutando ? 'Evaluando...' : '▶ Ejecutar'}
-                </button>
               </div>
             </div>
             
-            <div style={{ flexGrow: 1, position: 'relative' }}>
+            <div style={{ flexGrow: 1, position: 'relative', minHeight: 0, minWidth: 0 }}>
               <Editor
                 height="100%"
                 defaultLanguage="python"
@@ -325,16 +739,9 @@ function App() {
                 }}
               />
             </div>
-            
-            <div className="consola-salida" style={{
-              height: pantallaCompleta ? '30%' : '35%', backgroundColor: '#1e1e1e', color: '#00f0ff', 
-              padding: '15px', fontFamily: 'monospace', borderTop: '1px solid #333',
-              overflowY: 'auto', whiteSpace: 'pre-wrap', lineHeight: 1.5
-            }}>
-              <span style={{color: '#8b8d98', fontWeight: 'bold', marginBottom: '10px', display: 'block'}}>Juez Automático BQ &gt;</span>
-              {consolaActual}
-            </div>
           </section>
+            </>
+          )}
         </main>
       </div>
     );
@@ -427,6 +834,39 @@ function App() {
             <div className="modal-footer">
               <button className="btn-secundario" onClick={() => setModalAbierto(false)}>Cancelar</button>
               <button className="btn-crear" onClick={guardarEvaluacion}>Guardar Evaluación</button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {historialAbierto && (
+        <div className="modal-overlay">
+          <div className="modal-contenido" style={{ maxWidth: '600px' }}>
+            <div className="modal-header">
+              <h2>Historial de Entregas</h2>
+              <button className="btn-cerrar" onClick={() => setHistorialAbierto(false)}>✕</button>
+            </div>
+            <div className="modal-body">
+              {historialCodigos.length === 0 ? (
+                <p style={{ textAlign: 'center', color: 'var(--text-muted)' }}>No tienes código guardado para esta pregunta.</p>
+              ) : (
+                historialCodigos.slice().reverse().map((item, idx) => (
+                  <div key={idx} className="historial-item">
+                    <div>
+                      <h4 style={{ color: 'white' }}>Guardado el {item.fecha}</h4>
+                    </div>
+                    <button 
+                      className="btn-secundario" 
+                      onClick={() => {
+                        actualizarSesion('codigo', item.codigo);
+                        setHistorialAbierto(false);
+                      }}
+                    >
+                      Cargar Código
+                    </button>
+                  </div>
+                ))
+              )}
             </div>
           </div>
         </div>
