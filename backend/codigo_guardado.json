@@ -1,27 +1,6 @@
 {
     "1-1": [
         {
-            "fecha": "2026-04-25 16:53:45",
-            "codigo": "nu",
-            "resultados_tests": [
-                {
-                    "test": 1,
-                    "estado": "error",
-                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nNameError: name 'nu' is not defined"
-                },
-                {
-                    "test": 2,
-                    "estado": "error",
-                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nNameError: name 'nu' is not defined"
-                },
-                {
-                    "test": 3,
-                    "estado": "error",
-                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nNameError: name 'nu' is not defined"
-                }
-            ]
-        },
-        {
             "fecha": "2026-04-25 16:54:01",
             "codigo": "num",
             "resultados_tests": [
@@ -212,6 +191,18 @@
                     "estado": "pasado"
                 }
             ]
+        },
+        {
+            "fecha": "2026-04-25 19:55:15",
+            "codigo": "numero = int(input())\r\nresultado = numero * 2\r\nprint(resultado)",
+            "resultados_tests": [
+                {
+                    "test": 1,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nValueError: invalid literal for int() with base 10: '[1, 2, 3, 4, 5, 6, 7, 8]'",
+                    "duracion": 83.64
+                }
+            ]
         }
     ],
     "1-2": [
@@ -335,6 +326,19 @@
                     "test": 3,
                     "estado": "pasado",
                     "duracion": 38.8
+                }
+            ]
+        },
+        {
+            "fecha": "2026-04-25 19:55:40",
+            "codigo": "",
+            "resultados_tests": [
+                {
+                    "test": 1,
+                    "estado": "fallado",
+                    "esperado": "\"Agente: beaqs | Total: $46.50\"",
+                    "obtenido": "",
+                    "duracion": 72.62
                 }
             ]
         }

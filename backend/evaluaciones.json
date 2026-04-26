@@ -1,48 +1,122 @@
 [
     {
         "id": 1,
-        "titulo": "Prueba 3",
-        "tipo": "Tareas",
+        "titulo": "1. Introducción",
+        "tipo": "Sets",
         "preguntas": [
             {
                 "id": 1,
-                "titulo": "Pregunta 1",
-                "objetivo": "Crea una función que multiplique por 2",
+                "titulo": "1. El Filtro de BQ",
+                "objetivo": "Enunciado: Recibes una lista de números enteros. Utilizando listas por comprensión, extrae únicamente los números pares. Luego, usando slicing, retorna esa nueva lista invertida.",
                 "casos_prueba": [
                     {
-                        "input": "1",
-                        "output": "2"
-                    },
-                    {
-                        "input": "2",
-                        "output": "4"
-                    },
-                    {
-                        "input": "3",
-                        "output": "6"
+                        "input": "[1, 2, 3, 4, 5, 6, 7, 8]",
+                        "output": "[8, 6, 4, 2]"
                     }
                 ]
             },
             {
                 "id": 2,
-                "titulo": "Pregunta 2",
-                "objetivo": "Crea una función que multiplique por 5",
+                "titulo": "2. Reporte de Misión (Typing & Strings)",
+                "objetivo": "Escribe una función llamada generar_reporte utilizando Type Hinting. Debe recibir un nombre (str), cantidad (int) y un precio (float), y retornar -> str. Utiliza un f-string para retornar exactamente: \"Agente: [nombre] | Total: $[cantidad * precio (con 2 decimales)]\".",
                 "casos_prueba": [
                     {
-                        "input": "1",
-                        "output": "5"
-                    },
+                        "input": "generar_reporte(\"beaqs\", 3, 15.5)",
+                        "output": "\"Agente: beaqs | Total: $46.50\""
+                    }
+                ]
+            },
+            {
+                "id": 3,
+                "titulo": "3. Tu Primer Servidor (POO Básica)",
+                "objetivo": "Define una clase Servidor. En su inicializador, debe recibir un nombre y establecer un atributo de instancia estado igual a \"Offline\". Crea un método encender() que cambie su estado a \"Online\".",
+                "casos_prueba": [
                     {
-                        "input": "2",
-                        "output": "10"
-                    },
+                        "input": "s = Servidor(\"Nexus\"); s.encender(); print(s.estado)",
+                        "output": "\"Online\""
+                    }
+                ]
+            },
+            {
+                "id": 4,
+                "titulo": "4. Registro Cuántico (Variables de Clase)",
+                "objetivo": "Crea una clase Usuario que contenga una variable de clase llamada correlativo inicializada en 1. Cada vez que instancies un usuario en el __init__, asígnale un atributo de instancia id igual al correlativo actual, y luego aumenta el correlativo de la clase en 1.",
+                "casos_prueba": [
                     {
-                        "input": "3",
-                        "output": "15"
+                        "input": "u1 = Usuario(); u2 = Usuario(); print(u1.id, u2.id)",
+                        "output": "1 2"
+                    }
+                ]
+            },
+            {
+                "id": 5,
+                "titulo": "5. Bóveda de Datos (Encapsulamiento Convencional)",
+                "objetivo": "Construye una clase Cuenta con un atributo protegido _saldo (inicial 0). Implementa un método depositar(monto) que sume al saldo, y un método obtener_saldo() que lo retorne.",
+                "casos_prueba": [
+                    {
+                        "input": "c = Cuenta(); c.depositar(100); print(c.obtener_saldo())",
+                        "output": "100"
+                    }
+                ]
+            },
+            {
+                "id": 6,
+                "titulo": "6. Infiltración de Sistema (Name Mangling)",
+                "objetivo": "Existe una clase ya definida en el sistema llamada SistemaSeguridad que en su __init__ define un atributo ultra-privado: self.__password = \"BQ_Admin\". Has logrado instanciarla como sis = SistemaSeguridad(). Escribe la línea de código exacta (usando el truco de Python) para imprimir esa contraseña vulnerando el encapsulamiento.",
+                "casos_prueba": [
+                    {
+                        "input": "sis = SistemaSeguridad()",
+                        "output": "\"BQ_Admin\""
+                    }
+                ]
+            },
+            {
+                "id": 7,
+                "titulo": "7. Lectura Segura (Context Managers)",
+                "objetivo": "Escribe una función que reciba el nombre de un archivo. Utilizando la sentencia with, abre el archivo en modo lectura y con encoding utf-8. Retorna una lista por comprensión que contenga solo las líneas del archivo que posean más de 5 caracteres. (Nota: El compilador creará un archivo virtual datos.txt para probar tu función).",
+                "casos_prueba": [
+                    {
+                        "input": "[\"Hola\", \"Bienvenido a BQ\", \"Test\"]",
+                        "output": "[\"Bienvenido a BQ\"]"
+                    }
+                ]
+            },
+            {
+                "id": 8,
+                "titulo": "8. Fragmentos de Bytes (I/O Binario",
+                "objetivo": "Crea una función que reciba un string. Conviértelo a bytes, concaténale estrictamente los bytes b\"_BQC\", y retorna un número entero que represente la longitud total del objeto binario resultante",
+                "casos_prueba": [
+                    {
+                        "input": "\"Data\"",
+                        "output": "8"
+                    }
+                ]
+            },
+            {
+                "id": 9,
+                "titulo": "9. Arquitectura Estricta (Typing Avanzado)",
+                "objetivo": "Importa List, Union y Optional. Crea la función procesar_datos(lista, bono). La lista debe estar tipada para recibir enteros o flotantes. El bono debe ser opcional (un entero o None). La función debe retornar la suma total de la lista más el bono (si el bono es None, súmale 0).",
+                "casos_prueba": [
+                    {
+                        "input": "procesar_datos([1.5, 2.5, 3.0], 10)",
+                        "output": "17.0"
+                    }
+                ]
+            },
+            {
+                "id": 10,
+                "titulo": "10. El Motor de BeyondQuest",
+                "objetivo": "Diseña la arquitectura núcleo de la clase Terminal.\n\nDebe tener una variable de clase sesiones que inicie en 0.\n\nAl instanciarla __init__(self, usuario: str), debe aumentar las sesiones globales en 1 y crear un atributo ultra-privado (__historial) inicializado como una lista vacía.\n\nImplementa un método ejecutar(comando: str) -> str que agregue el comando al historial y retorne el f-string exacto: \"[{usuario}] ejecutó: {comando}\".\n\nCrea el método público ver_historial() que retorne la lista de comandos usando las reglas correctas de encapsulamiento.",
+                "casos_prueba": [
+                    {
+                        "input": "t = Terminal(\"beaqs\"); print(t.ejecutar(\"init\")); print(t.ver_historial()); print(Terminal.sesiones)",
+                        "output": "\"[beaqs] ejecutó: init\" [\"init\"] 1"
                     }
                 ]
             }
-        ]
+        ],
+        "contenido": "🧠 Archivo de Inteligencia: Fundamentos y POO\nAntes de lanzarte a codear, necesitas dominar estas herramientas tácticas:\n\nManipulación Avanzada (Listas y Strings): * Las listas por comprensión te permiten crear listas nuevas filtrando datos en una sola línea mediante la sintaxis [expresión for elemento in lista if condición].\n\nEl slicing (secuencia[inicio:término:pasos]) es tu mejor amigo para invertir o rebanar arreglos.\n\nLos strings son inmutables; no puedes cambiar un carácter sin crear un string nuevo. Para inyectar variables en texto de forma limpia, domina los f-strings (f\"Hola {nombre}\").\n\nProgramación Orientada a Objetos (POO): * Las variables de instancia (creadas en __init__ con self.) pertenecen a cada objeto individual. Las variables de clase se declaran fuera del __init__ y comparten su valor entre todas las instancias.\n\nEncapsulamiento: Ocultamos información interna usando un guion bajo _ como convención de privacidad. Si usamos doble guion bajo __, Python aplica name mangling (ocultamiento forzado), renombrando la variable a _NombreClase__atributo.\n\nArchivos (I/O) y Seguridad: * Al leer archivos (open()), es vital especificar el encoding='utf-8' para no perder caracteres especiales como las tildes.\n\nPara evitar fugas de memoria o archivos que queden abiertos tras un error, usamos Context Managers mediante la sentencia with, la cual ejecuta los métodos invisibles __enter__ y __exit__.\n\nSe pueden manipular archivos como secuencias de bytes usando modos como wb o rb.\n\nTipado Estático (Typing): * Anotar tus variables (numero: int = 5) y retornos (-> str:) hace el código predecible y profesional.\n\nApóyate en el módulo typing para usar List, Optional (puede ser un valor o None) y Union (cuando aceptas múltiples tipos).",
+        "curso_id": 1
     },
     {
         "id": 2,
