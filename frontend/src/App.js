@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import Editor from '@monaco-editor/react';
 import { Book, FlaskConical, Code2, PenLine, Save, FolderOpen, Play, Trash2 } from 'lucide-react';
+import HistorialModal from './components/modals/HistorialModal';
+import CursoModal from './components/modals/CursoModal';
 import './App.css';
 
 function App() {
@@ -17,6 +19,7 @@ function App() {
   
   const [evaluaciones, setEvaluaciones] = useState([]);
   const tiposDisponibles = ["Interrogaciones", "Tareas", "Sets", "Actividades", "Compilados"];
+  const [mostrarFormatoJSON, setMostrarFormatoJSON] = useState(false);
 
 
 
@@ -103,6 +106,40 @@ function App() {
       alert("Error de conexión: Asegúrate de que el backend esté corriendo.");
     }
   };
+
+  const handleImportJSON = (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = (event) => {
+      try {
+        const data = JSON.parse(event.target.result);
+        
+        if (data.titulo) setTitulo(data.titulo);
+        if (data.tipo && tiposDisponibles.includes(data.tipo)) setTipo(data.tipo);
+        if (data.contenido) setContenidoEvaluacion(data.contenido);
+        if (data.preguntas && Array.isArray(data.preguntas)) {
+           const preguntasImportadas = data.preguntas.map(p => ({
+              titulo: p.titulo || 'Sin título',
+              objetivo: p.objetivo || '',
+              casos_prueba: Array.isArray(p.casos_prueba) && p.casos_prueba.length > 0 ? p.casos_prueba.map(c => ({
+                 input: c.input || '',
+                 output: c.output || ''
+              })) : [{ input: '', output: '' }]
+           }));
+           setPreguntas(preguntasImportadas);
+        }
+        
+        alert("¡Evaluación importada con éxito! Revisa los datos y presiona Guardar.");
+      } catch (error) {
+        alert("Error al leer el archivo JSON. Asegúrate de que el formato sea correcto.");
+      }
+    };
+    reader.readAsText(file);
+    e.target.value = null;
+  };
+
 
   const [evaluacionActivaId, setEvaluacionActivaId] = useState(1);
   const [preguntaActivaId, setPreguntaActivaId] = useState(1);
@@ -407,38 +444,11 @@ function App() {
         </div>
       </div>
 
-      {modalCursoAbierto && cursoEditando && (
-        <div className="modal-overlay" onClick={() => setModalCursoAbierto(false)}>
-          <div className="modal-contenido" style={{ maxWidth: '400px' }} onClick={e => e.stopPropagation()}>
-            <div className="modal-header">
-              <h2>Editar Curso</h2>
-              <button className="btn-cerrar" onClick={() => setModalCursoAbierto(false)}>✕</button>
-            </div>
-            <div className="modal-body">
-               <div className="form-group">
-                 <label>Nombre del curso</label>
-                 <input className="input-neon" value={cursoEditando.nombre} onChange={e => setCursoEditando({...cursoEditando, nombre: e.target.value})} />
-               </div>
-               <div className="form-group">
-                 <label>Sigla</label>
-                 <input className="input-neon" value={cursoEditando.sigla} onChange={e => setCursoEditando({...cursoEditando, sigla: e.target.value})} />
-               </div>
-            </div>
-            <div className="modal-footer" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-               <button onClick={() => eliminarCurso(cursoEditando.id)} style={{ background: 'transparent', border: '1px solid #e74c3c', color: '#e74c3c', padding: '8px 15px', borderRadius: '5px', cursor: 'pointer', fontWeight: 'bold' }}>
-                 🗑 Eliminar Curso
-               </button>
-               <div style={{ display: 'flex', gap: '10px' }}>
-                 <button className="btn-secundario" onClick={() => setModalCursoAbierto(false)}>Cancelar</button>
-                 <button className="btn-crear" onClick={() => {
-                   setCursos(cursos.map(c => c.id === cursoEditando.id ? cursoEditando : c));
-                   setModalCursoAbierto(false);
-                 }}>Guardar</button>
-               </div>
-            </div>
-          </div>
-        </div>
-      )}
+      <CursoModal 
+        modalCursoAbierto={modalCursoAbierto} setModalCursoAbierto={setModalCursoAbierto}
+        cursoEditando={cursoEditando} setCursoEditando={setCursoEditando}
+        eliminarCurso={eliminarCurso} cursos={cursos} setCursos={setCursos}
+      />
     </div>
   );
 
@@ -762,6 +772,7 @@ function App() {
                           <div style={{ width: `${(resultadosActuales.filter(r => r.estado === 'pasado').length / preguntaActual.casos_prueba.length) * 100}%`, backgroundColor: '#2ecc71', transition: 'width 0.3s' }}></div>
                           <div style={{ width: `${(resultadosActuales.filter(r => r.estado === 'fallado').length / preguntaActual.casos_prueba.length) * 100}%`, backgroundColor: '#e74c3c', transition: 'width 0.3s' }}></div>
                           <div style={{ width: `${(resultadosActuales.filter(r => r.estado === 'error').length / preguntaActual.casos_prueba.length) * 100}%`, backgroundColor: '#f1c40f', transition: 'width 0.3s' }}></div>
+                          <div style={{ width: `${(resultadosActuales.filter(r => r.estado === 'timeout').length / preguntaActual.casos_prueba.length) * 100}%`, backgroundColor: '#9b59b6', transition: 'width 0.3s' }}></div>
                         </>
                       )}
                     </div>
@@ -779,6 +790,7 @@ function App() {
                             if (res.estado === 'pasado') { bgColor = 'rgba(46, 204, 113, 0.1)'; textColor = '#2ecc71'; borderCol = '#2ecc71'; icon = '✅'; }
                             else if (res.estado === 'fallado') { bgColor = 'rgba(231, 76, 60, 0.1)'; textColor = '#e74c3c'; borderCol = '#e74c3c'; icon = '❌'; }
                             else if (res.estado === 'error') { bgColor = 'rgba(241, 196, 15, 0.1)'; textColor = '#f1c40f'; borderCol = '#f1c40f'; icon = '⚠️'; }
+                            else if (res.estado === 'timeout') { bgColor = 'rgba(155, 89, 182, 0.1)'; textColor = '#9b59b6'; borderCol = '#9b59b6'; icon = '⏳'; }
                           }
                           return (
                             <button 
@@ -815,6 +827,7 @@ function App() {
                             if (res.estado === 'pasado') { headerText = "Respuesta Correcta"; headerColor = "#2ecc71"; headerBg = "rgba(46, 204, 113, 0.1)"; }
                             else if (res.estado === 'fallado') { headerText = "Respuesta Incorrecta"; headerColor = "#e74c3c"; headerBg = "rgba(231, 76, 60, 0.1)"; }
                             else if (res.estado === 'error') { headerText = "Error de Ejecución"; headerColor = "#f1c40f"; headerBg = "rgba(241, 196, 15, 0.1)"; }
+                            else if (res.estado === 'timeout') { headerText = "Tiempo de Ejecución Excedido"; headerColor = "#9b59b6"; headerBg = "rgba(155, 89, 182, 0.1)"; }
                           }
 
                           return (
@@ -837,17 +850,28 @@ function App() {
                                 <div style={{ display: 'flex', gap: '15px', background: 'rgba(255,255,255,0.02)', padding: '15px', borderRadius: '8px', border: '1px solid #333' }}>
                                   <div style={{ flex: 1, overflowX: 'auto' }}>
                                     <span style={{color: '#8b8d98', display: 'block', marginBottom: '10px'}}>Output esperado</span>
-                                    <div className="test-case-box" style={{ background: 'rgba(0,0,0,0.5)', minHeight: '80px' }}>{res.esperado || caso.output}</div>
+                                    <div className="test-case-box" style={{ background: 'rgba(0,0,0,0.5)', minHeight: '80px' }}>
+                                      {res.estado === 'pasado' ? caso.output : (res.esperado !== "" ? res.esperado : <span style={{color: '#555', fontStyle: 'italic'}}>(Vacío)</span>)}
+                                    </div>
                                   </div>
                                   <div style={{ flex: 1, overflowX: 'auto' }}>
                                     <span style={{color: '#8b8d98', display: 'block', marginBottom: '10px'}}>Tu output</span>
-                                    <div className="test-case-box" style={{ background: 'rgba(0,0,0,0.5)', minHeight: '80px' }}>{res.obtenido || caso.output}</div>
+                                    <div className="test-case-box" style={{ background: 'rgba(0,0,0,0.5)', minHeight: '80px' }}>
+                                      {res.estado === 'pasado' ? caso.output : (res.obtenido !== "" ? res.obtenido : <span style={{color: '#555', fontStyle: 'italic'}}>(Vacío)</span>)}
+                                    </div>
                                   </div>
                                 </div>
                               ) : res && res.estado === 'error' ? (
                                 <div style={{ background: 'rgba(255,255,255,0.02)', padding: '15px', borderRadius: '8px', border: '1px solid #333' }}>
                                   <span style={{color: '#e74c3c', display: 'block', marginBottom: '10px'}}>Error</span>
                                   <div className="test-case-box" style={{ color: '#e74c3c', background: 'rgba(0,0,0,0.5)', minHeight: '80px' }}>{res.error}</div>
+                                </div>
+                              ) : res && res.estado === 'timeout' ? (
+                                <div style={{ background: 'rgba(255,255,255,0.02)', padding: '15px', borderRadius: '8px', border: '1px solid #333' }}>
+                                  <span style={{color: '#9b59b6', display: 'block', marginBottom: '10px'}}>Timeout (Demasiado lento)</span>
+                                  <div className="test-case-box" style={{ color: '#9b59b6', background: 'rgba(0,0,0,0.5)', minHeight: '80px' }}>
+                                    El código tardó más de 3 segundos en ejecutarse. Esto suele ocurrir por un bucle infinito (while True) o por usar la función input() sin proporcionar la entrada correcta.
+                                  </div>
                                 </div>
                               ) : (
                                 <div style={{ background: 'rgba(255,255,255,0.02)', padding: '15px', borderRadius: '8px', border: '1px solid #333' }}>
@@ -938,7 +962,8 @@ function App() {
                   renderWhitespace: "all",
                   minimap: { enabled: false },
                   fontSize: 14,
-                  wordWrap: "on",
+                  wordWrap: "off",
+                  rulers: [80, 120],
                   automaticLayout: true
                 }}
               />
@@ -977,6 +1002,41 @@ function App() {
             </div>
             
             <div className="modal-body">
+              <div style={{display: 'flex', flexDirection: 'column', alignItems: 'flex-end', marginBottom: '15px'}}>
+                <div style={{display: 'flex', gap: '10px'}}>
+                  <button 
+                    onClick={() => setMostrarFormatoJSON(!mostrarFormatoJSON)} 
+                    style={{ background: 'transparent', border: '1px solid var(--neon-purple)', color: 'var(--neon-purple)', padding: '8px 15px', borderRadius: '5px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '5px' }}
+                  >
+                    ℹ️ Ver Formato JSON
+                  </button>
+                  <label className="btn-secundario" style={{ cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+                     📥 Importar Evaluación (JSON)
+                     <input type="file" accept=".json" style={{ display: 'none' }} onChange={handleImportJSON} />
+                  </label>
+                </div>
+                {mostrarFormatoJSON && (
+                  <div style={{ marginTop: '10px', background: 'rgba(0,0,0,0.4)', border: '1px solid #333', padding: '15px', borderRadius: '5px', width: '100%', fontSize: '0.9rem', color: 'var(--text-muted)', textAlign: 'left' }}>
+                    <p style={{marginBottom: '10px', color: 'var(--text-main)'}}>El archivo JSON debe tener esta estructura:</p>
+                    <pre style={{ margin: 0, overflowX: 'auto', background: '#1e1e1e', padding: '10px', borderRadius: '5px' }}>
+{`{
+  "titulo": "Nombre de tu Evaluación",
+  "tipo": "Sets", // "Interrogaciones", "Tareas", "Sets", "Actividades", o "Compilados"
+  "contenido": "Material de apoyo opcional...",
+  "preguntas": [
+    {
+      "titulo": "1. Pregunta",
+      "objetivo": "Enunciado de la pregunta...",
+      "casos_prueba": [
+        { "input": "print(tu_funcion())", "output": "output_esperado" }
+      ]
+    }
+  ]
+}`}
+                    </pre>
+                  </div>
+                )}
+              </div>
               <div style={{display: 'flex', gap: '20px'}}>
                 <div className="form-group" style={{ flex: 1 }}>
                   <label>Tipo de Evaluación</label>
@@ -1034,10 +1094,10 @@ function App() {
                       {pregunta.casos_prueba.map((caso, cIndex) => (
                         <div key={cIndex} className="caso-prueba-row" style={{ display: 'flex', gap: '10px', alignItems: 'center', marginBottom: '10px' }}>
                           <div className="form-group" style={{ flex: 1, margin: 0 }}>
-                            <input type="text" className="input-neon" placeholder="Input" value={caso.input} onChange={(e) => actualizarCasoPrueba(pIndex, cIndex, 'input', e.target.value)} />
+                            <textarea className="textarea-neon" rows="2" placeholder="Código de Prueba (Input)" value={caso.input} onChange={(e) => actualizarCasoPrueba(pIndex, cIndex, 'input', e.target.value)} style={{ fontFamily: 'monospace', resize: 'vertical' }}></textarea>
                           </div>
                           <div className="form-group" style={{ flex: 1, margin: 0 }}>
-                            <input type="text" className="input-neon" placeholder="Output Esperado" value={caso.output} onChange={(e) => actualizarCasoPrueba(pIndex, cIndex, 'output', e.target.value)} />
+                            <textarea className="textarea-neon" rows="2" placeholder="Output Esperado" value={caso.output} onChange={(e) => actualizarCasoPrueba(pIndex, cIndex, 'output', e.target.value)} style={{ fontFamily: 'monospace', resize: 'vertical' }}></textarea>
                           </div>
                           <button onClick={() => eliminarCasoPrueba(pIndex, cIndex)} style={{ background: 'transparent', border: 'none', color: '#e74c3c', cursor: 'pointer', fontSize: '1.2rem', padding: '0 5px' }} title="Eliminar Caso">✕</button>
                         </div>
@@ -1071,38 +1131,13 @@ function App() {
         </div>
       )}
 
-      {historialAbierto && (
-        <div className="modal-overlay">
-          <div className="modal-contenido" style={{ maxWidth: '600px' }}>
-            <div className="modal-header">
-              <h2>Historial de Entregas</h2>
-              <button className="btn-cerrar" onClick={() => setHistorialAbierto(false)}>✕</button>
-            </div>
-            <div className="modal-body">
-              {historialCodigos.length === 0 ? (
-                <p style={{ textAlign: 'center', color: 'var(--text-muted)' }}>No tienes código guardado para esta pregunta.</p>
-              ) : (
-                historialCodigos.slice().reverse().map((item, idx) => (
-                  <div key={idx} className="historial-item">
-                    <div>
-                      <h4 style={{ color: 'white' }}>Guardado el {item.fecha}</h4>
-                    </div>
-                    <button 
-                      className="btn-secundario" 
-                      onClick={() => {
-                        actualizarSesion('codigo', item.codigo);
-                        setHistorialAbierto(false);
-                      }}
-                    >
-                      Cargar Código
-                    </button>
-                  </div>
-                ))
-              )}
-            </div>
-          </div>
-        </div>
-      )}
+      <HistorialModal 
+        historialAbierto={historialAbierto} setHistorialAbierto={setHistorialAbierto}
+        historialCodigos={historialCodigos} evaluacionActivaId={evaluacionActivaId}
+        preguntaActivaId={preguntaActivaId} setCodigoUltimoGuardado={setCodigoUltimoGuardado}
+        setSesiones={setSesiones} codigoActual={codigoActual}
+        guardarCodigoBackend={guardarCodigoBackend}
+      />
     </div>
   );
 }

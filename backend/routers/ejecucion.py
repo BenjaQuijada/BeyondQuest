@@ -5,6 +5,14 @@ from fastapi import APIRouter
 from models import EnvioEjercicio, CodigoGuardar, EnvioPersonalizado
 from database import leer_evaluaciones, leer_codigo_guardado, escribir_codigo_guardado
 
+def normalizar_salida(texto: str) -> str:
+    if not texto: return ""
+    # Reemplazar retornos de carro, quitar espacios al final de cada línea y unir con \n
+    lineas = [linea.rstrip() for linea in texto.replace('\r', '').split('\n')]
+    # Quitar líneas vacías al principio y al final
+    return '\n'.join(lineas).strip()
+
+
 router = APIRouter(tags=["ejecucion"])
 
 @router.post("/ejecutar")
@@ -48,12 +56,13 @@ def ejecutar_codigo(envio: EnvioEjercicio):
     
     for idx, caso in enumerate(casos):
         input_data = caso.get("input", "").replace("\\n", "\n")
-        output_esperado = caso.get("output", "").strip()
+        output_esperado = normalizar_salida(caso.get("output", ""))
         
         try:
             inicio = time.time()
+            codigo_a_ejecutar = f"{envio.codigo}\n\n{input_data}"
             resultado = subprocess.run(
-                ["python", "-c", envio.codigo],
+                ["python", "-c", codigo_a_ejecutar],
                 input=input_data,
                 capture_output=True,
                 text=True,
@@ -62,7 +71,7 @@ def ejecutar_codigo(envio: EnvioEjercicio):
             fin = time.time()
             duracion_ms = round((fin - inicio) * 1000, 2)
             
-            output_obtenido = resultado.stdout.strip()
+            output_obtenido = normalizar_salida(resultado.stdout)
             
             if resultado.returncode != 0:
                 resultados_tests.append({
@@ -158,8 +167,9 @@ def ejecutar_personalizado(envio: EnvioPersonalizado):
     try:
         input_texto = envio.input_data.replace("\\n", "\n")
         inicio = time.time()
+        codigo_a_ejecutar = f"{envio.codigo}\n\n{input_texto}"
         resultado = subprocess.run(
-            ["python", "-c", envio.codigo],
+            ["python", "-c", codigo_a_ejecutar],
             input=input_texto,
             capture_output=True,
             text=True,

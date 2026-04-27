@@ -1,48 +1,6 @@
 {
     "1-1": [
         {
-            "fecha": "2026-04-25 16:54:01",
-            "codigo": "num",
-            "resultados_tests": [
-                {
-                    "test": 1,
-                    "estado": "error",
-                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nNameError: name 'num' is not defined. Did you mean: 'sum'?"
-                },
-                {
-                    "test": 2,
-                    "estado": "error",
-                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nNameError: name 'num' is not defined. Did you mean: 'sum'?"
-                },
-                {
-                    "test": 3,
-                    "estado": "error",
-                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nNameError: name 'num' is not defined. Did you mean: 'sum'?"
-                }
-            ]
-        },
-        {
-            "fecha": "2026-04-25 16:54:16",
-            "codigo": "nume",
-            "resultados_tests": [
-                {
-                    "test": 1,
-                    "estado": "error",
-                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nNameError: name 'nume' is not defined"
-                },
-                {
-                    "test": 2,
-                    "estado": "error",
-                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nNameError: name 'nume' is not defined"
-                },
-                {
-                    "test": 3,
-                    "estado": "error",
-                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nNameError: name 'nume' is not defined"
-                }
-            ]
-        },
-        {
             "fecha": "2026-04-25 16:54:20",
             "codigo": "numer",
             "resultados_tests": [
@@ -203,6 +161,138 @@
                     "duracion": 83.64
                 }
             ]
+        },
+        {
+            "fecha": "2026-04-27 00:06:28",
+            "codigo": "def filtro_bq(lista):\r\n    lista_impar = []\r\n    for numero in lista:\r\n        if numero % 2 == 1:\r\n            lista_impar.append(numero)\r\n\r\n    lista_impar_invertida = []\r\n    cantidad = len(lista_impar)\r\n    for _ in range(cantidad):\r\n        ultimo = lista_impar[cantidad - 1]\r\n        lista_impar_invertida.append(ultimo)\r\n        cantidad -= 1\r\n    return lista_impar_invertida",
+            "resultados_tests": [
+                {
+                    "test": 1,
+                    "estado": "fallado",
+                    "esperado": "[8, 6, 4, 2]",
+                    "obtenido": "[7, 5, 3, 1]",
+                    "duracion": 59.14
+                },
+                {
+                    "test": 2,
+                    "estado": "fallado",
+                    "esperado": "[20, 10]",
+                    "obtenido": "[25, 15]",
+                    "duracion": 51.83
+                },
+                {
+                    "test": 3,
+                    "estado": "fallado",
+                    "esperado": "[]",
+                    "obtenido": "[7, 5, 3, 1]",
+                    "duracion": 50.13
+                },
+                {
+                    "test": 4,
+                    "estado": "fallado",
+                    "esperado": "[6, 4, 2]",
+                    "obtenido": "[]",
+                    "duracion": 72.72
+                },
+                {
+                    "test": 5,
+                    "estado": "fallado",
+                    "esperado": "[2, 0, -2, -4]",
+                    "obtenido": "[1, -1, -3]",
+                    "duracion": 58.58
+                },
+                {
+                    "test": 6,
+                    "estado": "fallado",
+                    "esperado": "[0]",
+                    "obtenido": "[]",
+                    "duracion": 60.51
+                },
+                {
+                    "test": 7,
+                    "estado": "fallado",
+                    "esperado": "[300, 200, 100]",
+                    "obtenido": "[]",
+                    "duracion": 45.65
+                },
+                {
+                    "test": 8,
+                    "estado": "fallado",
+                    "esperado": "[28, 14]",
+                    "obtenido": "[21, 7]",
+                    "duracion": 63.71
+                },
+                {
+                    "test": 9,
+                    "estado": "fallado",
+                    "esperado": "[2]",
+                    "obtenido": "[]",
+                    "duracion": 62.85
+                },
+                {
+                    "test": 10,
+                    "estado": "fallado",
+                    "esperado": "[8, 8, 8]",
+                    "obtenido": "[]",
+                    "duracion": 79.56
+                }
+            ]
+        },
+        {
+            "fecha": "2026-04-27 00:06:37",
+            "codigo": "def filtro_bq(lista):\r\n    lista_impar = []\r\n    for numero in lista:\r\n        if numero % 2 == 0:\r\n            lista_impar.append(numero)\r\n\r\n    lista_impar_invertida = []\r\n    cantidad = len(lista_impar)\r\n    for _ in range(cantidad):\r\n        ultimo = lista_impar[cantidad - 1]\r\n        lista_impar_invertida.append(ultimo)\r\n        cantidad -= 1\r\n    return lista_impar_invertida",
+            "resultados_tests": [
+                {
+                    "test": 1,
+                    "estado": "pasado",
+                    "duracion": 70.97
+                },
+                {
+                    "test": 2,
+                    "estado": "pasado",
+                    "duracion": 52.67
+                },
+                {
+                    "test": 3,
+                    "estado": "pasado",
+                    "duracion": 47.24
+                },
+                {
+                    "test": 4,
+                    "estado": "pasado",
+                    "duracion": 58.5
+                },
+                {
+                    "test": 5,
+                    "estado": "pasado",
+                    "duracion": 68.62
+                },
+                {
+                    "test": 6,
+                    "estado": "pasado",
+                    "duracion": 81.53
+                },
+                {
+                    "test": 7,
+                    "estado": "pasado",
+                    "duracion": 80.12
+                },
+                {
+                    "test": 8,
+                    "estado": "pasado",
+                    "duracion": 56.38
+                },
+                {
+                    "test": 9,
+                    "estado": "pasado",
+                    "duracion": 78.06
+                },
+                {
+                    "test": 10,
+                    "estado": "pasado",
+                    "duracion": 69.91
+                }
+            ]
         }
     ],
     "1-2": [
@@ -351,6 +441,1013 @@
                 {
                     "test": 1,
                     "estado": "pasado"
+                }
+            ]
+        }
+    ],
+    "3-1": [
+        {
+            "fecha": "2026-04-26 23:37:50",
+            "codigo": "def filtro_bq(lista):\r\n    lista_impar = []\r\n    total = len(lista)\r\n    for letra in lista:\r\n        if letra not in \"[], \":\r\n            numero = int(letra)\r\n            if numero % 2 == 0:\r\n                lista_impar.append(numero)\r\n\r\n    lista_impar_invertida = []\r\n    cantidad = len(lista_impar)\r\n    for _ in range(cantidad):\r\n        ultimo = lista_impar[cantidad - 1]\r\n        lista_impar_invertida.append(ultimo)\r\n        cantidad -= 1\r\n    return lista_impar_invertida\r\n\r\nstring = input()\r\nstring_vacio = \"\"\r\nfor letra in string:\r\n    if letra not in \"[] \":\r\n        string_vacio += letra\r\n\r\nlista = string_vacio.split(\",\")\r\nprint(filtro_bq(lista))",
+            "resultados_tests": [
+                {
+                    "test": 1,
+                    "estado": "timeout"
+                },
+                {
+                    "test": 2,
+                    "estado": "timeout"
+                },
+                {
+                    "test": 3,
+                    "estado": "timeout"
+                },
+                {
+                    "test": 4,
+                    "estado": "timeout"
+                },
+                {
+                    "test": 5,
+                    "estado": "timeout"
+                },
+                {
+                    "test": 6,
+                    "estado": "timeout"
+                },
+                {
+                    "test": 7,
+                    "estado": "timeout"
+                },
+                {
+                    "test": 8,
+                    "estado": "timeout"
+                },
+                {
+                    "test": 9,
+                    "estado": "timeout"
+                },
+                {
+                    "test": 10,
+                    "estado": "timeout"
+                }
+            ]
+        },
+        {
+            "fecha": "2026-04-26 23:39:13",
+            "codigo": "def filtro_bq(lista):\r\n    lista_impar = []\r\n    total = len(lista)\r\n    for letra in lista:\r\n        numero = int(letra)\r\n        if numero % 2 == 0:\r\n            lista_impar.append(numero)\r\n\r\n    lista_impar_invertida = []\r\n    cantidad = len(lista_impar)\r\n    for _ in range(cantidad):\r\n        ultimo = lista_impar[cantidad - 1]\r\n        lista_impar_invertida.append(ultimo)\r\n        cantidad -= 1\r\n    return lista_impar_invertida\r\n\r\nstring = input()\r\nstring_vacio = \"\"\r\nfor letra in string:\r\n    if letra not in \"[] \":\r\n        string_vacio += letra\r\n\r\nlista = string_vacio.split(\",\")\r\nprint(filtro_bq(lista))",
+            "resultados_tests": [
+                {
+                    "test": 1,
+                    "estado": "timeout"
+                },
+                {
+                    "test": 2,
+                    "estado": "timeout"
+                },
+                {
+                    "test": 3,
+                    "estado": "timeout"
+                },
+                {
+                    "test": 4,
+                    "estado": "timeout"
+                },
+                {
+                    "test": 5,
+                    "estado": "timeout"
+                },
+                {
+                    "test": 6,
+                    "estado": "timeout"
+                },
+                {
+                    "test": 7,
+                    "estado": "timeout"
+                },
+                {
+                    "test": 8,
+                    "estado": "timeout"
+                },
+                {
+                    "test": 9,
+                    "estado": "timeout"
+                },
+                {
+                    "test": 10,
+                    "estado": "timeout"
+                }
+            ]
+        },
+        {
+            "fecha": "2026-04-26 23:39:27",
+            "codigo": "",
+            "resultados_tests": [
+                {
+                    "test": 1,
+                    "estado": "fallado",
+                    "esperado": "[8, 6, 4, 2]",
+                    "obtenido": "",
+                    "duracion": 88.69
+                },
+                {
+                    "test": 2,
+                    "estado": "fallado",
+                    "esperado": "[20, 10]",
+                    "obtenido": "",
+                    "duracion": 52.33
+                },
+                {
+                    "test": 3,
+                    "estado": "fallado",
+                    "esperado": "[]",
+                    "obtenido": "",
+                    "duracion": 43.29
+                },
+                {
+                    "test": 4,
+                    "estado": "fallado",
+                    "esperado": "[6, 4, 2]",
+                    "obtenido": "",
+                    "duracion": 50.45
+                },
+                {
+                    "test": 5,
+                    "estado": "fallado",
+                    "esperado": "[2, 0, -2, -4]",
+                    "obtenido": "",
+                    "duracion": 52.54
+                },
+                {
+                    "test": 6,
+                    "estado": "fallado",
+                    "esperado": "[]",
+                    "obtenido": "",
+                    "duracion": 43.38
+                },
+                {
+                    "test": 7,
+                    "estado": "fallado",
+                    "esperado": "[0]",
+                    "obtenido": "",
+                    "duracion": 45.78
+                },
+                {
+                    "test": 8,
+                    "estado": "fallado",
+                    "esperado": "[300, 200, 100]",
+                    "obtenido": "",
+                    "duracion": 68.55
+                },
+                {
+                    "test": 9,
+                    "estado": "fallado",
+                    "esperado": "[28, 14]",
+                    "obtenido": "",
+                    "duracion": 50.95
+                },
+                {
+                    "test": 10,
+                    "estado": "fallado",
+                    "esperado": "[2]",
+                    "obtenido": "",
+                    "duracion": 46.5
+                }
+            ]
+        },
+        {
+            "fecha": "2026-04-26 23:39:41",
+            "codigo": "def filtro_bq(lista):\r\n    lista_impar = []\r\n    total = len(lista)\r\n    for letra in lista:\r\n        numero = int(letra)\r\n        if numero % 2 == 0:\r\n            lista_impar.append(numero)\r\n\r\n    lista_impar_invertida = []\r\n    cantidad = len(lista_impar)\r\n    for _ in range(cantidad):\r\n        ultimo = lista_impar[cantidad - 1]\r\n        lista_impar_invertida.append(ultimo)\r\n        cantidad -= 1\r\n    return lista_impar_invertida",
+            "resultados_tests": [
+                {
+                    "test": 1,
+                    "estado": "fallado",
+                    "esperado": "[8, 6, 4, 2]",
+                    "obtenido": "",
+                    "duracion": 72.95
+                },
+                {
+                    "test": 2,
+                    "estado": "fallado",
+                    "esperado": "[20, 10]",
+                    "obtenido": "",
+                    "duracion": 72.41
+                },
+                {
+                    "test": 3,
+                    "estado": "fallado",
+                    "esperado": "[]",
+                    "obtenido": "",
+                    "duracion": 61.53
+                },
+                {
+                    "test": 4,
+                    "estado": "fallado",
+                    "esperado": "[6, 4, 2]",
+                    "obtenido": "",
+                    "duracion": 53.18
+                },
+                {
+                    "test": 5,
+                    "estado": "fallado",
+                    "esperado": "[2, 0, -2, -4]",
+                    "obtenido": "",
+                    "duracion": 70.84
+                },
+                {
+                    "test": 6,
+                    "estado": "fallado",
+                    "esperado": "[]",
+                    "obtenido": "",
+                    "duracion": 80.91
+                },
+                {
+                    "test": 7,
+                    "estado": "fallado",
+                    "esperado": "[0]",
+                    "obtenido": "",
+                    "duracion": 67.1
+                },
+                {
+                    "test": 8,
+                    "estado": "fallado",
+                    "esperado": "[300, 200, 100]",
+                    "obtenido": "",
+                    "duracion": 56.09
+                },
+                {
+                    "test": 9,
+                    "estado": "fallado",
+                    "esperado": "[28, 14]",
+                    "obtenido": "",
+                    "duracion": 71.1
+                },
+                {
+                    "test": 10,
+                    "estado": "fallado",
+                    "esperado": "[2]",
+                    "obtenido": "",
+                    "duracion": 58.68
+                }
+            ]
+        },
+        {
+            "fecha": "2026-04-26 23:40:13",
+            "codigo": "def filtro_bq(lista):\r\n    lista_impar = []\r\n    total = len(lista)\r\n    for letra in lista:\r\n        numero = int(letra)\r\n        if numero % 2 == 0:\r\n            lista_impar.append(numero)\r\n\r\n    lista_impar_invertida = []\r\n    cantidad = len(lista_impar)\r\n    for _ in range(cantidad):\r\n        ultimo = lista_impar[cantidad - 1]\r\n        lista_impar_invertida.append(ultimo)\r\n        cantidad -= 1\r\n    print(lista_impar_invertida)\r\n\r\n",
+            "resultados_tests": [
+                {
+                    "test": 1,
+                    "estado": "fallado",
+                    "esperado": "[8, 6, 4, 2]",
+                    "obtenido": "",
+                    "duracion": 132.61
+                },
+                {
+                    "test": 2,
+                    "estado": "fallado",
+                    "esperado": "[20, 10]",
+                    "obtenido": "",
+                    "duracion": 61.43
+                },
+                {
+                    "test": 3,
+                    "estado": "fallado",
+                    "esperado": "[]",
+                    "obtenido": "",
+                    "duracion": 73.31
+                },
+                {
+                    "test": 4,
+                    "estado": "fallado",
+                    "esperado": "[6, 4, 2]",
+                    "obtenido": "",
+                    "duracion": 76.91
+                },
+                {
+                    "test": 5,
+                    "estado": "fallado",
+                    "esperado": "[2, 0, -2, -4]",
+                    "obtenido": "",
+                    "duracion": 77.89
+                },
+                {
+                    "test": 6,
+                    "estado": "fallado",
+                    "esperado": "[]",
+                    "obtenido": "",
+                    "duracion": 55.7
+                },
+                {
+                    "test": 7,
+                    "estado": "fallado",
+                    "esperado": "[0]",
+                    "obtenido": "",
+                    "duracion": 73.56
+                },
+                {
+                    "test": 8,
+                    "estado": "fallado",
+                    "esperado": "[300, 200, 100]",
+                    "obtenido": "",
+                    "duracion": 61.99
+                },
+                {
+                    "test": 9,
+                    "estado": "fallado",
+                    "esperado": "[28, 14]",
+                    "obtenido": "",
+                    "duracion": 75.89
+                },
+                {
+                    "test": 10,
+                    "estado": "fallado",
+                    "esperado": "[2]",
+                    "obtenido": "",
+                    "duracion": 63.16
+                }
+            ]
+        },
+        {
+            "fecha": "2026-04-26 23:41:16",
+            "codigo": "def filtro_bq(lista):\r\n    lista_impar = []\r\n    total = len(lista)\r\n    for letra in lista:\r\n        numero = int(letra)\r\n        if numero % 2 == 0:\r\n            lista_impar.append(numero)\r\n\r\n    lista_impar_invertida = []\r\n    cantidad = len(lista_impar)\r\n    for _ in range(cantidad):\r\n        ultimo = lista_impar[cantidad - 1]\r\n        lista_impar_invertida.append(ultimo)\r\n        cantidad -= 1\r\n    return lista_impar_invertida\r\n\r\nstring = input()\r\nstring_vacio = \"\"\r\nfor letra in string:\r\n    if letra not in \"[] \":\r\n        string_vacio += letra\r\n\r\nlista = string_vacio.split(\",\")\r\nprint(filtro_bq(lista))",
+            "resultados_tests": [
+                {
+                    "test": 1,
+                    "estado": "timeout"
+                },
+                {
+                    "test": 2,
+                    "estado": "timeout"
+                },
+                {
+                    "test": 3,
+                    "estado": "timeout"
+                },
+                {
+                    "test": 4,
+                    "estado": "timeout"
+                },
+                {
+                    "test": 5,
+                    "estado": "timeout"
+                },
+                {
+                    "test": 6,
+                    "estado": "timeout"
+                },
+                {
+                    "test": 7,
+                    "estado": "timeout"
+                },
+                {
+                    "test": 8,
+                    "estado": "timeout"
+                },
+                {
+                    "test": 9,
+                    "estado": "timeout"
+                },
+                {
+                    "test": 10,
+                    "estado": "timeout"
+                }
+            ]
+        },
+        {
+            "fecha": "2026-04-26 23:43:09",
+            "codigo": "",
+            "resultados_tests": [
+                {
+                    "test": 1,
+                    "estado": "fallado",
+                    "esperado": "[8, 6, 4, 2]",
+                    "obtenido": "",
+                    "duracion": 78.48
+                },
+                {
+                    "test": 2,
+                    "estado": "fallado",
+                    "esperado": "[20, 10]",
+                    "obtenido": "",
+                    "duracion": 71.65
+                },
+                {
+                    "test": 3,
+                    "estado": "fallado",
+                    "esperado": "[]",
+                    "obtenido": "",
+                    "duracion": 71.37
+                },
+                {
+                    "test": 4,
+                    "estado": "fallado",
+                    "esperado": "[6, 4, 2]",
+                    "obtenido": "",
+                    "duracion": 77.55
+                },
+                {
+                    "test": 5,
+                    "estado": "fallado",
+                    "esperado": "[2, 0, -2, -4]",
+                    "obtenido": "",
+                    "duracion": 64.89
+                },
+                {
+                    "test": 6,
+                    "estado": "fallado",
+                    "esperado": "[]",
+                    "obtenido": "",
+                    "duracion": 72.81
+                },
+                {
+                    "test": 7,
+                    "estado": "fallado",
+                    "esperado": "[0]",
+                    "obtenido": "",
+                    "duracion": 63.48
+                },
+                {
+                    "test": 8,
+                    "estado": "fallado",
+                    "esperado": "[300, 200, 100]",
+                    "obtenido": "",
+                    "duracion": 62.46
+                },
+                {
+                    "test": 9,
+                    "estado": "fallado",
+                    "esperado": "[28, 14]",
+                    "obtenido": "",
+                    "duracion": 62.53
+                },
+                {
+                    "test": 10,
+                    "estado": "fallado",
+                    "esperado": "[2]",
+                    "obtenido": "",
+                    "duracion": 50.8
+                }
+            ]
+        },
+        {
+            "fecha": "2026-04-26 23:43:19",
+            "codigo": "def filtro_bq(lista):\r\n    lista_impar = []\r\n    total = len(lista)\r\n    for letra in lista:\r\n        numero = int(letra)\r\n        if numero % 2 == 0:\r\n            lista_impar.append(numero)\r\n\r\n    lista_impar_invertida = []\r\n    cantidad = len(lista_impar)\r\n    for _ in range(cantidad):\r\n        ultimo = lista_impar[cantidad - 1]\r\n        lista_impar_invertida.append(ultimo)\r\n        cantidad -= 1\r\n    return lista_impar_invertida",
+            "resultados_tests": [
+                {
+                    "test": 1,
+                    "estado": "fallado",
+                    "esperado": "[8, 6, 4, 2]",
+                    "obtenido": "",
+                    "duracion": 65.98
+                },
+                {
+                    "test": 2,
+                    "estado": "fallado",
+                    "esperado": "[20, 10]",
+                    "obtenido": "",
+                    "duracion": 54.07
+                },
+                {
+                    "test": 3,
+                    "estado": "fallado",
+                    "esperado": "[]",
+                    "obtenido": "",
+                    "duracion": 73.03
+                },
+                {
+                    "test": 4,
+                    "estado": "fallado",
+                    "esperado": "[6, 4, 2]",
+                    "obtenido": "",
+                    "duracion": 57.77
+                },
+                {
+                    "test": 5,
+                    "estado": "fallado",
+                    "esperado": "[2, 0, -2, -4]",
+                    "obtenido": "",
+                    "duracion": 70.18
+                },
+                {
+                    "test": 6,
+                    "estado": "fallado",
+                    "esperado": "[]",
+                    "obtenido": "",
+                    "duracion": 78.2
+                },
+                {
+                    "test": 7,
+                    "estado": "fallado",
+                    "esperado": "[0]",
+                    "obtenido": "",
+                    "duracion": 61.16
+                },
+                {
+                    "test": 8,
+                    "estado": "fallado",
+                    "esperado": "[300, 200, 100]",
+                    "obtenido": "",
+                    "duracion": 71.5
+                },
+                {
+                    "test": 9,
+                    "estado": "fallado",
+                    "esperado": "[28, 14]",
+                    "obtenido": "",
+                    "duracion": 63.27
+                },
+                {
+                    "test": 10,
+                    "estado": "fallado",
+                    "esperado": "[2]",
+                    "obtenido": "",
+                    "duracion": 71.62
+                }
+            ]
+        },
+        {
+            "fecha": "2026-04-26 23:44:05",
+            "codigo": "def filtro_bq(lista):\r\n    lista_impar = []\r\n    total = len(lista)\r\n    for letra in lista:\r\n        numero = int(letra)\r\n        if numero % 2 == 0:\r\n            lista_impar.append(numero)\r\n\r\n    lista_impar_invertida = []\r\n    cantidad = len(lista_impar)\r\n    for _ in range(cantidad):\r\n        ultimo = lista_impar[cantidad - 1]\r\n        lista_impar_invertida.append(ultimo)\r\n        cantidad -= 1\r\n    return lista_impar_invertida\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\nstring = input()\r\nstring_vacio = \"\"\r\nfor letra in string:\r\n    if letra not in \"[] \":\r\n        string_vacio += letra\r\n\r\nlista = string_vacio.split(\",\")\r\nprint(filtro_bq(lista))",
+            "resultados_tests": [
+                {
+                    "test": 1,
+                    "estado": "timeout"
+                },
+                {
+                    "test": 2,
+                    "estado": "timeout"
+                },
+                {
+                    "test": 3,
+                    "estado": "timeout"
+                },
+                {
+                    "test": 4,
+                    "estado": "timeout"
+                },
+                {
+                    "test": 5,
+                    "estado": "timeout"
+                },
+                {
+                    "test": 6,
+                    "estado": "timeout"
+                },
+                {
+                    "test": 7,
+                    "estado": "timeout"
+                },
+                {
+                    "test": 8,
+                    "estado": "timeout"
+                },
+                {
+                    "test": 9,
+                    "estado": "timeout"
+                },
+                {
+                    "test": 10,
+                    "estado": "timeout"
+                }
+            ]
+        },
+        {
+            "fecha": "2026-04-26 23:51:57",
+            "codigo": "def filtro_bq(lista):\r\n    lista_impar = []\r\n    total = len(lista)\r\n    for letra in lista:\r\n        numero = int(letra)\r\n        if numero % 2 == 0:\r\n            lista_impar.append(numero)\r\n\r\n    lista_impar_invertida = []\r\n    cantidad = len(lista_impar)\r\n    for _ in range(cantidad):\r\n        ultimo = lista_impar[cantidad - 1]\r\n        lista_impar_invertida.append(ultimo)\r\n        cantidad -= 1\r\n    return lista_impar_invertida\r\n\r\nstring = input()\r\nstring_vacio = \"\"\r\nfor letra in string:\r\n    if letra not in \"[] \":\r\n        string_vacio += letra\r\n\r\nlista = string_vacio.split(\",\")\r\nprint(filtro_bq(lista))",
+            "resultados_tests": [
+                {
+                    "test": 1,
+                    "estado": "pasado",
+                    "duracion": 59.03
+                },
+                {
+                    "test": 2,
+                    "estado": "pasado",
+                    "duracion": 58.81
+                },
+                {
+                    "test": 3,
+                    "estado": "pasado",
+                    "duracion": 54.76
+                },
+                {
+                    "test": 4,
+                    "estado": "pasado",
+                    "duracion": 57.44
+                },
+                {
+                    "test": 5,
+                    "estado": "pasado",
+                    "duracion": 49.14
+                },
+                {
+                    "test": 6,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 24, in <module>\n  File \"<string>\", line 5, in filtro_bq\nValueError: invalid literal for int() with base 10: ''",
+                    "duracion": 54.14
+                },
+                {
+                    "test": 7,
+                    "estado": "pasado",
+                    "duracion": 62.42
+                },
+                {
+                    "test": 8,
+                    "estado": "pasado",
+                    "duracion": 53.87
+                },
+                {
+                    "test": 9,
+                    "estado": "pasado",
+                    "duracion": 60.4
+                },
+                {
+                    "test": 10,
+                    "estado": "pasado",
+                    "duracion": 59.71
+                }
+            ]
+        }
+    ],
+    "3-2": [
+        {
+            "fecha": "2026-04-26 23:12:11",
+            "codigo": "",
+            "resultados_tests": [
+                {
+                    "test": 1,
+                    "estado": "fallado",
+                    "esperado": "Agente: beaqs | Total: $46.50",
+                    "obtenido": "",
+                    "duracion": 66.51
+                },
+                {
+                    "test": 2,
+                    "estado": "fallado",
+                    "esperado": "Agente: Neo | Total: $50.00",
+                    "obtenido": "",
+                    "duracion": 41.55
+                },
+                {
+                    "test": 3,
+                    "estado": "fallado",
+                    "esperado": "Agente: Trinity | Total: $99.99",
+                    "obtenido": "",
+                    "duracion": 57.31
+                },
+                {
+                    "test": 4,
+                    "estado": "fallado",
+                    "esperado": "Agente: Morpheus | Total: $0.00",
+                    "obtenido": "",
+                    "duracion": 44.88
+                },
+                {
+                    "test": 5,
+                    "estado": "fallado",
+                    "esperado": "Agente: Smith | Total: $0.00",
+                    "obtenido": "",
+                    "duracion": 67.03
+                },
+                {
+                    "test": 6,
+                    "estado": "fallado",
+                    "esperado": "Agente: Cypher | Total: $6.67",
+                    "obtenido": "",
+                    "duracion": 73.89
+                },
+                {
+                    "test": 7,
+                    "estado": "fallado",
+                    "esperado": "Agente: A | Total: $111.00",
+                    "obtenido": "",
+                    "duracion": 75.73
+                },
+                {
+                    "test": 8,
+                    "estado": "fallado",
+                    "esperado": "Agente: X | Total: $54.39",
+                    "obtenido": "",
+                    "duracion": 65.32
+                },
+                {
+                    "test": 9,
+                    "estado": "fallado",
+                    "esperado": "Agente: Ghost | Total: $100.00",
+                    "obtenido": "",
+                    "duracion": 43.75
+                },
+                {
+                    "test": 10,
+                    "estado": "fallado",
+                    "esperado": "Agente: Niobe | Total: $100.00",
+                    "obtenido": "",
+                    "duracion": 46.62
+                }
+            ]
+        },
+        {
+            "fecha": "2026-04-26 23:16:44",
+            "codigo": "print(\"¡Hola BQ! Escribe tu código aquí...\")",
+            "resultados_tests": [
+                {
+                    "test": 1,
+                    "estado": "fallado",
+                    "esperado": "Agente: beaqs | Total: $46.50",
+                    "obtenido": "¡Hola BQ! Escribe tu código aquí...",
+                    "duracion": 72.97
+                },
+                {
+                    "test": 2,
+                    "estado": "fallado",
+                    "esperado": "Agente: Neo | Total: $50.00",
+                    "obtenido": "¡Hola BQ! Escribe tu código aquí...",
+                    "duracion": 50.63
+                },
+                {
+                    "test": 3,
+                    "estado": "fallado",
+                    "esperado": "Agente: Trinity | Total: $99.99",
+                    "obtenido": "¡Hola BQ! Escribe tu código aquí...",
+                    "duracion": 50.89
+                },
+                {
+                    "test": 4,
+                    "estado": "fallado",
+                    "esperado": "Agente: Morpheus | Total: $0.00",
+                    "obtenido": "¡Hola BQ! Escribe tu código aquí...",
+                    "duracion": 53.04
+                },
+                {
+                    "test": 5,
+                    "estado": "fallado",
+                    "esperado": "Agente: Smith | Total: $0.00",
+                    "obtenido": "¡Hola BQ! Escribe tu código aquí...",
+                    "duracion": 40.61
+                },
+                {
+                    "test": 6,
+                    "estado": "fallado",
+                    "esperado": "Agente: Cypher | Total: $6.67",
+                    "obtenido": "¡Hola BQ! Escribe tu código aquí...",
+                    "duracion": 56.44
+                },
+                {
+                    "test": 7,
+                    "estado": "fallado",
+                    "esperado": "Agente: A | Total: $111.00",
+                    "obtenido": "¡Hola BQ! Escribe tu código aquí...",
+                    "duracion": 58.49
+                },
+                {
+                    "test": 8,
+                    "estado": "fallado",
+                    "esperado": "Agente: X | Total: $54.39",
+                    "obtenido": "¡Hola BQ! Escribe tu código aquí...",
+                    "duracion": 61.07
+                },
+                {
+                    "test": 9,
+                    "estado": "fallado",
+                    "esperado": "Agente: Ghost | Total: $100.00",
+                    "obtenido": "¡Hola BQ! Escribe tu código aquí...",
+                    "duracion": 77.01
+                },
+                {
+                    "test": 10,
+                    "estado": "fallado",
+                    "esperado": "Agente: Niobe | Total: $100.00",
+                    "obtenido": "¡Hola BQ! Escribe tu código aquí...",
+                    "duracion": 52.71
+                }
+            ]
+        },
+        {
+            "fecha": "2026-04-26 23:16:51",
+            "codigo": "",
+            "resultados_tests": [
+                {
+                    "test": 1,
+                    "estado": "fallado",
+                    "esperado": "Agente: beaqs | Total: $46.50",
+                    "obtenido": "",
+                    "duracion": 68.01
+                },
+                {
+                    "test": 2,
+                    "estado": "fallado",
+                    "esperado": "Agente: Neo | Total: $50.00",
+                    "obtenido": "",
+                    "duracion": 49.92
+                },
+                {
+                    "test": 3,
+                    "estado": "fallado",
+                    "esperado": "Agente: Trinity | Total: $99.99",
+                    "obtenido": "",
+                    "duracion": 47.6
+                },
+                {
+                    "test": 4,
+                    "estado": "fallado",
+                    "esperado": "Agente: Morpheus | Total: $0.00",
+                    "obtenido": "",
+                    "duracion": 47.13
+                },
+                {
+                    "test": 5,
+                    "estado": "fallado",
+                    "esperado": "Agente: Smith | Total: $0.00",
+                    "obtenido": "",
+                    "duracion": 61.28
+                },
+                {
+                    "test": 6,
+                    "estado": "fallado",
+                    "esperado": "Agente: Cypher | Total: $6.67",
+                    "obtenido": "",
+                    "duracion": 61.33
+                },
+                {
+                    "test": 7,
+                    "estado": "fallado",
+                    "esperado": "Agente: A | Total: $111.00",
+                    "obtenido": "",
+                    "duracion": 49.61
+                },
+                {
+                    "test": 8,
+                    "estado": "fallado",
+                    "esperado": "Agente: X | Total: $54.39",
+                    "obtenido": "",
+                    "duracion": 41.53
+                },
+                {
+                    "test": 9,
+                    "estado": "fallado",
+                    "esperado": "Agente: Ghost | Total: $100.00",
+                    "obtenido": "",
+                    "duracion": 48.79
+                },
+                {
+                    "test": 10,
+                    "estado": "fallado",
+                    "esperado": "Agente: Niobe | Total: $100.00",
+                    "obtenido": "",
+                    "duracion": 44.14
+                }
+            ]
+        }
+    ],
+    "3-3": [
+        {
+            "fecha": "2026-04-26 23:16:31",
+            "codigo": "print(\"¡Hola BQ! Escribe tu código aquí...\")",
+            "resultados_tests": [
+                {
+                    "test": 1,
+                    "estado": "fallado",
+                    "esperado": "Online",
+                    "obtenido": "¡Hola BQ! Escribe tu código aquí...",
+                    "duracion": 79.29
+                },
+                {
+                    "test": 2,
+                    "estado": "fallado",
+                    "esperado": "Offline",
+                    "obtenido": "¡Hola BQ! Escribe tu código aquí...",
+                    "duracion": 41.61
+                },
+                {
+                    "test": 3,
+                    "estado": "fallado",
+                    "esperado": "Beta Online",
+                    "obtenido": "¡Hola BQ! Escribe tu código aquí...",
+                    "duracion": 46.86
+                },
+                {
+                    "test": 4,
+                    "estado": "fallado",
+                    "esperado": "Offline",
+                    "obtenido": "¡Hola BQ! Escribe tu código aquí...",
+                    "duracion": 65.93
+                },
+                {
+                    "test": 5,
+                    "estado": "fallado",
+                    "esperado": "Online Offline",
+                    "obtenido": "¡Hola BQ! Escribe tu código aquí...",
+                    "duracion": 45.22
+                },
+                {
+                    "test": 6,
+                    "estado": "fallado",
+                    "esperado": "True",
+                    "obtenido": "¡Hola BQ! Escribe tu código aquí...",
+                    "duracion": 45.93
+                },
+                {
+                    "test": 7,
+                    "estado": "fallado",
+                    "esperado": "Online",
+                    "obtenido": "¡Hola BQ! Escribe tu código aquí...",
+                    "duracion": 73.81
+                },
+                {
+                    "test": 8,
+                    "estado": "fallado",
+                    "esperado": "True",
+                    "obtenido": "¡Hola BQ! Escribe tu código aquí...",
+                    "duracion": 56.03
+                },
+                {
+                    "test": 9,
+                    "estado": "fallado",
+                    "esperado": "Online",
+                    "obtenido": "¡Hola BQ! Escribe tu código aquí...",
+                    "duracion": 61.59
+                },
+                {
+                    "test": 10,
+                    "estado": "fallado",
+                    "esperado": "True",
+                    "obtenido": "¡Hola BQ! Escribe tu código aquí...",
+                    "duracion": 46.02
+                }
+            ]
+        },
+        {
+            "fecha": "2026-04-26 23:16:37",
+            "codigo": "",
+            "resultados_tests": [
+                {
+                    "test": 1,
+                    "estado": "fallado",
+                    "esperado": "Online",
+                    "obtenido": "",
+                    "duracion": 65.84
+                },
+                {
+                    "test": 2,
+                    "estado": "fallado",
+                    "esperado": "Offline",
+                    "obtenido": "",
+                    "duracion": 42.96
+                },
+                {
+                    "test": 3,
+                    "estado": "fallado",
+                    "esperado": "Beta Online",
+                    "obtenido": "",
+                    "duracion": 48.24
+                },
+                {
+                    "test": 4,
+                    "estado": "fallado",
+                    "esperado": "Offline",
+                    "obtenido": "",
+                    "duracion": 44.1
+                },
+                {
+                    "test": 5,
+                    "estado": "fallado",
+                    "esperado": "Online Offline",
+                    "obtenido": "",
+                    "duracion": 48.02
+                },
+                {
+                    "test": 6,
+                    "estado": "fallado",
+                    "esperado": "True",
+                    "obtenido": "",
+                    "duracion": 44.03
+                },
+                {
+                    "test": 7,
+                    "estado": "fallado",
+                    "esperado": "Online",
+                    "obtenido": "",
+                    "duracion": 51.47
+                },
+                {
+                    "test": 8,
+                    "estado": "fallado",
+                    "esperado": "True",
+                    "obtenido": "",
+                    "duracion": 42.96
+                },
+                {
+                    "test": 9,
+                    "estado": "fallado",
+                    "esperado": "Online",
+                    "obtenido": "",
+                    "duracion": 50.31
+                },
+                {
+                    "test": 10,
+                    "estado": "fallado",
+                    "esperado": "True",
+                    "obtenido": "",
+                    "duracion": 51.7
                 }
             ]
         }

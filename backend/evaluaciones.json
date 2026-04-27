@@ -1,137 +1,478 @@
 [
     {
         "id": 1,
-        "titulo": "1. Introducción",
+        "titulo": "Misión 1: Fundamentos y POO",
         "tipo": "Sets",
+        "contenido": "### 🧠 Archivo de Inteligencia: Fundamentos y POO\n\nAntes de lanzarte a codear, necesitas dominar estas herramientas tácticas:\n\n* **Manipulación Avanzada:** Las listas por comprensión te permiten crear listas filtrando datos en una sola línea `[exp para exp in lista if cond]`. El slicing (`secuencia[inicio:término:pasos]`) sirve para invertir o rebanar. Los f-strings (`f'Hola {nombre}'`) inyectan variables en texto de forma limpia.\n* **Programación Orientada a Objetos (POO):** Las variables de instancia (`self.x`) pertenecen a cada objeto. Las variables de clase se comparten entre todas las instancias. Usamos `_` para atributos protegidos y `__` para ultra-privados (lo que activa el name mangling: `_NombreClase__atributo`).\n* **Archivos (I/O):** Usa `open()` especificando `encoding='utf-8'` para no perder tildes. Usa `with` (Context Managers) para cerrar archivos automáticamente pase lo que pase. Modos `wb` o `rb` manipulan bytes en vez de strings.\n* **Typing:** Anotar variables (`num: int = 5`) y retornos (`-> str:`) hace el código profesional. Apóyate en el módulo `typing` para usar `List`, `Optional` y `Union`.",
+        "curso_id": 1,
         "preguntas": [
             {
                 "id": 1,
                 "titulo": "1. El Filtro de BQ",
-                "objetivo": "Enunciado: Recibes una lista de números enteros. Utilizando listas por comprensión, extrae únicamente los números pares. Luego, usando slicing, retorna esa nueva lista invertida.",
+                "objetivo": "Escribe una función `filtro_bq(lista)` que reciba una lista de números enteros. Utilizando *listas por comprensión*, extrae únicamente los números pares. Luego, usando *slicing*, retorna esa nueva lista invertida.",
                 "casos_prueba": [
                     {
-                        "input": "[1, 2, 3, 4, 5, 6, 7, 8]",
+                        "input": "print(filtro_bq([1, 2, 3, 4, 5, 6, 7, 8]))",
                         "output": "[8, 6, 4, 2]"
+                    },
+                    {
+                        "input": "print(filtro_bq([10, 15, 20, 25]))",
+                        "output": "[20, 10]"
+                    },
+                    {
+                        "input": "print(filtro_bq([1, 3, 5, 7]))",
+                        "output": "[]"
+                    },
+                    {
+                        "input": "print(filtro_bq([2, 4, 6]))",
+                        "output": "[6, 4, 2]"
+                    },
+                    {
+                        "input": "print(filtro_bq([-4, -3, -2, -1, 0, 1, 2]))",
+                        "output": "[2, 0, -2, -4]"
+                    },
+                    {
+                        "input": "print(filtro_bq([0]))",
+                        "output": "[0]"
+                    },
+                    {
+                        "input": "print(filtro_bq([100, 200, 300]))",
+                        "output": "[300, 200, 100]"
+                    },
+                    {
+                        "input": "print(filtro_bq([7, 14, 21, 28]))",
+                        "output": "[28, 14]"
+                    },
+                    {
+                        "input": "print(filtro_bq([2]))",
+                        "output": "[2]"
+                    },
+                    {
+                        "input": "print(filtro_bq([8, 8, 8]))",
+                        "output": "[8, 8, 8]"
                     }
                 ]
             },
             {
                 "id": 2,
-                "titulo": "2. Reporte de Misión (Typing & Strings)",
-                "objetivo": "Escribe una función llamada generar_reporte utilizando Type Hinting. Debe recibir un nombre (str), cantidad (int) y un precio (float), y retornar -> str. Utiliza un f-string para retornar exactamente: \"Agente: [nombre] | Total: $[cantidad * precio (con 2 decimales)]\".",
+                "titulo": "2. Reporte de Misión",
+                "objetivo": "Escribe una función `generar_reporte(nombre, cantidad, precio)`. Utiliza un f-string para retornar exactamente: 'Agente: [nombre] | Total: $[cantidad * precio (con 2 decimales)]'.",
                 "casos_prueba": [
                     {
-                        "input": "generar_reporte(\"beaqs\", 3, 15.5)",
-                        "output": "\"Agente: beaqs | Total: $46.50\""
+                        "input": "print(generar_reporte('beaqs', 3, 15.5))",
+                        "output": "Agente: beaqs | Total: $46.50"
+                    },
+                    {
+                        "input": "print(generar_reporte('Neo', 5, 10.0))",
+                        "output": "Agente: Neo | Total: $50.00"
+                    },
+                    {
+                        "input": "print(generar_reporte('Trinity', 1, 99.99))",
+                        "output": "Agente: Trinity | Total: $99.99"
+                    },
+                    {
+                        "input": "print(generar_reporte('Morpheus', 0, 50.5))",
+                        "output": "Agente: Morpheus | Total: $0.00"
+                    },
+                    {
+                        "input": "print(generar_reporte('Smith', 10, 0.0))",
+                        "output": "Agente: Smith | Total: $0.00"
+                    },
+                    {
+                        "input": "print(generar_reporte('Cypher', 2, 3.333))",
+                        "output": "Agente: Cypher | Total: $6.67"
+                    },
+                    {
+                        "input": "print(generar_reporte('A', 100, 1.11))",
+                        "output": "Agente: A | Total: $111.00"
+                    },
+                    {
+                        "input": "print(generar_reporte('X', 7, 7.77))",
+                        "output": "Agente: X | Total: $54.39"
+                    },
+                    {
+                        "input": "print(generar_reporte('Ghost', 4, 25.0))",
+                        "output": "Agente: Ghost | Total: $100.00"
+                    },
+                    {
+                        "input": "print(generar_reporte('Niobe', 3, 33.3333))",
+                        "output": "Agente: Niobe | Total: $100.00"
                     }
                 ]
             },
             {
                 "id": 3,
-                "titulo": "3. Tu Primer Servidor (POO Básica)",
-                "objetivo": "Define una clase Servidor. En su inicializador, debe recibir un nombre y establecer un atributo de instancia estado igual a \"Offline\". Crea un método encender() que cambie su estado a \"Online\".",
+                "titulo": "3. Tu Primer Servidor",
+                "objetivo": "Define una clase `Servidor`. En su inicializador, debe recibir un `nombre` y establecer un atributo de instancia `estado` igual a 'Offline'. Crea un método `encender()` que cambie su estado a 'Online'.",
                 "casos_prueba": [
                     {
-                        "input": "s = Servidor(\"Nexus\"); s.encender(); print(s.estado)",
-                        "output": "\"Online\""
+                        "input": "s = Servidor('Nexus')\ns.encender()\nprint(s.estado)",
+                        "output": "Online"
+                    },
+                    {
+                        "input": "s = Servidor('Alpha')\ns.encender()\nprint(s.estado)",
+                        "output": "Online"
+                    },
+                    {
+                        "input": "s = Servidor('Beta')\ns.encender()\nprint(s.estado)",
+                        "output": "Online"
+                    },
+                    {
+                        "input": "s = Servidor('Gamma')\nprint(s.estado)",
+                        "output": "Offline"
+                    },
+                    {
+                        "input": "s = Servidor('Delta')\ns.encender()\nprint(s.estado)",
+                        "output": "Online"
+                    },
+                    {
+                        "input": "s = Servidor('Epsilon')\ns.encender()\nprint(s.estado)",
+                        "output": "Online"
+                    },
+                    {
+                        "input": "s = Servidor('Zeta')\nprint(s.estado)",
+                        "output": "Offline"
+                    },
+                    {
+                        "input": "s = Servidor('Omega')\ns.encender()\nprint(s.estado)",
+                        "output": "Online"
+                    },
+                    {
+                        "input": "s = Servidor('Sigma')\ns.encender()\nprint(s.estado)",
+                        "output": "Online"
+                    },
+                    {
+                        "input": "s = Servidor('Theta')\nprint(s.estado)",
+                        "output": "Offline"
                     }
                 ]
             },
             {
                 "id": 4,
-                "titulo": "4. Registro Cuántico (Variables de Clase)",
-                "objetivo": "Crea una clase Usuario que contenga una variable de clase llamada correlativo inicializada en 1. Cada vez que instancies un usuario en el __init__, asígnale un atributo de instancia id igual al correlativo actual, y luego aumenta el correlativo de la clase en 1.",
+                "titulo": "4. Registro Cuántico",
+                "objetivo": "Crea una clase `Usuario` con una variable de clase `correlativo = 1`. Al instanciarla, asigna un atributo de instancia `id` igual al correlativo actual, y luego aumenta el correlativo de la clase en 1.",
                 "casos_prueba": [
                     {
-                        "input": "u1 = Usuario(); u2 = Usuario(); print(u1.id, u2.id)",
+                        "input": "Usuario.correlativo = 1\nu1 = Usuario()\nu2 = Usuario()\nprint(f'{u1.id} {u2.id}')",
                         "output": "1 2"
+                    },
+                    {
+                        "input": "Usuario.correlativo = 1\nu = Usuario()\nprint(u.id)",
+                        "output": "1"
+                    },
+                    {
+                        "input": "Usuario.correlativo = 1\nu1 = Usuario()\nu2 = Usuario()\nu3 = Usuario()\nprint(u3.id)",
+                        "output": "3"
+                    },
+                    {
+                        "input": "Usuario.correlativo = 1\nu1 = Usuario()\nprint(Usuario.correlativo)",
+                        "output": "2"
+                    },
+                    {
+                        "input": "Usuario.correlativo = 1\nusers = [Usuario() for _ in range(5)]\nprint(users[-1].id)",
+                        "output": "5"
+                    },
+                    {
+                        "input": "Usuario.correlativo = 10\nu = Usuario()\nprint(u.id)",
+                        "output": "10"
+                    },
+                    {
+                        "input": "Usuario.correlativo = 1\nu1 = Usuario()\nu2 = Usuario()\nprint(u1.id == u2.id)",
+                        "output": "False"
+                    },
+                    {
+                        "input": "Usuario.correlativo = 1\n[Usuario() for _ in range(10)]\nprint(Usuario.correlativo)",
+                        "output": "11"
+                    },
+                    {
+                        "input": "Usuario.correlativo = 5\nu1 = Usuario()\nu2 = Usuario()\nprint(f'{u1.id} {u2.id}')",
+                        "output": "5 6"
+                    },
+                    {
+                        "input": "Usuario.correlativo = 1\nprint(hasattr(Usuario, 'correlativo'))",
+                        "output": "True"
                     }
                 ]
             },
             {
                 "id": 5,
-                "titulo": "5. Bóveda de Datos (Encapsulamiento Convencional)",
-                "objetivo": "Construye una clase Cuenta con un atributo protegido _saldo (inicial 0). Implementa un método depositar(monto) que sume al saldo, y un método obtener_saldo() que lo retorne.",
+                "titulo": "5. Bóveda de Datos",
+                "objetivo": "Construye una clase `Cuenta` con un atributo protegido `_saldo` (inicial 0). Implementa un método `depositar(monto)` que sume al saldo, y `obtener_saldo()` que lo retorne.",
                 "casos_prueba": [
                     {
-                        "input": "c = Cuenta(); c.depositar(100); print(c.obtener_saldo())",
+                        "input": "c = Cuenta()\nc.depositar(100)\nprint(c.obtener_saldo())",
                         "output": "100"
+                    },
+                    {
+                        "input": "c = Cuenta()\nprint(c.obtener_saldo())",
+                        "output": "0"
+                    },
+                    {
+                        "input": "c = Cuenta()\nc.depositar(50)\nc.depositar(50)\nprint(c.obtener_saldo())",
+                        "output": "100"
+                    },
+                    {
+                        "input": "c = Cuenta()\nc.depositar(10.5)\nprint(c.obtener_saldo())",
+                        "output": "10.5"
+                    },
+                    {
+                        "input": "c = Cuenta()\nc.depositar(999)\nprint(c.obtener_saldo())",
+                        "output": "999"
+                    },
+                    {
+                        "input": "c = Cuenta()\nc.depositar(250)\nprint(c.obtener_saldo())",
+                        "output": "250"
+                    },
+                    {
+                        "input": "c = Cuenta()\nc.depositar(1)\nprint(c.obtener_saldo())",
+                        "output": "1"
+                    },
+                    {
+                        "input": "c = Cuenta()\nc.depositar(33.3)\nprint(c.obtener_saldo())",
+                        "output": "33.3"
+                    },
+                    {
+                        "input": "c = Cuenta()\nc.depositar(500)\nc.depositar(500)\nprint(c.obtener_saldo())",
+                        "output": "1000"
+                    },
+                    {
+                        "input": "c = Cuenta()\nc.depositar(777)\nprint(c.obtener_saldo())",
+                        "output": "777"
                     }
                 ]
             },
             {
                 "id": 6,
-                "titulo": "6. Infiltración de Sistema (Name Mangling)",
-                "objetivo": "Existe una clase ya definida en el sistema llamada SistemaSeguridad que en su __init__ define un atributo ultra-privado: self.__password = \"BQ_Admin\". Has logrado instanciarla como sis = SistemaSeguridad(). Escribe la línea de código exacta (usando el truco de Python) para imprimir esa contraseña vulnerando el encapsulamiento.",
+                "titulo": "6. Infiltración de Sistema",
+                "objetivo": "Existe una clase predefinida en la memoria llamada `SistemaSeguridad` con `self.__password`. Crea una función `infiltrar(sis)` que reciba la instancia y retorne su contraseña vulnerando el encapsulamiento usando el name mangling de Python.",
                 "casos_prueba": [
                     {
-                        "input": "sis = SistemaSeguridad()",
-                        "output": "\"BQ_Admin\""
+                        "input": "class SistemaSeguridad:\n    def __init__(self, p): self.__password = p\nsis = SistemaSeguridad('BQ_Admin')\nprint(infiltrar(sis))",
+                        "output": "BQ_Admin"
+                    },
+                    {
+                        "input": "class SistemaSeguridad:\n    def __init__(self, p): self.__password = p\nsis = SistemaSeguridad('Hack1')\nprint(infiltrar(sis))",
+                        "output": "Hack1"
+                    },
+                    {
+                        "input": "class SistemaSeguridad:\n    def __init__(self, p): self.__password = p\nsis = SistemaSeguridad('123')\nprint(infiltrar(sis))",
+                        "output": "123"
+                    },
+                    {
+                        "input": "class SistemaSeguridad:\n    def __init__(self, p): self.__password = p\nsis = SistemaSeguridad('Admin')\nprint(infiltrar(sis))",
+                        "output": "Admin"
+                    },
+                    {
+                        "input": "class SistemaSeguridad:\n    def __init__(self, p): self.__password = p\nsis = SistemaSeguridad('Root')\nprint(infiltrar(sis))",
+                        "output": "Root"
+                    },
+                    {
+                        "input": "class SistemaSeguridad:\n    def __init__(self, p): self.__password = p\nsis = SistemaSeguridad('Pass')\nprint(infiltrar(sis))",
+                        "output": "Pass"
+                    },
+                    {
+                        "input": "class SistemaSeguridad:\n    def __init__(self, p): self.__password = p\nsis = SistemaSeguridad('None')\nprint(infiltrar(sis))",
+                        "output": "None"
+                    },
+                    {
+                        "input": "class SistemaSeguridad:\n    def __init__(self, p): self.__password = p\nsis = SistemaSeguridad('qwerty')\nprint(infiltrar(sis))",
+                        "output": "qwerty"
+                    },
+                    {
+                        "input": "class SistemaSeguridad:\n    def __init__(self, p): self.__password = p\nsis = SistemaSeguridad('Beyond')\nprint(infiltrar(sis))",
+                        "output": "Beyond"
+                    },
+                    {
+                        "input": "class SistemaSeguridad:\n    def __init__(self, p): self.__password = p\nsis = SistemaSeguridad('Quest')\nprint(infiltrar(sis))",
+                        "output": "Quest"
                     }
                 ]
             },
             {
                 "id": 7,
-                "titulo": "7. Lectura Segura (Context Managers)",
-                "objetivo": "Escribe una función que reciba el nombre de un archivo. Utilizando la sentencia with, abre el archivo en modo lectura y con encoding utf-8. Retorna una lista por comprensión que contenga solo las líneas del archivo que posean más de 5 caracteres. (Nota: El compilador creará un archivo virtual datos.txt para probar tu función).",
+                "titulo": "7. Lectura Segura",
+                "objetivo": "Escribe una función `leer_archivo(texto)`. Retorna una lista por comprensión con las palabras que posean estrictamente más de 5 caracteres.",
                 "casos_prueba": [
                     {
-                        "input": "[\"Hola\", \"Bienvenido a BQ\", \"Test\"]",
-                        "output": "[\"Bienvenido a BQ\"]"
+                        "input": "print(leer_archivo('Hola, Bienvenido a BQ, Test'))",
+                        "output": "['Bienvenido']"
+                    },
+                    {
+                        "input": "print(leer_archivo('123456, 123'))",
+                        "output": "['123456,']"
+                    },
+                    {
+                        "input": "print(leer_archivo('a, abcdef'))",
+                        "output": "['abcdef']"
+                    },
+                    {
+                        "input": "print(leer_archivo('Python, Java, C'))",
+                        "output": "['Python,']"
+                    },
+                    {
+                        "input": "print(leer_archivo('12345, 123456'))",
+                        "output": "['12345,', '123456']"
+                    },
+                    {
+                        "input": "print(leer_archivo('BeyondQuest, BQ'))",
+                        "output": "['BeyondQuest,']"
+                    },
+                    {
+                        "input": "print(leer_archivo('Hola Mundo, Hello World'))",
+                        "output": "['Mundo,']"
+                    },
+                    {
+                        "input": "print(leer_archivo('abc, def, ghi'))",
+                        "output": "[]"
+                    },
+                    {
+                        "input": "print(leer_archivo('1234567'))",
+                        "output": "['1234567']"
+                    },
+                    {
+                        "input": "print(leer_archivo('murcielago, sol'))",
+                        "output": "['murcielago,']"
                     }
                 ]
             },
             {
                 "id": 8,
-                "titulo": "8. Fragmentos de Bytes (I/O Binario",
-                "objetivo": "Crea una función que reciba un string. Conviértelo a bytes, concaténale estrictamente los bytes b\"_BQC\", y retorna un número entero que represente la longitud total del objeto binario resultante",
+                "titulo": "8. Fragmentos de Bytes",
+                "objetivo": "Crea una función `procesar_bytes(texto)`. Conviértelo a bytes, concaténale estrictamente `b'_BQC'`, y retorna un entero con la longitud total del objeto binario.",
                 "casos_prueba": [
                     {
-                        "input": "\"Data\"",
+                        "input": "print(procesar_bytes('Data'))",
+                        "output": "8"
+                    },
+                    {
+                        "input": "print(procesar_bytes('A'))",
+                        "output": "5"
+                    },
+                    {
+                        "input": "print(procesar_bytes('Hola Mundo'))",
+                        "output": "14"
+                    },
+                    {
+                        "input": "print(procesar_bytes('BQ'))",
+                        "output": "6"
+                    },
+                    {
+                        "input": "print(procesar_bytes('Python'))",
+                        "output": "10"
+                    },
+                    {
+                        "input": "print(procesar_bytes('1234567890'))",
+                        "output": "14"
+                    },
+                    {
+                        "input": "print(procesar_bytes('abcde'))",
+                        "output": "9"
+                    },
+                    {
+                        "input": "print(procesar_bytes('BeyondQuest'))",
+                        "output": "15"
+                    },
+                    {
+                        "input": "print(procesar_bytes('x'))",
+                        "output": "5"
+                    },
+                    {
+                        "input": "print(procesar_bytes('test'))",
                         "output": "8"
                     }
                 ]
             },
             {
                 "id": 9,
-                "titulo": "9. Arquitectura Estricta (Typing Avanzado)",
-                "objetivo": "Importa List, Union y Optional. Crea la función procesar_datos(lista, bono). La lista debe estar tipada para recibir enteros o flotantes. El bono debe ser opcional (un entero o None). La función debe retornar la suma total de la lista más el bono (si el bono es None, súmale 0).",
+                "titulo": "9. Arquitectura Estricta",
+                "objetivo": "Crea la función `procesar_datos(lista, bono)`. Retorna la suma total de los valores de la lista más el bono.",
                 "casos_prueba": [
                     {
-                        "input": "procesar_datos([1.5, 2.5, 3.0], 10)",
+                        "input": "print(procesar_datos([1.5, 2.5, 3.0], 10))",
                         "output": "17.0"
+                    },
+                    {
+                        "input": "print(procesar_datos([1, 2, 3], 0))",
+                        "output": "6"
+                    },
+                    {
+                        "input": "print(procesar_datos([0, 0, 0], 5))",
+                        "output": "5"
+                    },
+                    {
+                        "input": "print(procesar_datos([10.5, 0.5, 0], 0))",
+                        "output": "11.0"
+                    },
+                    {
+                        "input": "print(procesar_datos([-5, 5, 0], 0))",
+                        "output": "0"
+                    },
+                    {
+                        "input": "print(procesar_datos([100, 0, 0], 50))",
+                        "output": "150"
+                    },
+                    {
+                        "input": "print(procesar_datos([1, 1, 1], 10))",
+                        "output": "13"
+                    },
+                    {
+                        "input": "print(procesar_datos([0.0, 0, 0], 0))",
+                        "output": "0.0"
+                    },
+                    {
+                        "input": "print(procesar_datos([-10.5, -2.5, 0], 13))",
+                        "output": "0.0"
+                    },
+                    {
+                        "input": "print(procesar_datos([2, 2, 2], 2))",
+                        "output": "8"
                     }
                 ]
             },
             {
                 "id": 10,
                 "titulo": "10. El Motor de BeyondQuest",
-                "objetivo": "Diseña la arquitectura núcleo de la clase Terminal.\n\nDebe tener una variable de clase sesiones que inicie en 0.\n\nAl instanciarla __init__(self, usuario: str), debe aumentar las sesiones globales en 1 y crear un atributo ultra-privado (__historial) inicializado como una lista vacía.\n\nImplementa un método ejecutar(comando: str) -> str que agregue el comando al historial y retorne el f-string exacto: \"[{usuario}] ejecutó: {comando}\".\n\nCrea el método público ver_historial() que retorne la lista de comandos usando las reglas correctas de encapsulamiento.",
+                "objetivo": "Crea la clase `Terminal`. Variable de clase `sesiones = 0`. El `__init__(self, usuario)` aumenta sesiones en 1 y crea `__historial = []`. `ejecutar(comando)` guarda en historial y retorna '[usuario] ejecutó: comando'.",
                 "casos_prueba": [
                     {
-                        "input": "t = Terminal(\"beaqs\"); print(t.ejecutar(\"init\")); print(t.ver_historial()); print(Terminal.sesiones)",
-                        "output": "\"[beaqs] ejecutó: init\" [\"init\"] 1"
-                    }
-                ]
-            }
-        ],
-        "contenido": "🧠 Archivo de Inteligencia: Fundamentos y POO\nAntes de lanzarte a codear, necesitas dominar estas herramientas tácticas:\n\nManipulación Avanzada (Listas y Strings): * Las listas por comprensión te permiten crear listas nuevas filtrando datos en una sola línea mediante la sintaxis [expresión for elemento in lista if condición].\n\nEl slicing (secuencia[inicio:término:pasos]) es tu mejor amigo para invertir o rebanar arreglos.\n\nLos strings son inmutables; no puedes cambiar un carácter sin crear un string nuevo. Para inyectar variables en texto de forma limpia, domina los f-strings (f\"Hola {nombre}\").\n\nProgramación Orientada a Objetos (POO): * Las variables de instancia (creadas en __init__ con self.) pertenecen a cada objeto individual. Las variables de clase se declaran fuera del __init__ y comparten su valor entre todas las instancias.\n\nEncapsulamiento: Ocultamos información interna usando un guion bajo _ como convención de privacidad. Si usamos doble guion bajo __, Python aplica name mangling (ocultamiento forzado), renombrando la variable a _NombreClase__atributo.\n\nArchivos (I/O) y Seguridad: * Al leer archivos (open()), es vital especificar el encoding='utf-8' para no perder caracteres especiales como las tildes.\n\nPara evitar fugas de memoria o archivos que queden abiertos tras un error, usamos Context Managers mediante la sentencia with, la cual ejecuta los métodos invisibles __enter__ y __exit__.\n\nSe pueden manipular archivos como secuencias de bytes usando modos como wb o rb.\n\nTipado Estático (Typing): * Anotar tus variables (numero: int = 5) y retornos (-> str:) hace el código predecible y profesional.\n\nApóyate en el módulo typing para usar List, Optional (puede ser un valor o None) y Union (cuando aceptas múltiples tipos).",
-        "curso_id": 1
-    },
-    {
-        "id": 2,
-        "titulo": "1",
-        "tipo": "Interrogaciones",
-        "curso_id": 1777148480252,
-        "preguntas": [
-            {
-                "id": 1,
-                "titulo": "Pregunta 1",
-                "objetivo": "resuelve",
-                "casos_prueba": [
+                        "input": "Terminal.sesiones = 0\nt = Terminal('beaqs')\nprint(t.ejecutar('init'))",
+                        "output": "[beaqs] ejecutó: init"
+                    },
                     {
-                        "input": "1",
-                        "output": "2"
+                        "input": "Terminal.sesiones = 0\nt = Terminal('beaqs')\nprint(t.ejecutar('ping'))",
+                        "output": "[beaqs] ejecutó: ping"
+                    },
+                    {
+                        "input": "Terminal.sesiones = 0\nt = Terminal('beaqs')\nprint(t.ejecutar('ls'))",
+                        "output": "[beaqs] ejecutó: ls"
+                    },
+                    {
+                        "input": "Terminal.sesiones = 0\nt = Terminal('beaqs')\nprint(t.ejecutar('cd'))",
+                        "output": "[beaqs] ejecutó: cd"
+                    },
+                    {
+                        "input": "Terminal.sesiones = 0\nt = Terminal('beaqs')\nprint(t.ejecutar('sudo'))",
+                        "output": "[beaqs] ejecutó: sudo"
+                    },
+                    {
+                        "input": "Terminal.sesiones = 0\nt = Terminal('beaqs')\nprint(t.ejecutar('clear'))",
+                        "output": "[beaqs] ejecutó: clear"
+                    },
+                    {
+                        "input": "Terminal.sesiones = 0\nt = Terminal('beaqs')\nprint(t.ejecutar('exit'))",
+                        "output": "[beaqs] ejecutó: exit"
+                    },
+                    {
+                        "input": "Terminal.sesiones = 0\nt = Terminal('beaqs')\nprint(t.ejecutar('run'))",
+                        "output": "[beaqs] ejecutó: run"
+                    },
+                    {
+                        "input": "Terminal.sesiones = 0\nt = Terminal('beaqs')\nprint(t.ejecutar('test'))",
+                        "output": "[beaqs] ejecutó: test"
+                    },
+                    {
+                        "input": "Terminal.sesiones = 0\nt = Terminal('beaqs')\nprint(t.ejecutar('start'))",
+                        "output": "[beaqs] ejecutó: start"
                     }
                 ]
             }
