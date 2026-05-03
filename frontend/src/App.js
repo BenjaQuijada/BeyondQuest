@@ -3,143 +3,30 @@ import Editor from '@monaco-editor/react';
 import { Book, FlaskConical, Code2, PenLine, Save, FolderOpen, Play, Trash2 } from 'lucide-react';
 import HistorialModal from './components/modals/HistorialModal';
 import CursoModal from './components/modals/CursoModal';
+import EvaluacionModal from './components/modals/EvaluacionModal';
+import DiffViewer from './components/DiffViewer';
+import SandboxTerminal from './components/SandboxTerminal';
 import './App.css';
 
 function App() {
   const [vistaActual, setVistaActual] = useState('cursos');
+  const [sandboxAbierto, setSandboxAbierto] = useState(false);
   
   const [modalAbierto, setModalAbierto] = useState(false);
-  const [evaluacionEditandoId, setEvaluacionEditandoId] = useState(null);
-  const [titulo, setTitulo] = useState('');
-  const [tipo, setTipo] = useState('Tareas');
-  const [contenidoEvaluacion, setContenidoEvaluacion] = useState('');
-  const [preguntas, setPreguntas] = useState([
-    { titulo: 'Pregunta 1', objetivo: '', casos_prueba: [{ input: '', output: '' }] }
-  ]);
+  const [evaluacionAEditar, setEvaluacionAEditar] = useState(null);
   
   const [evaluaciones, setEvaluaciones] = useState([]);
   const tiposDisponibles = ["Interrogaciones", "Tareas", "Sets", "Actividades", "Compilados"];
-  const [mostrarFormatoJSON, setMostrarFormatoJSON] = useState(false);
-
-
 
   const abrirModalCrear = () => {
-    setEvaluacionEditandoId(null);
-    setTitulo('');
-    setTipo('Tareas');
-    setContenidoEvaluacion('');
-    setPreguntas([{ titulo: 'Pregunta 1', objetivo: '', casos_prueba: [{ input: '', output: '' }] }]);
+    setEvaluacionAEditar(null);
     setModalAbierto(true);
   };
 
   const abrirModalEditar = (evaluacion) => {
-    setEvaluacionEditandoId(evaluacion.id);
-    setTitulo(evaluacion.titulo);
-    setTipo(evaluacion.tipo || 'Tareas');
-    setContenidoEvaluacion(evaluacion.contenido || '');
-    setPreguntas(evaluacion.preguntas || []);
+    setEvaluacionAEditar(evaluacion);
     setModalAbierto(true);
   };
-
-  const agregarPregunta = () => {
-    setPreguntas([...preguntas, { titulo: `Pregunta ${preguntas.length + 1}`, objetivo: '', casos_prueba: [{ input: '', output: '' }] }]);
-  };
-
-  const actualizarPregunta = (pIndex, campo, valor) => {
-    const nuevas = [...preguntas];
-    nuevas[pIndex][campo] = valor;
-    setPreguntas(nuevas);
-  };
-
-  const agregarCasoPrueba = (preguntaIndex) => {
-    const nuevas = [...preguntas];
-    nuevas[preguntaIndex].casos_prueba.push({ input: "", output: "" });
-    setPreguntas(nuevas);
-  };
-
-  const eliminarCasoPrueba = (preguntaIndex, casoIndex) => {
-    const nuevas = [...preguntas];
-    nuevas[preguntaIndex].casos_prueba.splice(casoIndex, 1);
-    setPreguntas(nuevas);
-  };
-
-  const eliminarPregunta = (preguntaIndex) => {
-    if(!window.confirm("¿Seguro que deseas eliminar esta pregunta?")) return;
-    const nuevas = [...preguntas];
-    nuevas.splice(preguntaIndex, 1);
-    setPreguntas(nuevas);
-  };
-
-  const actualizarCasoPrueba = (pIndex, cIndex, campo, valor) => {
-    const nuevas = [...preguntas];
-    nuevas[pIndex].casos_prueba[cIndex][campo] = valor;
-    setPreguntas(nuevas);
-  };
-
-  const guardarEvaluacion = async () => {
-    try {
-      const url = evaluacionEditandoId 
-        ? `http://127.0.0.1:8000/evaluaciones/${evaluacionEditandoId}`
-        : "http://127.0.0.1:8000/evaluaciones";
-      const method = evaluacionEditandoId ? "PUT" : "POST";
-
-      const respuesta = await fetch(url, {
-        method: method,
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          titulo: titulo,
-          tipo: tipo,
-          contenido: contenidoEvaluacion,
-          curso_id: cursoActivo ? cursoActivo.id : 1,
-          preguntas: preguntas
-        })
-      });
-      
-      if (respuesta.ok) {
-        alert(evaluacionEditandoId ? "¡Evaluación actualizada!" : "¡Evaluación creada con éxito!");
-        setModalAbierto(false);
-        cargarEvaluaciones();
-      } else {
-        alert("Hubo un error al guardar en el servidor.");
-      }
-    } catch (error) {
-      alert("Error de conexión: Asegúrate de que el backend esté corriendo.");
-    }
-  };
-
-  const handleImportJSON = (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
-
-    const reader = new FileReader();
-    reader.onload = (event) => {
-      try {
-        const data = JSON.parse(event.target.result);
-        
-        if (data.titulo) setTitulo(data.titulo);
-        if (data.tipo && tiposDisponibles.includes(data.tipo)) setTipo(data.tipo);
-        if (data.contenido) setContenidoEvaluacion(data.contenido);
-        if (data.preguntas && Array.isArray(data.preguntas)) {
-           const preguntasImportadas = data.preguntas.map(p => ({
-              titulo: p.titulo || 'Sin título',
-              objetivo: p.objetivo || '',
-              casos_prueba: Array.isArray(p.casos_prueba) && p.casos_prueba.length > 0 ? p.casos_prueba.map(c => ({
-                 input: c.input || '',
-                 output: c.output || ''
-              })) : [{ input: '', output: '' }]
-           }));
-           setPreguntas(preguntasImportadas);
-        }
-        
-        alert("¡Evaluación importada con éxito! Revisa los datos y presiona Guardar.");
-      } catch (error) {
-        alert("Error al leer el archivo JSON. Asegúrate de que el formato sea correcto.");
-      }
-    };
-    reader.readAsText(file);
-    e.target.value = null;
-  };
-
 
   const [evaluacionActivaId, setEvaluacionActivaId] = useState(1);
   const [preguntaActivaId, setPreguntaActivaId] = useState(1);
@@ -179,20 +66,7 @@ function App() {
     }
   };
 
-  const eliminarEvaluacion = async (id) => {
-    if(!window.confirm("¿Seguro que deseas eliminar esta evaluación permanentemente?")) return;
-    try {
-      const resp = await fetch(`http://127.0.0.1:8000/evaluaciones/${id}`, { method: 'DELETE' });
-      if(resp.ok) {
-        cargarEvaluaciones();
-        setModalAbierto(false);
-      } else {
-        alert("Error al eliminar la evaluación");
-      }
-    } catch (e) {
-      alert("Error de conexión al eliminar");
-    }
-  };
+
 
   const [codigoUltimoGuardado, setCodigoUltimoGuardado] = useState({});
 
@@ -851,13 +725,15 @@ function App() {
                                   <div style={{ flex: 1, overflowX: 'auto' }}>
                                     <span style={{color: '#8b8d98', display: 'block', marginBottom: '10px'}}>Output esperado</span>
                                     <div className="test-case-box" style={{ background: 'rgba(0,0,0,0.5)', minHeight: '80px' }}>
-                                      {res.estado === 'pasado' ? caso.output : (res.esperado !== "" ? res.esperado : <span style={{color: '#555', fontStyle: 'italic'}}>(Vacío)</span>)}
+                                      {caso.output}
                                     </div>
                                   </div>
                                   <div style={{ flex: 1, overflowX: 'auto' }}>
                                     <span style={{color: '#8b8d98', display: 'block', marginBottom: '10px'}}>Tu output</span>
                                     <div className="test-case-box" style={{ background: 'rgba(0,0,0,0.5)', minHeight: '80px' }}>
-                                      {res.estado === 'pasado' ? caso.output : (res.obtenido !== "" ? res.obtenido : <span style={{color: '#555', fontStyle: 'italic'}}>(Vacío)</span>)}
+                                      {res.estado === 'pasado' ? caso.output : (
+                                        <DiffViewer oldValue={caso.output} newValue={res.obtenido !== "" ? res.obtenido : ""} />
+                                      )}
                                     </div>
                                   </div>
                                 </div>
@@ -984,7 +860,19 @@ function App() {
           <span>Estudiante</span> {vistaActual !== 'cursos' && <> {'>'} <span>{cursoActivo ? cursoActivo.nombre : 'Programación Avanzada'}</span> </>}
           {vistaActual === 'editor' && <> {'>'} <span>Resolviendo...</span> </>}
         </div>
-        <div className="iconos-usuario" style={{ display: 'flex', alignItems: 'center', gap: '0' }}>
+        <div className="iconos-usuario" style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
+          <button 
+            onClick={() => setSandboxAbierto(!sandboxAbierto)}
+            style={{
+              background: 'transparent', border: '1px solid var(--text-muted)', 
+              color: 'var(--text-main)', padding: '5px 10px', borderRadius: '5px', 
+              cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '5px',
+              fontWeight: 'bold'
+            }}
+            title="Abrir Sandbox"
+          >
+            {'>_'}
+          </button>
           <div className="logo-clearn" style={{ cursor: 'default', fontSize: '1.5rem', padding: '0', margin: '0' }}>BQ</div>
         </div>
       </header>
@@ -993,143 +881,15 @@ function App() {
       {vistaActual === 'dashboard' && renderPantallaDashboard()}
       {vistaActual === 'editor' && renderPantallaEditor()}
 
-      {modalAbierto && (
-        <div className="modal-overlay" style={{ overflowY: 'auto', padding: '20px' }}>
-          <div className="modal-contenido" style={{ maxWidth: '800px', margin: 'auto' }}>
-            <div className="modal-header">
-              <h2>{evaluacionEditandoId ? "Editar Evaluación" : "Crear Nueva Evaluación"}</h2>
-              <button className="btn-cerrar" onClick={() => setModalAbierto(false)}>✕</button>
-            </div>
-            
-            <div className="modal-body">
-              <div style={{display: 'flex', flexDirection: 'column', alignItems: 'flex-end', marginBottom: '15px'}}>
-                <div style={{display: 'flex', gap: '10px'}}>
-                  <button 
-                    onClick={() => setMostrarFormatoJSON(!mostrarFormatoJSON)} 
-                    style={{ background: 'transparent', border: '1px solid var(--neon-purple)', color: 'var(--neon-purple)', padding: '8px 15px', borderRadius: '5px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '5px' }}
-                  >
-                    ℹ️ Ver Formato JSON
-                  </button>
-                  <label className="btn-secundario" style={{ cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
-                     📥 Importar Evaluación (JSON)
-                     <input type="file" accept=".json" style={{ display: 'none' }} onChange={handleImportJSON} />
-                  </label>
-                </div>
-                {mostrarFormatoJSON && (
-                  <div style={{ marginTop: '10px', background: 'rgba(0,0,0,0.4)', border: '1px solid #333', padding: '15px', borderRadius: '5px', width: '100%', fontSize: '0.9rem', color: 'var(--text-muted)', textAlign: 'left' }}>
-                    <p style={{marginBottom: '10px', color: 'var(--text-main)'}}>El archivo JSON debe tener esta estructura:</p>
-                    <pre style={{ margin: 0, overflowX: 'auto', background: '#1e1e1e', padding: '10px', borderRadius: '5px' }}>
-{`{
-  "titulo": "Nombre de tu Evaluación",
-  "tipo": "Sets", // "Interrogaciones", "Tareas", "Sets", "Actividades", o "Compilados"
-  "contenido": "Material de apoyo opcional...",
-  "preguntas": [
-    {
-      "titulo": "1. Pregunta",
-      "objetivo": "Enunciado de la pregunta...",
-      "casos_prueba": [
-        { "input": "print(tu_funcion())", "output": "output_esperado" }
-      ]
-    }
-  ]
-}`}
-                    </pre>
-                  </div>
-                )}
-              </div>
-              <div style={{display: 'flex', gap: '20px'}}>
-                <div className="form-group" style={{ flex: 1 }}>
-                  <label>Tipo de Evaluación</label>
-                  <select 
-                    className="input-neon" 
-                    value={tipo} 
-                    onChange={(e) => setTipo(e.target.value)}
-                    style={{ backgroundColor: '#161824', color: 'white' }}
-                  >
-                    {tiposDisponibles.map(t => <option key={t} value={t}>{t}</option>)}
-                  </select>
-                </div>
-                <div className="form-group" style={{ flex: 2 }}>
-                  <label>Título de la Evaluación</label>
-                  <input type="text" className="input-neon" placeholder="Ej: Tarea 2 - Ciclos y Funciones" 
-                         value={titulo} onChange={(e) => setTitulo(e.target.value)} />
-                </div>
-              </div>
-              
-              <div className="form-group" style={{ marginTop: '20px' }}>
-                <label>Contenidos (Material de apoyo)</label>
-                <textarea 
-                  className="textarea-neon" 
-                  rows="4" 
-                  placeholder="Escribe aquí las definiciones, fórmulas, o cualquier material de estudio útil para esta evaluación..."
-                  value={contenidoEvaluacion} 
-                  onChange={(e) => setContenidoEvaluacion(e.target.value)}
-                ></textarea>
-              </div>
-              
-              <hr style={{ borderColor: '#333', margin: '30px 0' }}/>
-              
-              <div className="preguntas-section">
-                <h3 style={{color: 'var(--neon-purple)', marginBottom: '15px'}}>Preguntas ({preguntas.length})</h3>
-                
-                {preguntas.map((pregunta, pIndex) => (
-                  <div key={pIndex} style={{ background: 'rgba(255,255,255,0.02)', padding: '20px', borderRadius: '10px', marginBottom: '20px', border: '1px solid #333' }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '15px' }}>
-                      <label style={{ margin: 0, fontWeight: 'bold', color: 'var(--text-main)' }}>Pregunta {pIndex + 1}</label>
-                      <button onClick={() => eliminarPregunta(pIndex)} style={{ background: 'transparent', border: 'none', color: '#e74c3c', cursor: 'pointer', fontWeight: 'bold' }}>🗑 Eliminar Pregunta</button>
-                    </div>
-                    
-                    <div className="form-group">
-                      <label>Título</label>
-                      <input type="text" className="input-neon" value={pregunta.titulo} onChange={(e) => actualizarPregunta(pIndex, 'titulo', e.target.value)} />
-                    </div>
-                    
-                    <div className="form-group">
-                      <label>Enunciado / Objetivo</label>
-                      <textarea className="textarea-neon" rows="3" value={pregunta.objetivo} onChange={(e) => actualizarPregunta(pIndex, 'objetivo', e.target.value)}></textarea>
-                    </div>
-                    
-                    <div className="casos-prueba-section" style={{ marginTop: '15px', background: 'rgba(0,0,0,0.3)', padding: '15px', borderRadius: '5px' }}>
-                      <h4 style={{marginBottom: '10px', color: '#8b8d98'}}>Casos de Prueba</h4>
-                      {pregunta.casos_prueba.map((caso, cIndex) => (
-                        <div key={cIndex} className="caso-prueba-row" style={{ display: 'flex', gap: '10px', alignItems: 'center', marginBottom: '10px' }}>
-                          <div className="form-group" style={{ flex: 1, margin: 0 }}>
-                            <textarea className="textarea-neon" rows="2" placeholder="Código de Prueba (Input)" value={caso.input} onChange={(e) => actualizarCasoPrueba(pIndex, cIndex, 'input', e.target.value)} style={{ fontFamily: 'monospace', resize: 'vertical' }}></textarea>
-                          </div>
-                          <div className="form-group" style={{ flex: 1, margin: 0 }}>
-                            <textarea className="textarea-neon" rows="2" placeholder="Output Esperado" value={caso.output} onChange={(e) => actualizarCasoPrueba(pIndex, cIndex, 'output', e.target.value)} style={{ fontFamily: 'monospace', resize: 'vertical' }}></textarea>
-                          </div>
-                          <button onClick={() => eliminarCasoPrueba(pIndex, cIndex)} style={{ background: 'transparent', border: 'none', color: '#e74c3c', cursor: 'pointer', fontSize: '1.2rem', padding: '0 5px' }} title="Eliminar Caso">✕</button>
-                        </div>
-                      ))}
-                      <button className="btn-secundario" style={{ fontSize: '0.8rem', padding: '5px 10px' }} onClick={() => agregarCasoPrueba(pIndex)}>+ Añadir Caso a esta Pregunta</button>
-                    </div>
-                  </div>
-                ))}
-                
-                <button className="btn-secundario" onClick={agregarPregunta} style={{ width: '100%' }}>+ Añadir Nueva Pregunta</button>
-              </div>
-            </div>
-            
-            <div className="modal-footer" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <div>
-                {evaluacionEditandoId && (
-                  <button 
-                    onClick={() => eliminarEvaluacion(evaluacionEditandoId)} 
-                    style={{ background: 'transparent', border: '1px solid #e74c3c', color: '#e74c3c', padding: '8px 15px', borderRadius: '5px', cursor: 'pointer', fontWeight: 'bold' }}
-                  >
-                    🗑 Eliminar Evaluación
-                  </button>
-                )}
-              </div>
-              <div style={{ display: 'flex', gap: '10px' }}>
-                <button className="btn-secundario" onClick={() => setModalAbierto(false)}>Cancelar</button>
-                <button className="btn-crear" onClick={guardarEvaluacion}>Guardar Evaluación</button>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
+      <EvaluacionModal
+        modalAbierto={modalAbierto} setModalAbierto={setModalAbierto}
+        evaluacionAEditar={evaluacionAEditar}
+        cursoActivo={cursoActivo}
+        cargarEvaluaciones={cargarEvaluaciones}
+        tiposDisponibles={tiposDisponibles}
+      />
+      
+      <SandboxTerminal abierto={sandboxAbierto} onClose={() => setSandboxAbierto(false)} />
 
       <HistorialModal 
         historialAbierto={historialAbierto} setHistorialAbierto={setHistorialAbierto}

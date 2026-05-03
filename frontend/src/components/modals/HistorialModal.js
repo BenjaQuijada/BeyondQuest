@@ -20,7 +20,7 @@ const HistorialModal = ({
             <p style={{ color: 'var(--text-muted)', textAlign: 'center' }}>No hay entregas guardadas para esta pregunta.</p>
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
-              {historialCodigos.map((entrega, idx) => {
+              {[...historialCodigos].reverse().map((entrega, idx) => {
                 const results = entrega.resultados_tests || [];
                 const tieneResultados = results.length > 0;
                 let puntajeTotal = null;

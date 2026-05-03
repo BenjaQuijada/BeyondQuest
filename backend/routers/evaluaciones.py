@@ -7,10 +7,12 @@ router = APIRouter(
     tags=["evaluaciones"]
 )
 
+
 @router.get("")
 def obtener_evaluaciones():
     """Devuelve la lista de todas las evaluaciones guardadas."""
     return leer_evaluaciones()
+
 
 @router.post("")
 def crear_evaluacion(evaluacion: Evaluacion):
@@ -42,6 +44,7 @@ def crear_evaluacion(evaluacion: Evaluacion):
     
     return {"status": "creado", "mensaje": "Evaluación guardada exitosamente", "evaluacion": nueva_eval}
 
+
 @router.put("/{eval_id}")
 def editar_evaluacion(eval_id: int, evaluacion: Evaluacion):
     evaluaciones = leer_evaluaciones()
@@ -66,6 +69,7 @@ def editar_evaluacion(eval_id: int, evaluacion: Evaluacion):
             return {"status": "editado", "evaluacion": evaluaciones[i]}
             
     return {"status": "error", "mensaje": "Evaluación no encontrada"}
+
 
 @router.delete("/{eval_id}")
 def eliminar_evaluacion(eval_id: int):

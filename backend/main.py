@@ -15,6 +15,7 @@ app.add_middleware(
 app.include_router(evaluaciones.router)
 app.include_router(ejecucion.router)
 
+
 @app.get("/")
 def estado_servidor():
     return {"mensaje": "¡Sistema en línea! Backend operativo."}

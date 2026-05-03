@@ -7,9 +7,11 @@ class EnvioEjercicio(BaseModel):
     id_evaluacion: int
     id_pregunta: int
 
+
 class CasoPrueba(BaseModel):
     input: str
     output: str
+
 
 class Pregunta(BaseModel):
     titulo: str
@@ -23,11 +25,13 @@ class Evaluacion(BaseModel):
     curso_id: int = 1
     preguntas: List[Pregunta]
 
+
 class CodigoGuardar(BaseModel):
     id_evaluacion: int
     id_pregunta: int
     codigo: str
     resultados_tests: list = []
+
 
 class EnvioPersonalizado(BaseModel):
     codigo: str

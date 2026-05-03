@@ -297,138 +297,682 @@
     ],
     "1-2": [
         {
-            "fecha": "2026-04-25 15:46:46",
-            "codigo": "numero = int(input())\r\nprint(numero * 5)",
-            "resultados_tests": [
-                {
-                    "test": 1,
-                    "estado": "pasado"
-                },
-                {
-                    "test": 2,
-                    "estado": "pasado"
-                },
-                {
-                    "test": 3,
-                    "estado": "pasado"
-                }
-            ]
-        },
-        {
-            "fecha": "2026-04-25 15:46:53",
-            "codigo": "numero = int(input())\r\nprint(numero * 5)",
-            "resultados_tests": [
-                {
-                    "test": 1,
-                    "estado": "pasado"
-                },
-                {
-                    "test": 2,
-                    "estado": "pasado"
-                },
-                {
-                    "test": 3,
-                    "estado": "pasado"
-                }
-            ]
-        },
-        {
-            "fecha": "2026-04-25 16:34:22",
-            "codigo": "nume",
+            "fecha": "2026-04-28 19:11:13",
+            "codigo": "def generar_reporte(nombre, cantidad, precio):\r\n    return f'Agente: {nombre} | Total: ${cantidad * precio} (con 2 decimales)]'.",
             "resultados_tests": [
                 {
                     "test": 1,
                     "estado": "error",
-                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nNameError: name 'nume' is not defined"
+                    "error": "File \"<string>\", line 2\n    return f'Agente: {nombre} | Total: ${cantidad * precio} (con 2 decimales)]'.\n                                                                                ^\nSyntaxError: invalid syntax",
+                    "duracion": 46.15
                 },
                 {
                     "test": 2,
                     "estado": "error",
-                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nNameError: name 'nume' is not defined"
+                    "error": "File \"<string>\", line 2\n    return f'Agente: {nombre} | Total: ${cantidad * precio} (con 2 decimales)]'.\n                                                                                ^\nSyntaxError: invalid syntax",
+                    "duracion": 35.26
                 },
                 {
                     "test": 3,
                     "estado": "error",
-                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nNameError: name 'nume' is not defined"
+                    "error": "File \"<string>\", line 2\n    return f'Agente: {nombre} | Total: ${cantidad * precio} (con 2 decimales)]'.\n                                                                                ^\nSyntaxError: invalid syntax",
+                    "duracion": 33.26
+                },
+                {
+                    "test": 4,
+                    "estado": "error",
+                    "error": "File \"<string>\", line 2\n    return f'Agente: {nombre} | Total: ${cantidad * precio} (con 2 decimales)]'.\n                                                                                ^\nSyntaxError: invalid syntax",
+                    "duracion": 33.46
+                },
+                {
+                    "test": 5,
+                    "estado": "error",
+                    "error": "File \"<string>\", line 2\n    return f'Agente: {nombre} | Total: ${cantidad * precio} (con 2 decimales)]'.\n                                                                                ^\nSyntaxError: invalid syntax",
+                    "duracion": 33.26
+                },
+                {
+                    "test": 6,
+                    "estado": "error",
+                    "error": "File \"<string>\", line 2\n    return f'Agente: {nombre} | Total: ${cantidad * precio} (con 2 decimales)]'.\n                                                                                ^\nSyntaxError: invalid syntax",
+                    "duracion": 50.23
+                },
+                {
+                    "test": 7,
+                    "estado": "error",
+                    "error": "File \"<string>\", line 2\n    return f'Agente: {nombre} | Total: ${cantidad * precio} (con 2 decimales)]'.\n                                                                                ^\nSyntaxError: invalid syntax",
+                    "duracion": 32.74
+                },
+                {
+                    "test": 8,
+                    "estado": "error",
+                    "error": "File \"<string>\", line 2\n    return f'Agente: {nombre} | Total: ${cantidad * precio} (con 2 decimales)]'.\n                                                                                ^\nSyntaxError: invalid syntax",
+                    "duracion": 40.15
+                },
+                {
+                    "test": 9,
+                    "estado": "error",
+                    "error": "File \"<string>\", line 2\n    return f'Agente: {nombre} | Total: ${cantidad * precio} (con 2 decimales)]'.\n                                                                                ^\nSyntaxError: invalid syntax",
+                    "duracion": 25.41
+                },
+                {
+                    "test": 10,
+                    "estado": "error",
+                    "error": "File \"<string>\", line 2\n    return f'Agente: {nombre} | Total: ${cantidad * precio} (con 2 decimales)]'.\n                                                                                ^\nSyntaxError: invalid syntax",
+                    "duracion": 50.84
                 }
             ]
         },
         {
-            "fecha": "2026-04-25 16:34:47",
-            "codigo": "numero = int(input())\r\nprint(numero * 5)",
+            "fecha": "2026-04-28 19:11:51",
+            "codigo": "def generar_reporte(nombre, cantidad, precio):\r\n    return f\"Agente: {nombre} | Total: ${cantidad * precio} (con 2 decimales)].\"",
             "resultados_tests": [
                 {
                     "test": 1,
-                    "estado": "pasado"
+                    "estado": "fallado",
+                    "esperado": "Agente: beaqs | Total: $46.50",
+                    "obtenido": "Agente: beaqs | Total: $46.5 (con 2 decimales)].",
+                    "duracion": 35.41
                 },
                 {
                     "test": 2,
-                    "estado": "pasado"
+                    "estado": "fallado",
+                    "esperado": "Agente: Neo | Total: $50.00",
+                    "obtenido": "Agente: Neo | Total: $50.0 (con 2 decimales)].",
+                    "duracion": 43.35
                 },
                 {
                     "test": 3,
-                    "estado": "pasado"
+                    "estado": "fallado",
+                    "esperado": "Agente: Trinity | Total: $99.99",
+                    "obtenido": "Agente: Trinity | Total: $99.99 (con 2 decimales)].",
+                    "duracion": 39.63
+                },
+                {
+                    "test": 4,
+                    "estado": "fallado",
+                    "esperado": "Agente: Morpheus | Total: $0.00",
+                    "obtenido": "Agente: Morpheus | Total: $0.0 (con 2 decimales)].",
+                    "duracion": 32.83
+                },
+                {
+                    "test": 5,
+                    "estado": "fallado",
+                    "esperado": "Agente: Smith | Total: $0.00",
+                    "obtenido": "Agente: Smith | Total: $0.0 (con 2 decimales)].",
+                    "duracion": 33.31
+                },
+                {
+                    "test": 6,
+                    "estado": "fallado",
+                    "esperado": "Agente: Cypher | Total: $6.67",
+                    "obtenido": "Agente: Cypher | Total: $6.666 (con 2 decimales)].",
+                    "duracion": 37.66
+                },
+                {
+                    "test": 7,
+                    "estado": "fallado",
+                    "esperado": "Agente: A | Total: $111.00",
+                    "obtenido": "Agente: A | Total: $111.00000000000001 (con 2 decimales)].",
+                    "duracion": 46.52
+                },
+                {
+                    "test": 8,
+                    "estado": "fallado",
+                    "esperado": "Agente: X | Total: $54.39",
+                    "obtenido": "Agente: X | Total: $54.39 (con 2 decimales)].",
+                    "duracion": 36.55
+                },
+                {
+                    "test": 9,
+                    "estado": "fallado",
+                    "esperado": "Agente: Ghost | Total: $100.00",
+                    "obtenido": "Agente: Ghost | Total: $100.0 (con 2 decimales)].",
+                    "duracion": 28.84
+                },
+                {
+                    "test": 10,
+                    "estado": "fallado",
+                    "esperado": "Agente: Niobe | Total: $100.00",
+                    "obtenido": "Agente: Niobe | Total: $99.9999 (con 2 decimales)].",
+                    "duracion": 32.73
                 }
             ]
         },
         {
-            "fecha": "2026-04-25 17:54:34",
-            "codigo": "numero = int(input())\r\nprint(numero)",
+            "fecha": "2026-04-28 19:12:21",
+            "codigo": "def generar_reporte(nombre, cantidad, precio):\r\n    return f\"Agente: {nombre} | Total: ${cantidad * precio}.\"",
             "resultados_tests": [
                 {
                     "test": 1,
                     "estado": "fallado",
-                    "esperado": "5",
-                    "obtenido": "1",
-                    "duracion": 95.48
+                    "esperado": "Agente: beaqs | Total: $46.50",
+                    "obtenido": "Agente: beaqs | Total: $46.5.",
+                    "duracion": 33.08
                 },
                 {
                     "test": 2,
                     "estado": "fallado",
-                    "esperado": "10",
-                    "obtenido": "2",
-                    "duracion": 51.12
+                    "esperado": "Agente: Neo | Total: $50.00",
+                    "obtenido": "Agente: Neo | Total: $50.0.",
+                    "duracion": 45.23
                 },
                 {
                     "test": 3,
                     "estado": "fallado",
-                    "esperado": "15",
-                    "obtenido": "3",
-                    "duracion": 76.71
+                    "esperado": "Agente: Trinity | Total: $99.99",
+                    "obtenido": "Agente: Trinity | Total: $99.99.",
+                    "duracion": 35.85
+                },
+                {
+                    "test": 4,
+                    "estado": "fallado",
+                    "esperado": "Agente: Morpheus | Total: $0.00",
+                    "obtenido": "Agente: Morpheus | Total: $0.0.",
+                    "duracion": 33.47
+                },
+                {
+                    "test": 5,
+                    "estado": "fallado",
+                    "esperado": "Agente: Smith | Total: $0.00",
+                    "obtenido": "Agente: Smith | Total: $0.0.",
+                    "duracion": 33.08
+                },
+                {
+                    "test": 6,
+                    "estado": "fallado",
+                    "esperado": "Agente: Cypher | Total: $6.67",
+                    "obtenido": "Agente: Cypher | Total: $6.666.",
+                    "duracion": 33.31
+                },
+                {
+                    "test": 7,
+                    "estado": "fallado",
+                    "esperado": "Agente: A | Total: $111.00",
+                    "obtenido": "Agente: A | Total: $111.00000000000001.",
+                    "duracion": 47.58
+                },
+                {
+                    "test": 8,
+                    "estado": "fallado",
+                    "esperado": "Agente: X | Total: $54.39",
+                    "obtenido": "Agente: X | Total: $54.39.",
+                    "duracion": 35.11
+                },
+                {
+                    "test": 9,
+                    "estado": "fallado",
+                    "esperado": "Agente: Ghost | Total: $100.00",
+                    "obtenido": "Agente: Ghost | Total: $100.0.",
+                    "duracion": 35.55
+                },
+                {
+                    "test": 10,
+                    "estado": "fallado",
+                    "esperado": "Agente: Niobe | Total: $100.00",
+                    "obtenido": "Agente: Niobe | Total: $99.9999.",
+                    "duracion": 35.32
                 }
             ]
         },
         {
-            "fecha": "2026-04-25 18:12:43",
-            "codigo": "numero = int(input())\r\nprint(numero * 5)",
+            "fecha": "2026-04-28 19:16:50",
+            "codigo": "def generar_reporte(nombre, cantidad, precio):\r\n    return f\"Agente: {nombre} | Total: ${cantidad * precio.2f}.\"",
+            "resultados_tests": [
+                {
+                    "test": 1,
+                    "estado": "error",
+                    "error": "File \"<string>\", line 2\n    return f\"Agente: {nombre} | Total: ${cantidad * precio.2f}.\"\n                                                           ^\nSyntaxError: invalid decimal literal",
+                    "duracion": 45.56
+                },
+                {
+                    "test": 2,
+                    "estado": "error",
+                    "error": "File \"<string>\", line 2\n    return f\"Agente: {nombre} | Total: ${cantidad * precio.2f}.\"\n                                                           ^\nSyntaxError: invalid decimal literal",
+                    "duracion": 40.24
+                },
+                {
+                    "test": 3,
+                    "estado": "error",
+                    "error": "File \"<string>\", line 2\n    return f\"Agente: {nombre} | Total: ${cantidad * precio.2f}.\"\n                                                           ^\nSyntaxError: invalid decimal literal",
+                    "duracion": 35.4
+                },
+                {
+                    "test": 4,
+                    "estado": "error",
+                    "error": "File \"<string>\", line 2\n    return f\"Agente: {nombre} | Total: ${cantidad * precio.2f}.\"\n                                                           ^\nSyntaxError: invalid decimal literal",
+                    "duracion": 30.58
+                },
+                {
+                    "test": 5,
+                    "estado": "error",
+                    "error": "File \"<string>\", line 2\n    return f\"Agente: {nombre} | Total: ${cantidad * precio.2f}.\"\n                                                           ^\nSyntaxError: invalid decimal literal",
+                    "duracion": 48.97
+                },
+                {
+                    "test": 6,
+                    "estado": "error",
+                    "error": "File \"<string>\", line 2\n    return f\"Agente: {nombre} | Total: ${cantidad * precio.2f}.\"\n                                                           ^\nSyntaxError: invalid decimal literal",
+                    "duracion": 34.29
+                },
+                {
+                    "test": 7,
+                    "estado": "error",
+                    "error": "File \"<string>\", line 2\n    return f\"Agente: {nombre} | Total: ${cantidad * precio.2f}.\"\n                                                           ^\nSyntaxError: invalid decimal literal",
+                    "duracion": 36.56
+                },
+                {
+                    "test": 8,
+                    "estado": "error",
+                    "error": "File \"<string>\", line 2\n    return f\"Agente: {nombre} | Total: ${cantidad * precio.2f}.\"\n                                                           ^\nSyntaxError: invalid decimal literal",
+                    "duracion": 37.8
+                },
+                {
+                    "test": 9,
+                    "estado": "error",
+                    "error": "File \"<string>\", line 2\n    return f\"Agente: {nombre} | Total: ${cantidad * precio.2f}.\"\n                                                           ^\nSyntaxError: invalid decimal literal",
+                    "duracion": 25.47
+                },
+                {
+                    "test": 10,
+                    "estado": "error",
+                    "error": "File \"<string>\", line 2\n    return f\"Agente: {nombre} | Total: ${cantidad * precio.2f}.\"\n                                                           ^\nSyntaxError: invalid decimal literal",
+                    "duracion": 48.51
+                }
+            ]
+        },
+        {
+            "fecha": "2026-04-28 19:17:12",
+            "codigo": "def generar_reporte(nombre, cantidad, precio):\r\n    return f\"Agente: {nombre} | Total: ${cantidad * precio:.2f}.\"",
+            "resultados_tests": [
+                {
+                    "test": 1,
+                    "estado": "fallado",
+                    "esperado": "Agente: beaqs | Total: $46.50",
+                    "obtenido": "Agente: beaqs | Total: $46.50.",
+                    "duracion": 37.9
+                },
+                {
+                    "test": 2,
+                    "estado": "fallado",
+                    "esperado": "Agente: Neo | Total: $50.00",
+                    "obtenido": "Agente: Neo | Total: $50.00.",
+                    "duracion": 26.24
+                },
+                {
+                    "test": 3,
+                    "estado": "fallado",
+                    "esperado": "Agente: Trinity | Total: $99.99",
+                    "obtenido": "Agente: Trinity | Total: $99.99.",
+                    "duracion": 49.85
+                },
+                {
+                    "test": 4,
+                    "estado": "fallado",
+                    "esperado": "Agente: Morpheus | Total: $0.00",
+                    "obtenido": "Agente: Morpheus | Total: $0.00.",
+                    "duracion": 33.25
+                },
+                {
+                    "test": 5,
+                    "estado": "fallado",
+                    "esperado": "Agente: Smith | Total: $0.00",
+                    "obtenido": "Agente: Smith | Total: $0.00.",
+                    "duracion": 33.18
+                },
+                {
+                    "test": 6,
+                    "estado": "fallado",
+                    "esperado": "Agente: Cypher | Total: $6.67",
+                    "obtenido": "Agente: Cypher | Total: $6.67.",
+                    "duracion": 33.36
+                },
+                {
+                    "test": 7,
+                    "estado": "fallado",
+                    "esperado": "Agente: A | Total: $111.00",
+                    "obtenido": "Agente: A | Total: $111.00.",
+                    "duracion": 47.76
+                },
+                {
+                    "test": 8,
+                    "estado": "fallado",
+                    "esperado": "Agente: X | Total: $54.39",
+                    "obtenido": "Agente: X | Total: $54.39.",
+                    "duracion": 32.99
+                },
+                {
+                    "test": 9,
+                    "estado": "fallado",
+                    "esperado": "Agente: Ghost | Total: $100.00",
+                    "obtenido": "Agente: Ghost | Total: $100.00.",
+                    "duracion": 35.02
+                },
+                {
+                    "test": 10,
+                    "estado": "fallado",
+                    "esperado": "Agente: Niobe | Total: $100.00",
+                    "obtenido": "Agente: Niobe | Total: $100.00.",
+                    "duracion": 34.73
+                }
+            ]
+        },
+        {
+            "fecha": "2026-04-28 19:17:18",
+            "codigo": "def generar_reporte(nombre, cantidad, precio):\r\n    return f\"Agente: {nombre} | Total: ${cantidad * precio:.2f}\"",
             "resultados_tests": [
                 {
                     "test": 1,
                     "estado": "pasado",
-                    "duracion": 74.15
+                    "duracion": 35.51
                 },
                 {
                     "test": 2,
                     "estado": "pasado",
-                    "duracion": 44.67
+                    "duracion": 29.13
                 },
                 {
                     "test": 3,
                     "estado": "pasado",
-                    "duracion": 38.8
+                    "duracion": 33.76
+                },
+                {
+                    "test": 4,
+                    "estado": "pasado",
+                    "duracion": 49.51
+                },
+                {
+                    "test": 5,
+                    "estado": "pasado",
+                    "duracion": 36.13
+                },
+                {
+                    "test": 6,
+                    "estado": "pasado",
+                    "duracion": 37.06
+                },
+                {
+                    "test": 7,
+                    "estado": "pasado",
+                    "duracion": 35.64
+                },
+                {
+                    "test": 8,
+                    "estado": "pasado",
+                    "duracion": 34.5
+                },
+                {
+                    "test": 9,
+                    "estado": "pasado",
+                    "duracion": 36.16
+                },
+                {
+                    "test": 10,
+                    "estado": "pasado",
+                    "duracion": 34.82
                 }
             ]
         },
         {
-            "fecha": "2026-04-25 19:55:40",
-            "codigo": "",
+            "fecha": "2026-05-03 13:45:07",
+            "codigo": "def generar_reporte(nombre, cantidad, precio):\r\n    return f\"Agente: {nombre} | Total: ${cantidad * precio:.2f}.\"",
             "resultados_tests": [
                 {
                     "test": 1,
                     "estado": "fallado",
-                    "esperado": "\"Agente: beaqs | Total: $46.50\"",
-                    "obtenido": "",
-                    "duracion": 72.62
+                    "esperado": "Agente: beaqs | Total: $46.50",
+                    "obtenido": "Agente: beaqs | Total: $46.50.",
+                    "duracion": 73.21
+                },
+                {
+                    "test": 2,
+                    "estado": "fallado",
+                    "esperado": "Agente: Neo | Total: $50.00",
+                    "obtenido": "Agente: Neo | Total: $50.00.",
+                    "duracion": 54.12
+                },
+                {
+                    "test": 3,
+                    "estado": "fallado",
+                    "esperado": "Agente: Trinity | Total: $99.99",
+                    "obtenido": "Agente: Trinity | Total: $99.99.",
+                    "duracion": 62.34
+                },
+                {
+                    "test": 4,
+                    "estado": "fallado",
+                    "esperado": "Agente: Morpheus | Total: $0.00",
+                    "obtenido": "Agente: Morpheus | Total: $0.00.",
+                    "duracion": 64.44
+                },
+                {
+                    "test": 5,
+                    "estado": "fallado",
+                    "esperado": "Agente: Smith | Total: $0.00",
+                    "obtenido": "Agente: Smith | Total: $0.00.",
+                    "duracion": 85.46
+                },
+                {
+                    "test": 6,
+                    "estado": "fallado",
+                    "esperado": "Agente: Cypher | Total: $6.67",
+                    "obtenido": "Agente: Cypher | Total: $6.67.",
+                    "duracion": 75.74
+                },
+                {
+                    "test": 7,
+                    "estado": "fallado",
+                    "esperado": "Agente: A | Total: $111.00",
+                    "obtenido": "Agente: A | Total: $111.00.",
+                    "duracion": 78.44
+                },
+                {
+                    "test": 8,
+                    "estado": "fallado",
+                    "esperado": "Agente: X | Total: $54.39",
+                    "obtenido": "Agente: X | Total: $54.39.",
+                    "duracion": 57.66
+                },
+                {
+                    "test": 9,
+                    "estado": "fallado",
+                    "esperado": "Agente: Ghost | Total: $100.00",
+                    "obtenido": "Agente: Ghost | Total: $100.00.",
+                    "duracion": 59.41
+                },
+                {
+                    "test": 10,
+                    "estado": "fallado",
+                    "esperado": "Agente: Niobe | Total: $100.00",
+                    "obtenido": "Agente: Niobe | Total: $100.00.",
+                    "duracion": 66.72
+                }
+            ]
+        },
+        {
+            "fecha": "2026-05-03 13:48:59",
+            "codigo": "def generar_reporte(nombre, cantidad, precio):\r\n    return f\"Agente: {nombre} | Total: ${cantidad * precio:.2f}\"",
+            "resultados_tests": [
+                {
+                    "test": 1,
+                    "estado": "pasado",
+                    "duracion": 35.51
+                },
+                {
+                    "test": 2,
+                    "estado": "pasado",
+                    "duracion": 29.13
+                },
+                {
+                    "test": 3,
+                    "estado": "pasado",
+                    "duracion": 33.76
+                },
+                {
+                    "test": 4,
+                    "estado": "pasado",
+                    "duracion": 49.51
+                },
+                {
+                    "test": 5,
+                    "estado": "pasado",
+                    "duracion": 36.13
+                },
+                {
+                    "test": 6,
+                    "estado": "pasado",
+                    "duracion": 37.06
+                },
+                {
+                    "test": 7,
+                    "estado": "pasado",
+                    "duracion": 35.64
+                },
+                {
+                    "test": 8,
+                    "estado": "pasado",
+                    "duracion": 34.5
+                },
+                {
+                    "test": 9,
+                    "estado": "pasado",
+                    "duracion": 36.16
+                },
+                {
+                    "test": 10,
+                    "estado": "pasado",
+                    "duracion": 34.82
+                }
+            ]
+        },
+        {
+            "fecha": "2026-05-03 13:49:20",
+            "codigo": "def generar_reporte(nombre, cantidad, precio):\r\n    return f\"Agente: BenjasuperQ | Total: ${cantidad * precio:.2f}\"",
+            "resultados_tests": [
+                {
+                    "test": 1,
+                    "estado": "fallado",
+                    "esperado": "Agente: beaqs | Total: $46.50",
+                    "obtenido": "Agente: BenjasuperQ | Total: $46.50",
+                    "duracion": 59.08
+                },
+                {
+                    "test": 2,
+                    "estado": "fallado",
+                    "esperado": "Agente: Neo | Total: $50.00",
+                    "obtenido": "Agente: BenjasuperQ | Total: $50.00",
+                    "duracion": 52.29
+                },
+                {
+                    "test": 3,
+                    "estado": "fallado",
+                    "esperado": "Agente: Trinity | Total: $99.99",
+                    "obtenido": "Agente: BenjasuperQ | Total: $99.99",
+                    "duracion": 67.09
+                },
+                {
+                    "test": 4,
+                    "estado": "fallado",
+                    "esperado": "Agente: Morpheus | Total: $0.00",
+                    "obtenido": "Agente: BenjasuperQ | Total: $0.00",
+                    "duracion": 72.15
+                },
+                {
+                    "test": 5,
+                    "estado": "fallado",
+                    "esperado": "Agente: Smith | Total: $0.00",
+                    "obtenido": "Agente: BenjasuperQ | Total: $0.00",
+                    "duracion": 75.85
+                },
+                {
+                    "test": 6,
+                    "estado": "fallado",
+                    "esperado": "Agente: Cypher | Total: $6.67",
+                    "obtenido": "Agente: BenjasuperQ | Total: $6.67",
+                    "duracion": 66.07
+                },
+                {
+                    "test": 7,
+                    "estado": "fallado",
+                    "esperado": "Agente: A | Total: $111.00",
+                    "obtenido": "Agente: BenjasuperQ | Total: $111.00",
+                    "duracion": 69.78
+                },
+                {
+                    "test": 8,
+                    "estado": "fallado",
+                    "esperado": "Agente: X | Total: $54.39",
+                    "obtenido": "Agente: BenjasuperQ | Total: $54.39",
+                    "duracion": 70.3
+                },
+                {
+                    "test": 9,
+                    "estado": "fallado",
+                    "esperado": "Agente: Ghost | Total: $100.00",
+                    "obtenido": "Agente: BenjasuperQ | Total: $100.00",
+                    "duracion": 64.09
+                },
+                {
+                    "test": 10,
+                    "estado": "fallado",
+                    "esperado": "Agente: Niobe | Total: $100.00",
+                    "obtenido": "Agente: BenjasuperQ | Total: $100.00",
+                    "duracion": 48.06
+                }
+            ]
+        },
+        {
+            "fecha": "2026-05-03 13:50:42",
+            "codigo": "def generar_reporte(nombre, cantidad, precio):\r\n    return f\"Agente: {nombre} | Total: ${cantidad * precio:.2f}\"",
+            "resultados_tests": [
+                {
+                    "test": 1,
+                    "estado": "pasado",
+                    "duracion": 35.51
+                },
+                {
+                    "test": 2,
+                    "estado": "pasado",
+                    "duracion": 29.13
+                },
+                {
+                    "test": 3,
+                    "estado": "pasado",
+                    "duracion": 33.76
+                },
+                {
+                    "test": 4,
+                    "estado": "pasado",
+                    "duracion": 49.51
+                },
+                {
+                    "test": 5,
+                    "estado": "pasado",
+                    "duracion": 36.13
+                },
+                {
+                    "test": 6,
+                    "estado": "pasado",
+                    "duracion": 37.06
+                },
+                {
+                    "test": 7,
+                    "estado": "pasado",
+                    "duracion": 35.64
+                },
+                {
+                    "test": 8,
+                    "estado": "pasado",
+                    "duracion": 34.5
+                },
+                {
+                    "test": 9,
+                    "estado": "pasado",
+                    "duracion": 36.16
+                },
+                {
+                    "test": 10,
+                    "estado": "pasado",
+                    "duracion": 34.82
                 }
             ]
         }
@@ -1448,6 +1992,1516 @@
                     "esperado": "True",
                     "obtenido": "",
                     "duracion": 51.7
+                }
+            ]
+        }
+    ],
+    "1-10": [
+        {
+            "fecha": "2026-04-27 13:55:12",
+            "codigo": "print(\"¡Hola BQ! Escribe tu código aquí...\")",
+            "resultados_tests": [
+                {
+                    "test": 1,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'Terminal' is not defined",
+                    "duracion": 55.21
+                },
+                {
+                    "test": 2,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'Terminal' is not defined",
+                    "duracion": 56.32
+                },
+                {
+                    "test": 3,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'Terminal' is not defined",
+                    "duracion": 51.72
+                },
+                {
+                    "test": 4,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'Terminal' is not defined",
+                    "duracion": 46.96
+                },
+                {
+                    "test": 5,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'Terminal' is not defined",
+                    "duracion": 50.04
+                },
+                {
+                    "test": 6,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'Terminal' is not defined",
+                    "duracion": 57.65
+                },
+                {
+                    "test": 7,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'Terminal' is not defined",
+                    "duracion": 58.05
+                },
+                {
+                    "test": 8,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'Terminal' is not defined",
+                    "duracion": 58.58
+                },
+                {
+                    "test": 9,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'Terminal' is not defined",
+                    "duracion": 69.12
+                },
+                {
+                    "test": 10,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'Terminal' is not defined",
+                    "duracion": 49.57
+                }
+            ]
+        },
+        {
+            "fecha": "2026-04-27 13:55:19",
+            "codigo": "",
+            "resultados_tests": [
+                {
+                    "test": 1,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'Terminal' is not defined",
+                    "duracion": 77.06
+                },
+                {
+                    "test": 2,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'Terminal' is not defined",
+                    "duracion": 64.62
+                },
+                {
+                    "test": 3,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'Terminal' is not defined",
+                    "duracion": 59.06
+                },
+                {
+                    "test": 4,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'Terminal' is not defined",
+                    "duracion": 57.19
+                },
+                {
+                    "test": 5,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'Terminal' is not defined",
+                    "duracion": 60.06
+                },
+                {
+                    "test": 6,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'Terminal' is not defined",
+                    "duracion": 73.46
+                },
+                {
+                    "test": 7,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'Terminal' is not defined",
+                    "duracion": 73.63
+                },
+                {
+                    "test": 8,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'Terminal' is not defined",
+                    "duracion": 73.28
+                },
+                {
+                    "test": 9,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'Terminal' is not defined",
+                    "duracion": 67.84
+                },
+                {
+                    "test": 10,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'Terminal' is not defined",
+                    "duracion": 79.6
+                }
+            ]
+        }
+    ],
+    "1-3": [
+        {
+            "fecha": "2026-04-28 19:05:34",
+            "codigo": "print(\"¡Hola BQ! Escribe tu código aquí...\")",
+            "resultados_tests": [
+                {
+                    "test": 1,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'Servidor' is not defined",
+                    "duracion": 34.4
+                },
+                {
+                    "test": 2,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'Servidor' is not defined",
+                    "duracion": 32.75
+                },
+                {
+                    "test": 3,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'Servidor' is not defined",
+                    "duracion": 34
+                },
+                {
+                    "test": 4,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'Servidor' is not defined",
+                    "duracion": 46.64
+                },
+                {
+                    "test": 5,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'Servidor' is not defined",
+                    "duracion": 36.29
+                },
+                {
+                    "test": 6,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'Servidor' is not defined",
+                    "duracion": 33.16
+                },
+                {
+                    "test": 7,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'Servidor' is not defined",
+                    "duracion": 39.79
+                },
+                {
+                    "test": 8,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'Servidor' is not defined",
+                    "duracion": 23.66
+                },
+                {
+                    "test": 9,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'Servidor' is not defined",
+                    "duracion": 31.5
+                },
+                {
+                    "test": 10,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'Servidor' is not defined",
+                    "duracion": 47.5
+                }
+            ]
+        },
+        {
+            "fecha": "2026-04-28 19:08:29",
+            "codigo": "class Servidor:\r\n    def __init__(self, nombre):\r\n        self.nombre = nombre\r\n        self.estado = False\r\n    \r\n    def encender(self):\r\n        self.estado = True\r\n",
+            "resultados_tests": [
+                {
+                    "test": 1,
+                    "estado": "fallado",
+                    "esperado": "Online",
+                    "obtenido": "True",
+                    "duracion": 35.98
+                },
+                {
+                    "test": 2,
+                    "estado": "fallado",
+                    "esperado": "Online",
+                    "obtenido": "True",
+                    "duracion": 40.43
+                },
+                {
+                    "test": 3,
+                    "estado": "fallado",
+                    "esperado": "Online",
+                    "obtenido": "True",
+                    "duracion": 38.71
+                },
+                {
+                    "test": 4,
+                    "estado": "fallado",
+                    "esperado": "Offline",
+                    "obtenido": "False",
+                    "duracion": 36.91
+                },
+                {
+                    "test": 5,
+                    "estado": "fallado",
+                    "esperado": "Online",
+                    "obtenido": "True",
+                    "duracion": 32.89
+                },
+                {
+                    "test": 6,
+                    "estado": "fallado",
+                    "esperado": "Online",
+                    "obtenido": "True",
+                    "duracion": 41.59
+                },
+                {
+                    "test": 7,
+                    "estado": "fallado",
+                    "esperado": "Offline",
+                    "obtenido": "False",
+                    "duracion": 35.38
+                },
+                {
+                    "test": 8,
+                    "estado": "fallado",
+                    "esperado": "Online",
+                    "obtenido": "True",
+                    "duracion": 35.78
+                },
+                {
+                    "test": 9,
+                    "estado": "fallado",
+                    "esperado": "Online",
+                    "obtenido": "True",
+                    "duracion": 33.98
+                },
+                {
+                    "test": 10,
+                    "estado": "fallado",
+                    "esperado": "Offline",
+                    "obtenido": "False",
+                    "duracion": 29.75
+                }
+            ]
+        },
+        {
+            "fecha": "2026-04-28 19:08:48",
+            "codigo": "class Servidor:\r\n    def __init__(self, nombre):\r\n        self.nombre = nombre\r\n        self.estado = \"Offline\"\r\n    \r\n    def encender(self):\r\n        self.estado = \"Online\"\r\n",
+            "resultados_tests": [
+                {
+                    "test": 1,
+                    "estado": "pasado",
+                    "duracion": 38.93
+                },
+                {
+                    "test": 2,
+                    "estado": "pasado",
+                    "duracion": 28.79
+                },
+                {
+                    "test": 3,
+                    "estado": "pasado",
+                    "duracion": 33.46
+                },
+                {
+                    "test": 4,
+                    "estado": "pasado",
+                    "duracion": 50.07
+                },
+                {
+                    "test": 5,
+                    "estado": "pasado",
+                    "duracion": 33.07
+                },
+                {
+                    "test": 6,
+                    "estado": "pasado",
+                    "duracion": 32.97
+                },
+                {
+                    "test": 7,
+                    "estado": "pasado",
+                    "duracion": 42.47
+                },
+                {
+                    "test": 8,
+                    "estado": "pasado",
+                    "duracion": 36.6
+                },
+                {
+                    "test": 9,
+                    "estado": "pasado",
+                    "duracion": 37.45
+                },
+                {
+                    "test": 10,
+                    "estado": "pasado",
+                    "duracion": 33.11
+                }
+            ]
+        }
+    ],
+    "1-5": [
+        {
+            "fecha": "2026-04-28 19:38:21",
+            "codigo": "class Cuenta:\r\n    def __init__(self):\r\n        self._saldo = 0\r\n    \r\n    def depositar(monto: float) -> None:\r\n        saldo = monto + self._saldo\r\n        return saldo\r\n    \r\n    def obtener_saldo() -> float:\r\n        return retornar",
+            "resultados_tests": [
+                {
+                    "test": 1,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 13, in <module>\nTypeError: Cuenta.depositar() takes 1 positional argument but 2 were given",
+                    "duracion": 40.76
+                },
+                {
+                    "test": 2,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 13, in <module>\nTypeError: Cuenta.obtener_saldo() takes 0 positional arguments but 1 was given",
+                    "duracion": 36.4
+                },
+                {
+                    "test": 3,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 13, in <module>\nTypeError: Cuenta.depositar() takes 1 positional argument but 2 were given",
+                    "duracion": 37.52
+                },
+                {
+                    "test": 4,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 13, in <module>\nTypeError: Cuenta.depositar() takes 1 positional argument but 2 were given",
+                    "duracion": 36.22
+                },
+                {
+                    "test": 5,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 13, in <module>\nTypeError: Cuenta.depositar() takes 1 positional argument but 2 were given",
+                    "duracion": 33.39
+                },
+                {
+                    "test": 6,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 13, in <module>\nTypeError: Cuenta.depositar() takes 1 positional argument but 2 were given",
+                    "duracion": 33.25
+                },
+                {
+                    "test": 7,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 13, in <module>\nTypeError: Cuenta.depositar() takes 1 positional argument but 2 were given",
+                    "duracion": 44.84
+                },
+                {
+                    "test": 8,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 13, in <module>\nTypeError: Cuenta.depositar() takes 1 positional argument but 2 were given",
+                    "duracion": 35.37
+                },
+                {
+                    "test": 9,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 13, in <module>\nTypeError: Cuenta.depositar() takes 1 positional argument but 2 were given",
+                    "duracion": 31.95
+                },
+                {
+                    "test": 10,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 13, in <module>\nTypeError: Cuenta.depositar() takes 1 positional argument but 2 were given",
+                    "duracion": 32.1
+                }
+            ]
+        },
+        {
+            "fecha": "2026-04-28 19:38:31",
+            "codigo": "class Cuenta:\r\n    def __init__(self):\r\n        self._saldo = 0\r\n    \r\n    def depositar(monto: float) -> None:\r\n        saldo = monto + self._saldo\r\n    \r\n    def obtener_saldo() -> float:\r\n        return retornar",
+            "resultados_tests": [
+                {
+                    "test": 1,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 12, in <module>\nTypeError: Cuenta.depositar() takes 1 positional argument but 2 were given",
+                    "duracion": 42.13
+                },
+                {
+                    "test": 2,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 12, in <module>\nTypeError: Cuenta.obtener_saldo() takes 0 positional arguments but 1 was given",
+                    "duracion": 25.59
+                },
+                {
+                    "test": 3,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 12, in <module>\nTypeError: Cuenta.depositar() takes 1 positional argument but 2 were given",
+                    "duracion": 48.24
+                },
+                {
+                    "test": 4,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 12, in <module>\nTypeError: Cuenta.depositar() takes 1 positional argument but 2 were given",
+                    "duracion": 35.04
+                },
+                {
+                    "test": 5,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 12, in <module>\nTypeError: Cuenta.depositar() takes 1 positional argument but 2 were given",
+                    "duracion": 33.24
+                },
+                {
+                    "test": 6,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 12, in <module>\nTypeError: Cuenta.depositar() takes 1 positional argument but 2 were given",
+                    "duracion": 33.15
+                },
+                {
+                    "test": 7,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 12, in <module>\nTypeError: Cuenta.depositar() takes 1 positional argument but 2 were given",
+                    "duracion": 48.3
+                },
+                {
+                    "test": 8,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 12, in <module>\nTypeError: Cuenta.depositar() takes 1 positional argument but 2 were given",
+                    "duracion": 33.52
+                },
+                {
+                    "test": 9,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 12, in <module>\nTypeError: Cuenta.depositar() takes 1 positional argument but 2 were given",
+                    "duracion": 30.78
+                },
+                {
+                    "test": 10,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 12, in <module>\nTypeError: Cuenta.depositar() takes 1 positional argument but 2 were given",
+                    "duracion": 40.4
+                }
+            ]
+        },
+        {
+            "fecha": "2026-04-28 19:39:04",
+            "codigo": "class Cuenta():\r\n    def __init__(self):\r\n        self._saldo = 0\r\n    \r\n    def depositar(monto: float) -> None:\r\n        return = monto + self._saldo\r\n    \r\n    def obtener_saldo() -> float:\r\n        return retornar",
+            "resultados_tests": [
+                {
+                    "test": 1,
+                    "estado": "error",
+                    "error": "File \"<string>\", line 6\n    return = monto + self._saldo\n           ^\nSyntaxError: invalid syntax",
+                    "duracion": 43.77
+                },
+                {
+                    "test": 2,
+                    "estado": "error",
+                    "error": "File \"<string>\", line 6\n    return = monto + self._saldo\n           ^\nSyntaxError: invalid syntax",
+                    "duracion": 37.86
+                },
+                {
+                    "test": 3,
+                    "estado": "error",
+                    "error": "File \"<string>\", line 6\n    return = monto + self._saldo\n           ^\nSyntaxError: invalid syntax",
+                    "duracion": 33.15
+                },
+                {
+                    "test": 4,
+                    "estado": "error",
+                    "error": "File \"<string>\", line 6\n    return = monto + self._saldo\n           ^\nSyntaxError: invalid syntax",
+                    "duracion": 41.25
+                },
+                {
+                    "test": 5,
+                    "estado": "error",
+                    "error": "File \"<string>\", line 6\n    return = monto + self._saldo\n           ^\nSyntaxError: invalid syntax",
+                    "duracion": 36.16
+                },
+                {
+                    "test": 6,
+                    "estado": "error",
+                    "error": "File \"<string>\", line 6\n    return = monto + self._saldo\n           ^\nSyntaxError: invalid syntax",
+                    "duracion": 35.77
+                },
+                {
+                    "test": 7,
+                    "estado": "error",
+                    "error": "File \"<string>\", line 6\n    return = monto + self._saldo\n           ^\nSyntaxError: invalid syntax",
+                    "duracion": 34.67
+                },
+                {
+                    "test": 8,
+                    "estado": "error",
+                    "error": "File \"<string>\", line 6\n    return = monto + self._saldo\n           ^\nSyntaxError: invalid syntax",
+                    "duracion": 31.33
+                },
+                {
+                    "test": 9,
+                    "estado": "error",
+                    "error": "File \"<string>\", line 6\n    return = monto + self._saldo\n           ^\nSyntaxError: invalid syntax",
+                    "duracion": 31.78
+                },
+                {
+                    "test": 10,
+                    "estado": "error",
+                    "error": "File \"<string>\", line 6\n    return = monto + self._saldo\n           ^\nSyntaxError: invalid syntax",
+                    "duracion": 31.91
+                }
+            ]
+        },
+        {
+            "fecha": "2026-04-28 19:39:14",
+            "codigo": "class Cuenta():\r\n    def __init__(self):\r\n        self._saldo = 0\r\n    \r\n    def depositar(monto: float) -> None:\r\n        retornar = monto + self._saldo\r\n    \r\n    def obtener_saldo() -> float:\r\n        return retornar",
+            "resultados_tests": [
+                {
+                    "test": 1,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 12, in <module>\nTypeError: Cuenta.depositar() takes 1 positional argument but 2 were given",
+                    "duracion": 35.45
+                },
+                {
+                    "test": 2,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 12, in <module>\nTypeError: Cuenta.obtener_saldo() takes 0 positional arguments but 1 was given",
+                    "duracion": 47.33
+                },
+                {
+                    "test": 3,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 12, in <module>\nTypeError: Cuenta.depositar() takes 1 positional argument but 2 were given",
+                    "duracion": 35.8
+                },
+                {
+                    "test": 4,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 12, in <module>\nTypeError: Cuenta.depositar() takes 1 positional argument but 2 were given",
+                    "duracion": 33.5
+                },
+                {
+                    "test": 5,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 12, in <module>\nTypeError: Cuenta.depositar() takes 1 positional argument but 2 were given",
+                    "duracion": 33
+                },
+                {
+                    "test": 6,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 12, in <module>\nTypeError: Cuenta.depositar() takes 1 positional argument but 2 were given",
+                    "duracion": 50.23
+                },
+                {
+                    "test": 7,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 12, in <module>\nTypeError: Cuenta.depositar() takes 1 positional argument but 2 were given",
+                    "duracion": 35.25
+                },
+                {
+                    "test": 8,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 12, in <module>\nTypeError: Cuenta.depositar() takes 1 positional argument but 2 were given",
+                    "duracion": 27.33
+                },
+                {
+                    "test": 9,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 12, in <module>\nTypeError: Cuenta.depositar() takes 1 positional argument but 2 were given",
+                    "duracion": 31.9
+                },
+                {
+                    "test": 10,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 12, in <module>\nTypeError: Cuenta.depositar() takes 1 positional argument but 2 were given",
+                    "duracion": 31.92
+                }
+            ]
+        },
+        {
+            "fecha": "2026-04-28 19:43:38",
+            "codigo": "class Cuenta:\r\n    def __init__(self):\r\n        self._saldo = 0\r\n    \r\n    def depositar(self, monto: float) -> None:\r\n        retornar = monto + self._saldo\r\n    \r\n    def obtener_saldo(self) -> float:\r\n        return retornar",
+            "resultados_tests": [
+                {
+                    "test": 1,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 13, in <module>\n  File \"<string>\", line 9, in obtener_saldo\nNameError: name 'retornar' is not defined",
+                    "duracion": 35.04
+                },
+                {
+                    "test": 2,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 12, in <module>\n  File \"<string>\", line 9, in obtener_saldo\nNameError: name 'retornar' is not defined",
+                    "duracion": 50.6
+                },
+                {
+                    "test": 3,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 14, in <module>\n  File \"<string>\", line 9, in obtener_saldo\nNameError: name 'retornar' is not defined",
+                    "duracion": 33.05
+                },
+                {
+                    "test": 4,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 13, in <module>\n  File \"<string>\", line 9, in obtener_saldo\nNameError: name 'retornar' is not defined",
+                    "duracion": 32.99
+                },
+                {
+                    "test": 5,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 13, in <module>\n  File \"<string>\", line 9, in obtener_saldo\nNameError: name 'retornar' is not defined",
+                    "duracion": 49.59
+                },
+                {
+                    "test": 6,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 13, in <module>\n  File \"<string>\", line 9, in obtener_saldo\nNameError: name 'retornar' is not defined",
+                    "duracion": 33.52
+                },
+                {
+                    "test": 7,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 13, in <module>\n  File \"<string>\", line 9, in obtener_saldo\nNameError: name 'retornar' is not defined",
+                    "duracion": 40.25
+                },
+                {
+                    "test": 8,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 13, in <module>\n  File \"<string>\", line 9, in obtener_saldo\nNameError: name 'retornar' is not defined",
+                    "duracion": 24
+                },
+                {
+                    "test": 9,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 14, in <module>\n  File \"<string>\", line 9, in obtener_saldo\nNameError: name 'retornar' is not defined",
+                    "duracion": 31.27
+                },
+                {
+                    "test": 10,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 13, in <module>\n  File \"<string>\", line 9, in obtener_saldo\nNameError: name 'retornar' is not defined",
+                    "duracion": 31.62
+                }
+            ]
+        },
+        {
+            "fecha": "2026-04-28 19:44:41",
+            "codigo": "class Cuenta:\r\n    def __init__(self):\r\n        self._saldo = 0\r\n    \r\n    def depositar(self, monto: float) -> None:\r\n        self.retornar = monto + self._saldo\r\n    \r\n    def obtener_saldo(self) -> float:\r\n        return self.retornar",
+            "resultados_tests": [
+                {
+                    "test": 1,
+                    "estado": "pasado",
+                    "duracion": 34.29
+                },
+                {
+                    "test": 2,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 12, in <module>\n  File \"<string>\", line 9, in obtener_saldo\nAttributeError: 'Cuenta' object has no attribute 'retornar'",
+                    "duracion": 47.67
+                },
+                {
+                    "test": 3,
+                    "estado": "fallado",
+                    "esperado": "100",
+                    "obtenido": "50",
+                    "duracion": 35.34
+                },
+                {
+                    "test": 4,
+                    "estado": "pasado",
+                    "duracion": 33.15
+                },
+                {
+                    "test": 5,
+                    "estado": "pasado",
+                    "duracion": 33.45
+                },
+                {
+                    "test": 6,
+                    "estado": "pasado",
+                    "duracion": 48.9
+                },
+                {
+                    "test": 7,
+                    "estado": "pasado",
+                    "duracion": 45.91
+                },
+                {
+                    "test": 8,
+                    "estado": "pasado",
+                    "duracion": 52.3
+                },
+                {
+                    "test": 9,
+                    "estado": "fallado",
+                    "esperado": "1000",
+                    "obtenido": "500",
+                    "duracion": 35.63
+                },
+                {
+                    "test": 10,
+                    "estado": "pasado",
+                    "duracion": 49.53
+                }
+            ]
+        },
+        {
+            "fecha": "2026-04-28 19:48:34",
+            "codigo": "class Cuenta:\r\n    def __init__(self):\r\n        self._saldo = 0\r\n        self.activado = False\r\n    \r\n    def depositar(self, monto: float) -> None:\r\n        self.retornar = monto + self._saldo\r\n        self.activado = True\r\n    \r\n    def obtener_saldo(self) -> float:\r\n        if self.activado:\r\n            return self.retornar",
+            "resultados_tests": [
+                {
+                    "test": 1,
+                    "estado": "pasado",
+                    "duracion": 32.77
+                },
+                {
+                    "test": 2,
+                    "estado": "fallado",
+                    "esperado": "0",
+                    "obtenido": "None",
+                    "duracion": 33.18
+                },
+                {
+                    "test": 3,
+                    "estado": "fallado",
+                    "esperado": "100",
+                    "obtenido": "50",
+                    "duracion": 49.73
+                },
+                {
+                    "test": 4,
+                    "estado": "pasado",
+                    "duracion": 33.52
+                },
+                {
+                    "test": 5,
+                    "estado": "pasado",
+                    "duracion": 32.76
+                },
+                {
+                    "test": 6,
+                    "estado": "pasado",
+                    "duracion": 33.58
+                },
+                {
+                    "test": 7,
+                    "estado": "pasado",
+                    "duracion": 45.22
+                },
+                {
+                    "test": 8,
+                    "estado": "pasado",
+                    "duracion": 37.45
+                },
+                {
+                    "test": 9,
+                    "estado": "fallado",
+                    "esperado": "1000",
+                    "obtenido": "500",
+                    "duracion": 36.43
+                },
+                {
+                    "test": 10,
+                    "estado": "pasado",
+                    "duracion": 34.16
+                }
+            ]
+        },
+        {
+            "fecha": "2026-04-28 19:48:50",
+            "codigo": "class Cuenta:\r\n    def __init__(self):\r\n        self._saldo = 0\r\n        self.activado = False\r\n    \r\n    def depositar(self, monto: float) -> None:\r\n        self.retornar = monto + self._saldo\r\n        self.activado = True\r\n    \r\n    def obtener_saldo(self) -> float:\r\n        if self.activado:\r\n            return self.retornar\r\n        else:\r\n            return 0",
+            "resultados_tests": [
+                {
+                    "test": 1,
+                    "estado": "pasado",
+                    "duracion": 32.27
+                },
+                {
+                    "test": 2,
+                    "estado": "pasado",
+                    "duracion": 33.34
+                },
+                {
+                    "test": 3,
+                    "estado": "fallado",
+                    "esperado": "100",
+                    "obtenido": "50",
+                    "duracion": 49.96
+                },
+                {
+                    "test": 4,
+                    "estado": "pasado",
+                    "duracion": 33.12
+                },
+                {
+                    "test": 5,
+                    "estado": "pasado",
+                    "duracion": 39.83
+                },
+                {
+                    "test": 6,
+                    "estado": "pasado",
+                    "duracion": 26.92
+                },
+                {
+                    "test": 7,
+                    "estado": "pasado",
+                    "duracion": 49.09
+                },
+                {
+                    "test": 8,
+                    "estado": "pasado",
+                    "duracion": 35.68
+                },
+                {
+                    "test": 9,
+                    "estado": "fallado",
+                    "esperado": "1000",
+                    "obtenido": "500",
+                    "duracion": 27.37
+                },
+                {
+                    "test": 10,
+                    "estado": "pasado",
+                    "duracion": 32.15
+                }
+            ]
+        },
+        {
+            "fecha": "2026-04-28 19:49:51",
+            "codigo": "class Cuenta:\r\n    def __init__(self):\r\n        self._saldo = 0\r\n        self.activado = False\r\n    \r\n    def depositar(self, monto: float) -> None:\r\n        self._saldo += monto\r\n        self.activado = True\r\n    \r\n    def obtener_saldo(self) -> float:\r\n        return self._saldo",
+            "resultados_tests": [
+                {
+                    "test": 1,
+                    "estado": "pasado",
+                    "duracion": 34.94
+                },
+                {
+                    "test": 2,
+                    "estado": "pasado",
+                    "duracion": 49.97
+                },
+                {
+                    "test": 3,
+                    "estado": "pasado",
+                    "duracion": 33.04
+                },
+                {
+                    "test": 4,
+                    "estado": "pasado",
+                    "duracion": 33.33
+                },
+                {
+                    "test": 5,
+                    "estado": "pasado",
+                    "duracion": 33.37
+                },
+                {
+                    "test": 6,
+                    "estado": "pasado",
+                    "duracion": 50.04
+                },
+                {
+                    "test": 7,
+                    "estado": "pasado",
+                    "duracion": 31.69
+                },
+                {
+                    "test": 8,
+                    "estado": "pasado",
+                    "duracion": 39.63
+                },
+                {
+                    "test": 9,
+                    "estado": "pasado",
+                    "duracion": 26.17
+                },
+                {
+                    "test": 10,
+                    "estado": "pasado",
+                    "duracion": 31.87
+                }
+            ]
+        },
+        {
+            "fecha": "2026-04-28 19:50:01",
+            "codigo": "class Cuenta:\r\n    def __init__(self):\r\n        self._saldo = 0\r\n    \r\n    def depositar(self, monto: float) -> None:\r\n        self._saldo += monto\r\n    \r\n    def obtener_saldo(self) -> float:\r\n        return self._saldo",
+            "resultados_tests": [
+                {
+                    "test": 1,
+                    "estado": "pasado",
+                    "duracion": 38.18
+                },
+                {
+                    "test": 2,
+                    "estado": "pasado",
+                    "duracion": 26.61
+                },
+                {
+                    "test": 3,
+                    "estado": "pasado",
+                    "duracion": 45.85
+                },
+                {
+                    "test": 4,
+                    "estado": "pasado",
+                    "duracion": 37.36
+                },
+                {
+                    "test": 5,
+                    "estado": "pasado",
+                    "duracion": 33.3
+                },
+                {
+                    "test": 6,
+                    "estado": "pasado",
+                    "duracion": 33.28
+                },
+                {
+                    "test": 7,
+                    "estado": "pasado",
+                    "duracion": 42.7
+                },
+                {
+                    "test": 8,
+                    "estado": "pasado",
+                    "duracion": 35.4
+                },
+                {
+                    "test": 9,
+                    "estado": "pasado",
+                    "duracion": 35.47
+                },
+                {
+                    "test": 10,
+                    "estado": "pasado",
+                    "duracion": 34.71
+                }
+            ]
+        }
+    ],
+    "1-4": [
+        {
+            "fecha": "2026-04-28 19:52:47",
+            "codigo": "class Usuario:\r\n    def __init__(self, correlativo = 1):\r\n        self.id = correlativo += 1",
+            "resultados_tests": [
+                {
+                    "test": 1,
+                    "estado": "error",
+                    "error": "File \"<string>\", line 3\n    self.id = correlativo += 1\n                          ^^\nSyntaxError: invalid syntax",
+                    "duracion": 31.79
+                },
+                {
+                    "test": 2,
+                    "estado": "error",
+                    "error": "File \"<string>\", line 3\n    self.id = correlativo += 1\n                          ^^\nSyntaxError: invalid syntax",
+                    "duracion": 33.34
+                },
+                {
+                    "test": 3,
+                    "estado": "error",
+                    "error": "File \"<string>\", line 3\n    self.id = correlativo += 1\n                          ^^\nSyntaxError: invalid syntax",
+                    "duracion": 33.67
+                },
+                {
+                    "test": 4,
+                    "estado": "error",
+                    "error": "File \"<string>\", line 3\n    self.id = correlativo += 1\n                          ^^\nSyntaxError: invalid syntax",
+                    "duracion": 35.01
+                },
+                {
+                    "test": 5,
+                    "estado": "error",
+                    "error": "File \"<string>\", line 3\n    self.id = correlativo += 1\n                          ^^\nSyntaxError: invalid syntax",
+                    "duracion": 33.36
+                },
+                {
+                    "test": 6,
+                    "estado": "error",
+                    "error": "File \"<string>\", line 3\n    self.id = correlativo += 1\n                          ^^\nSyntaxError: invalid syntax",
+                    "duracion": 33.65
+                },
+                {
+                    "test": 7,
+                    "estado": "error",
+                    "error": "File \"<string>\", line 3\n    self.id = correlativo += 1\n                          ^^\nSyntaxError: invalid syntax",
+                    "duracion": 42.61
+                },
+                {
+                    "test": 8,
+                    "estado": "error",
+                    "error": "File \"<string>\", line 3\n    self.id = correlativo += 1\n                          ^^\nSyntaxError: invalid syntax",
+                    "duracion": 20.38
+                },
+                {
+                    "test": 9,
+                    "estado": "error",
+                    "error": "File \"<string>\", line 3\n    self.id = correlativo += 1\n                          ^^\nSyntaxError: invalid syntax",
+                    "duracion": 31.46
+                },
+                {
+                    "test": 10,
+                    "estado": "error",
+                    "error": "File \"<string>\", line 3\n    self.id = correlativo += 1\n                          ^^\nSyntaxError: invalid syntax",
+                    "duracion": 47.33
+                }
+            ]
+        },
+        {
+            "fecha": "2026-04-28 19:53:00",
+            "codigo": "class Usuario:\r\n    def __init__(self, correlativo = 1):\r\n        self.id = correlativo",
+            "resultados_tests": [
+                {
+                    "test": 1,
+                    "estado": "fallado",
+                    "esperado": "1 2",
+                    "obtenido": "1 1",
+                    "duracion": 34.22
+                },
+                {
+                    "test": 2,
+                    "estado": "pasado",
+                    "duracion": 32.54
+                },
+                {
+                    "test": 3,
+                    "estado": "fallado",
+                    "esperado": "3",
+                    "obtenido": "1",
+                    "duracion": 48.56
+                },
+                {
+                    "test": 4,
+                    "estado": "fallado",
+                    "esperado": "2",
+                    "obtenido": "1",
+                    "duracion": 34.93
+                },
+                {
+                    "test": 5,
+                    "estado": "fallado",
+                    "esperado": "5",
+                    "obtenido": "1",
+                    "duracion": 33.32
+                },
+                {
+                    "test": 6,
+                    "estado": "fallado",
+                    "esperado": "10",
+                    "obtenido": "1",
+                    "duracion": 33.23
+                },
+                {
+                    "test": 7,
+                    "estado": "fallado",
+                    "esperado": "False",
+                    "obtenido": "True",
+                    "duracion": 45.47
+                },
+                {
+                    "test": 8,
+                    "estado": "fallado",
+                    "esperado": "11",
+                    "obtenido": "1",
+                    "duracion": 19.29
+                },
+                {
+                    "test": 9,
+                    "estado": "fallado",
+                    "esperado": "5 6",
+                    "obtenido": "1 1",
+                    "duracion": 47.42
+                },
+                {
+                    "test": 10,
+                    "estado": "pasado",
+                    "duracion": 36.64
+                }
+            ]
+        },
+        {
+            "fecha": "2026-04-28 19:53:52",
+            "codigo": "class Usuario:\r\n    def __init__(self, correlativo = 1):\r\n        self.id += correlativo",
+            "resultados_tests": [
+                {
+                    "test": 1,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 6, in <module>\n  File \"<string>\", line 3, in __init__\nAttributeError: 'Usuario' object has no attribute 'id'",
+                    "duracion": 43.76
+                },
+                {
+                    "test": 2,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 6, in <module>\n  File \"<string>\", line 3, in __init__\nAttributeError: 'Usuario' object has no attribute 'id'",
+                    "duracion": 41
+                },
+                {
+                    "test": 3,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 6, in <module>\n  File \"<string>\", line 3, in __init__\nAttributeError: 'Usuario' object has no attribute 'id'",
+                    "duracion": 33.15
+                },
+                {
+                    "test": 4,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 6, in <module>\n  File \"<string>\", line 3, in __init__\nAttributeError: 'Usuario' object has no attribute 'id'",
+                    "duracion": 41.86
+                },
+                {
+                    "test": 5,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 6, in <module>\n  File \"<string>\", line 3, in __init__\nAttributeError: 'Usuario' object has no attribute 'id'",
+                    "duracion": 32.55
+                },
+                {
+                    "test": 6,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 6, in <module>\n  File \"<string>\", line 3, in __init__\nAttributeError: 'Usuario' object has no attribute 'id'",
+                    "duracion": 42.6
+                },
+                {
+                    "test": 7,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 6, in <module>\n  File \"<string>\", line 3, in __init__\nAttributeError: 'Usuario' object has no attribute 'id'",
+                    "duracion": 35.23
+                },
+                {
+                    "test": 8,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 6, in <module>\n  File \"<string>\", line 3, in __init__\nAttributeError: 'Usuario' object has no attribute 'id'",
+                    "duracion": 34.7
+                },
+                {
+                    "test": 9,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 6, in <module>\n  File \"<string>\", line 3, in __init__\nAttributeError: 'Usuario' object has no attribute 'id'",
+                    "duracion": 24.62
+                },
+                {
+                    "test": 10,
+                    "estado": "pasado",
+                    "duracion": 31.63
+                }
+            ]
+        },
+        {
+            "fecha": "2026-04-28 19:56:24",
+            "codigo": "class Usuario:\r\n    def __init__(self):\r\n        self.correlativo = 1\r\n        self.id = correlativo",
+            "resultados_tests": [
+                {
+                    "test": 1,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 7, in <module>\n  File \"<string>\", line 4, in __init__\nNameError: name 'correlativo' is not defined. Did you mean: 'self.correlativo'?",
+                    "duracion": 31.84
+                },
+                {
+                    "test": 2,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 7, in <module>\n  File \"<string>\", line 4, in __init__\nNameError: name 'correlativo' is not defined. Did you mean: 'self.correlativo'?",
+                    "duracion": 49.75
+                },
+                {
+                    "test": 3,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 7, in <module>\n  File \"<string>\", line 4, in __init__\nNameError: name 'correlativo' is not defined. Did you mean: 'self.correlativo'?",
+                    "duracion": 33.35
+                },
+                {
+                    "test": 4,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 7, in <module>\n  File \"<string>\", line 4, in __init__\nNameError: name 'correlativo' is not defined. Did you mean: 'self.correlativo'?",
+                    "duracion": 33.2
+                },
+                {
+                    "test": 5,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 7, in <module>\n  File \"<string>\", line 4, in __init__\nNameError: name 'correlativo' is not defined. Did you mean: 'self.correlativo'?",
+                    "duracion": 33.27
+                },
+                {
+                    "test": 6,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 7, in <module>\n  File \"<string>\", line 4, in __init__\nNameError: name 'correlativo' is not defined. Did you mean: 'self.correlativo'?",
+                    "duracion": 49.89
+                },
+                {
+                    "test": 7,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 7, in <module>\n  File \"<string>\", line 4, in __init__\nNameError: name 'correlativo' is not defined. Did you mean: 'self.correlativo'?",
+                    "duracion": 32.93
+                },
+                {
+                    "test": 8,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 7, in <module>\n  File \"<string>\", line 4, in __init__\nNameError: name 'correlativo' is not defined. Did you mean: 'self.correlativo'?",
+                    "duracion": 32.58
+                },
+                {
+                    "test": 9,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 7, in <module>\n  File \"<string>\", line 4, in __init__\nNameError: name 'correlativo' is not defined. Did you mean: 'self.correlativo'?",
+                    "duracion": 31.92
+                },
+                {
+                    "test": 10,
+                    "estado": "pasado",
+                    "duracion": 31.74
+                }
+            ]
+        },
+        {
+            "fecha": "2026-04-28 19:56:29",
+            "codigo": "class Usuario:\r\n    def __init__(self):\r\n        self.correlativo = 1\r\n        self.id = self.correlativo",
+            "resultados_tests": [
+                {
+                    "test": 1,
+                    "estado": "fallado",
+                    "esperado": "1 2",
+                    "obtenido": "1 1",
+                    "duracion": 34.7
+                },
+                {
+                    "test": 2,
+                    "estado": "pasado",
+                    "duracion": 34.15
+                },
+                {
+                    "test": 3,
+                    "estado": "fallado",
+                    "esperado": "3",
+                    "obtenido": "1",
+                    "duracion": 49.81
+                },
+                {
+                    "test": 4,
+                    "estado": "fallado",
+                    "esperado": "2",
+                    "obtenido": "1",
+                    "duracion": 38.34
+                },
+                {
+                    "test": 5,
+                    "estado": "fallado",
+                    "esperado": "5",
+                    "obtenido": "1",
+                    "duracion": 36.89
+                },
+                {
+                    "test": 6,
+                    "estado": "fallado",
+                    "esperado": "10",
+                    "obtenido": "1",
+                    "duracion": 25.02
+                },
+                {
+                    "test": 7,
+                    "estado": "fallado",
+                    "esperado": "False",
+                    "obtenido": "True",
+                    "duracion": 47.76
+                },
+                {
+                    "test": 8,
+                    "estado": "fallado",
+                    "esperado": "11",
+                    "obtenido": "1",
+                    "duracion": 34.8
+                },
+                {
+                    "test": 9,
+                    "estado": "fallado",
+                    "esperado": "5 6",
+                    "obtenido": "1 1",
+                    "duracion": 34.99
+                },
+                {
+                    "test": 10,
+                    "estado": "pasado",
+                    "duracion": 35.4
+                }
+            ]
+        },
+        {
+            "fecha": "2026-04-28 19:57:19",
+            "codigo": "class Usuario:\r\n    def __init__(self, correlativo):\r\n        self.correlativo = correlativo\r\n        self.id = self.correlativo",
+            "resultados_tests": [
+                {
+                    "test": 1,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 7, in <module>\nTypeError: Usuario.__init__() missing 1 required positional argument: 'correlativo'",
+                    "duracion": 31
+                },
+                {
+                    "test": 2,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 7, in <module>\nTypeError: Usuario.__init__() missing 1 required positional argument: 'correlativo'",
+                    "duracion": 39.07
+                },
+                {
+                    "test": 3,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 7, in <module>\nTypeError: Usuario.__init__() missing 1 required positional argument: 'correlativo'",
+                    "duracion": 38.48
+                },
+                {
+                    "test": 4,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 7, in <module>\nTypeError: Usuario.__init__() missing 1 required positional argument: 'correlativo'",
+                    "duracion": 38.92
+                },
+                {
+                    "test": 5,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 7, in <module>\nTypeError: Usuario.__init__() missing 1 required positional argument: 'correlativo'",
+                    "duracion": 33.1
+                },
+                {
+                    "test": 6,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 7, in <module>\nTypeError: Usuario.__init__() missing 1 required positional argument: 'correlativo'",
+                    "duracion": 40.44
+                },
+                {
+                    "test": 7,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 7, in <module>\nTypeError: Usuario.__init__() missing 1 required positional argument: 'correlativo'",
+                    "duracion": 35.49
+                },
+                {
+                    "test": 8,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 7, in <module>\nTypeError: Usuario.__init__() missing 1 required positional argument: 'correlativo'",
+                    "duracion": 21.5
+                },
+                {
+                    "test": 9,
+                    "estado": "error",
+                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 7, in <module>\nTypeError: Usuario.__init__() missing 1 required positional argument: 'correlativo'",
+                    "duracion": 47.74
+                },
+                {
+                    "test": 10,
+                    "estado": "pasado",
+                    "duracion": 31.83
+                }
+            ]
+        },
+        {
+            "fecha": "2026-04-28 19:57:32",
+            "codigo": "class Usuario:\r\n    def __init__(self, correlativo = 1):\r\n        self.correlativo = correlativo\r\n        self.id = self.correlativo",
+            "resultados_tests": [
+                {
+                    "test": 1,
+                    "estado": "fallado",
+                    "esperado": "1 2",
+                    "obtenido": "1 1",
+                    "duracion": 31.69
+                },
+                {
+                    "test": 2,
+                    "estado": "pasado",
+                    "duracion": 42.85
+                },
+                {
+                    "test": 3,
+                    "estado": "fallado",
+                    "esperado": "3",
+                    "obtenido": "1",
+                    "duracion": 40.51
+                },
+                {
+                    "test": 4,
+                    "estado": "fallado",
+                    "esperado": "2",
+                    "obtenido": "1",
+                    "duracion": 33.28
+                },
+                {
+                    "test": 5,
+                    "estado": "fallado",
+                    "esperado": "5",
+                    "obtenido": "1",
+                    "duracion": 41.57
+                },
+                {
+                    "test": 6,
+                    "estado": "fallado",
+                    "esperado": "10",
+                    "obtenido": "1",
+                    "duracion": 33.13
+                },
+                {
+                    "test": 7,
+                    "estado": "fallado",
+                    "esperado": "False",
+                    "obtenido": "True",
+                    "duracion": 39.83
+                },
+                {
+                    "test": 8,
+                    "estado": "fallado",
+                    "esperado": "11",
+                    "obtenido": "1",
+                    "duracion": 34.56
+                },
+                {
+                    "test": 9,
+                    "estado": "fallado",
+                    "esperado": "5 6",
+                    "obtenido": "1 1",
+                    "duracion": 28.24
+                },
+                {
+                    "test": 10,
+                    "estado": "pasado",
+                    "duracion": 42.29
+                }
+            ]
+        },
+        {
+            "fecha": "2026-04-28 19:57:40",
+            "codigo": "class Usuario:\r\n    def __init__(self, correlativo = 1):\r\n        self.id = self.correlativo",
+            "resultados_tests": [
+                {
+                    "test": 1,
+                    "estado": "fallado",
+                    "esperado": "1 2",
+                    "obtenido": "1 1",
+                    "duracion": 35.03
+                },
+                {
+                    "test": 2,
+                    "estado": "pasado",
+                    "duracion": 32.85
+                },
+                {
+                    "test": 3,
+                    "estado": "fallado",
+                    "esperado": "3",
+                    "obtenido": "1",
+                    "duracion": 32.6
+                },
+                {
+                    "test": 4,
+                    "estado": "fallado",
+                    "esperado": "2",
+                    "obtenido": "1",
+                    "duracion": 50.63
+                },
+                {
+                    "test": 5,
+                    "estado": "fallado",
+                    "esperado": "5",
+                    "obtenido": "1",
+                    "duracion": 33.33
+                },
+                {
+                    "test": 6,
+                    "estado": "pasado",
+                    "duracion": 41.9
+                },
+                {
+                    "test": 7,
+                    "estado": "fallado",
+                    "esperado": "False",
+                    "obtenido": "True",
+                    "duracion": 37.1
+                },
+                {
+                    "test": 8,
+                    "estado": "fallado",
+                    "esperado": "11",
+                    "obtenido": "1",
+                    "duracion": 37.28
+                },
+                {
+                    "test": 9,
+                    "estado": "fallado",
+                    "esperado": "5 6",
+                    "obtenido": "5 5",
+                    "duracion": 38.36
+                },
+                {
+                    "test": 10,
+                    "estado": "pasado",
+                    "duracion": 37.14
                 }
             ]
         }

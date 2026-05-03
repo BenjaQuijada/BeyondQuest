@@ -15,6 +15,7 @@ def normalizar_salida(texto: str) -> str:
 
 router = APIRouter(tags=["ejecucion"])
 
+
 @router.post("/ejecutar")
 def ejecutar_codigo(envio: EnvioEjercicio):
     if envio.lenguaje.lower() != "python":
@@ -126,6 +127,7 @@ def ejecutar_codigo(envio: EnvioEjercicio):
         "resultados_tests": resultados_tests
     }
 
+
 @router.post("/guardar_codigo")
 def guardar_codigo(datos: CodigoGuardar):
     historial = leer_codigo_guardado()
@@ -147,11 +149,13 @@ def guardar_codigo(datos: CodigoGuardar):
     escribir_codigo_guardado(historial)
     return {"status": "guardado", "mensaje": "Código guardado exitosamente."}
 
+
 @router.get("/codigo_guardado/{id_evaluacion}/{id_pregunta}")
 def obtener_codigo_guardado(id_evaluacion: int, id_pregunta: int):
     historial = leer_codigo_guardado()
     key = f"{id_evaluacion}-{id_pregunta}"
     return historial.get(key, [])
+
 
 @router.get("/codigo_guardado/todos")
 def obtener_todos_codigos_guardados():
@@ -161,6 +165,7 @@ def obtener_todos_codigos_guardados():
         if entregas:
             res[key] = entregas[-1] # Solo la última entrega
     return res
+
 
 @router.post("/ejecutar_personalizado")
 def ejecutar_personalizado(envio: EnvioPersonalizado):
