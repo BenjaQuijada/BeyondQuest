@@ -16,6 +16,7 @@ const EvaluacionModal = ({
     { titulo: 'Pregunta 1', objetivo: '', casos_prueba: [{ input: '', output: '' }] }
   ]);
   const [mostrarFormatoJSON, setMostrarFormatoJSON] = useState(false);
+  const [generandoIA, setGenerandoIA] = useState(false);
 
   useEffect(() => {
     if (modalAbierto) {
@@ -106,6 +107,58 @@ const EvaluacionModal = ({
     e.target.value = null;
   };
 
+  const handleGenerarConIA = async (e) => {
+    const files = Array.from(e.target.files);
+    if (!files || files.length === 0) return;
+
+    setGenerandoIA(true);
+    let textoMaterial = "";
+
+    try {
+      // Leemos todos los archivos seleccionados o los de la carpeta
+      for (const file of files) {
+        // Ignorar archivos que no son de texto si es posible, o intentar leerlos
+        if (!file.name.match(/\.(png|jpg|jpeg|gif|pdf|zip|exe|dll|so|dylib|bin)$/i)) {
+            const text = await file.text();
+            const nombrePath = file.webkitRelativePath || file.name;
+            textoMaterial += `\n\n--- Archivo: ${nombrePath} ---\n${text}`;
+        }
+      }
+
+      if (!textoMaterial.trim()) {
+          alert("No se encontraron archivos de texto legibles.");
+          setGenerandoIA(false);
+          e.target.value = null;
+          return;
+      }
+
+      const response = await fetch("http://127.0.0.1:8000/generar-evaluacion", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ texto: textoMaterial, tipo: tipo })
+      });
+      
+      if (response.ok) {
+        const data = await response.json();
+        if (data.titulo) setTitulo(data.titulo);
+        if (data.tipo && tiposDisponibles.includes(data.tipo)) setTipo(data.tipo);
+        if (data.contenido) setContenidoEvaluacion(data.contenido);
+        if (data.preguntas && Array.isArray(data.preguntas)) {
+           setPreguntas(data.preguntas);
+        }
+        alert("¡Evaluación generada con IA exitosamente!");
+      } else {
+        const errorData = await response.json();
+        alert(`Error al generar: ${errorData.detail || "Error interno del servidor"}`);
+      }
+    } catch (error) {
+      alert("Error de conexión con el generador de IA. Asegúrate de que el backend esté corriendo y la API key configurada.");
+    } finally {
+      setGenerandoIA(false);
+      e.target.value = null;
+    }
+  };
+
   const guardarEvaluacion = async () => {
     try {
       const url = evaluacionEditandoId 
@@ -172,6 +225,14 @@ const EvaluacionModal = ({
               <label className="btn-secundario" style={{ cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
                  📥 Importar Evaluación (JSON)
                  <input type="file" accept=".json" style={{ display: 'none' }} onChange={handleImportJSON} />
+              </label>
+              <label className="btn-secundario" style={{ cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '5px', background: 'rgba(155, 89, 182, 0.2)', color: '#d2b4de', borderColor: '#9b59b6' }}>
+                 {generandoIA ? "⏳ Pensando..." : "✨ IA (Archivos)"}
+                 <input type="file" multiple accept=".md,.py,.txt,.json,.csv" style={{ display: 'none' }} onChange={handleGenerarConIA} disabled={generandoIA} />
+              </label>
+              <label className="btn-secundario" style={{ cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '5px', background: 'rgba(155, 89, 182, 0.2)', color: '#d2b4de', borderColor: '#9b59b6' }}>
+                 {generandoIA ? "⏳ Pensando..." : "📁 IA (Carpeta)"}
+                 <input type="file" webkitdirectory="true" directory="true" multiple style={{ display: 'none' }} onChange={handleGenerarConIA} disabled={generandoIA} />
               </label>
             </div>
             {mostrarFormatoJSON && (
