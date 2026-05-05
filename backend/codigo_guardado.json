@@ -1,69 +1,6 @@
 {
     "1-1": [
         {
-            "fecha": "2026-04-25 16:54:20",
-            "codigo": "numer",
-            "resultados_tests": [
-                {
-                    "test": 1,
-                    "estado": "error",
-                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nNameError: name 'numer' is not defined. Did you mean: 'super'?"
-                },
-                {
-                    "test": 2,
-                    "estado": "error",
-                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nNameError: name 'numer' is not defined. Did you mean: 'super'?"
-                },
-                {
-                    "test": 3,
-                    "estado": "error",
-                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nNameError: name 'numer' is not defined. Did you mean: 'super'?"
-                }
-            ]
-        },
-        {
-            "fecha": "2026-04-25 16:54:23",
-            "codigo": "numero",
-            "resultados_tests": [
-                {
-                    "test": 1,
-                    "estado": "error",
-                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nNameError: name 'numero' is not defined"
-                },
-                {
-                    "test": 2,
-                    "estado": "error",
-                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nNameError: name 'numero' is not defined"
-                },
-                {
-                    "test": 3,
-                    "estado": "error",
-                    "error": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nNameError: name 'numero' is not defined"
-                }
-            ]
-        },
-        {
-            "fecha": "2026-04-25 16:54:29",
-            "codigo": "numero =",
-            "resultados_tests": [
-                {
-                    "test": 1,
-                    "estado": "error",
-                    "error": "File \"<string>\", line 1\n    numero =\n            ^\nSyntaxError: invalid syntax"
-                },
-                {
-                    "test": 2,
-                    "estado": "error",
-                    "error": "File \"<string>\", line 1\n    numero =\n            ^\nSyntaxError: invalid syntax"
-                },
-                {
-                    "test": 3,
-                    "estado": "error",
-                    "error": "File \"<string>\", line 1\n    numero =\n            ^\nSyntaxError: invalid syntax"
-                }
-            ]
-        },
-        {
             "fecha": "2026-04-25 16:54:42",
             "codigo": "numero = intput()",
             "resultados_tests": [
@@ -240,6 +177,204 @@
         },
         {
             "fecha": "2026-04-27 00:06:37",
+            "codigo": "def filtro_bq(lista):\r\n    lista_impar = []\r\n    for numero in lista:\r\n        if numero % 2 == 0:\r\n            lista_impar.append(numero)\r\n\r\n    lista_impar_invertida = []\r\n    cantidad = len(lista_impar)\r\n    for _ in range(cantidad):\r\n        ultimo = lista_impar[cantidad - 1]\r\n        lista_impar_invertida.append(ultimo)\r\n        cantidad -= 1\r\n    return lista_impar_invertida",
+            "resultados_tests": [
+                {
+                    "test": 1,
+                    "estado": "pasado",
+                    "duracion": 70.97
+                },
+                {
+                    "test": 2,
+                    "estado": "pasado",
+                    "duracion": 52.67
+                },
+                {
+                    "test": 3,
+                    "estado": "pasado",
+                    "duracion": 47.24
+                },
+                {
+                    "test": 4,
+                    "estado": "pasado",
+                    "duracion": 58.5
+                },
+                {
+                    "test": 5,
+                    "estado": "pasado",
+                    "duracion": 68.62
+                },
+                {
+                    "test": 6,
+                    "estado": "pasado",
+                    "duracion": 81.53
+                },
+                {
+                    "test": 7,
+                    "estado": "pasado",
+                    "duracion": 80.12
+                },
+                {
+                    "test": 8,
+                    "estado": "pasado",
+                    "duracion": 56.38
+                },
+                {
+                    "test": 9,
+                    "estado": "pasado",
+                    "duracion": 78.06
+                },
+                {
+                    "test": 10,
+                    "estado": "pasado",
+                    "duracion": 69.91
+                }
+            ]
+        },
+        {
+            "fecha": "2026-05-04 16:40:23",
+            "codigo": "def filtro_bq(lista):\r\n    lista_impar = []\r\n    for numero in lista:\r\n",
+            "resultados_tests": [
+                {
+                    "test": 1,
+                    "estado": "error",
+                    "error": "File \"<string>\", line 6\n    print(filtro_bq([1, 2, 3, 4, 5, 6, 7, 8]))\nIndentationError: expected an indented block after 'for' statement on line 3",
+                    "duracion": 83.81
+                },
+                {
+                    "test": 2,
+                    "estado": "error",
+                    "error": "File \"<string>\", line 6\n    print(filtro_bq([10, 15, 20, 25]))\nIndentationError: expected an indented block after 'for' statement on line 3",
+                    "duracion": 75.14
+                },
+                {
+                    "test": 3,
+                    "estado": "error",
+                    "error": "File \"<string>\", line 6\n    print(filtro_bq([1, 3, 5, 7]))\nIndentationError: expected an indented block after 'for' statement on line 3",
+                    "duracion": 95.48
+                },
+                {
+                    "test": 4,
+                    "estado": "error",
+                    "error": "File \"<string>\", line 6\n    print(filtro_bq([2, 4, 6]))\nIndentationError: expected an indented block after 'for' statement on line 3",
+                    "duracion": 72.52
+                },
+                {
+                    "test": 5,
+                    "estado": "error",
+                    "error": "File \"<string>\", line 6\n    print(filtro_bq([-4, -3, -2, -1, 0, 1, 2]))\nIndentationError: expected an indented block after 'for' statement on line 3",
+                    "duracion": 64.91
+                },
+                {
+                    "test": 6,
+                    "estado": "error",
+                    "error": "File \"<string>\", line 6\n    print(filtro_bq([0]))\nIndentationError: expected an indented block after 'for' statement on line 3",
+                    "duracion": 75.64
+                },
+                {
+                    "test": 7,
+                    "estado": "error",
+                    "error": "File \"<string>\", line 6\n    print(filtro_bq([100, 200, 300]))\nIndentationError: expected an indented block after 'for' statement on line 3",
+                    "duracion": 85.35
+                },
+                {
+                    "test": 8,
+                    "estado": "error",
+                    "error": "File \"<string>\", line 6\n    print(filtro_bq([7, 14, 21, 28]))\nIndentationError: expected an indented block after 'for' statement on line 3",
+                    "duracion": 70.58
+                },
+                {
+                    "test": 9,
+                    "estado": "error",
+                    "error": "File \"<string>\", line 6\n    print(filtro_bq([2]))\nIndentationError: expected an indented block after 'for' statement on line 3",
+                    "duracion": 59.76
+                },
+                {
+                    "test": 10,
+                    "estado": "error",
+                    "error": "File \"<string>\", line 6\n    print(filtro_bq([8, 8, 8]))\nIndentationError: expected an indented block after 'for' statement on line 3",
+                    "duracion": 85.06
+                }
+            ]
+        },
+        {
+            "fecha": "2026-05-04 16:40:33",
+            "codigo": "def filtro_bq(lista):\r\n    lista_impar = []\r\n\r\n",
+            "resultados_tests": [
+                {
+                    "test": 1,
+                    "estado": "fallado",
+                    "esperado": "[8, 6, 4, 2]",
+                    "obtenido": "None",
+                    "duracion": 59.37
+                },
+                {
+                    "test": 2,
+                    "estado": "fallado",
+                    "esperado": "[20, 10]",
+                    "obtenido": "None",
+                    "duracion": 71.52
+                },
+                {
+                    "test": 3,
+                    "estado": "fallado",
+                    "esperado": "[]",
+                    "obtenido": "None",
+                    "duracion": 61.85
+                },
+                {
+                    "test": 4,
+                    "estado": "fallado",
+                    "esperado": "[6, 4, 2]",
+                    "obtenido": "None",
+                    "duracion": 67.13
+                },
+                {
+                    "test": 5,
+                    "estado": "fallado",
+                    "esperado": "[2, 0, -2, -4]",
+                    "obtenido": "None",
+                    "duracion": 53.35
+                },
+                {
+                    "test": 6,
+                    "estado": "fallado",
+                    "esperado": "[0]",
+                    "obtenido": "None",
+                    "duracion": 67.78
+                },
+                {
+                    "test": 7,
+                    "estado": "fallado",
+                    "esperado": "[300, 200, 100]",
+                    "obtenido": "None",
+                    "duracion": 78.89
+                },
+                {
+                    "test": 8,
+                    "estado": "fallado",
+                    "esperado": "[28, 14]",
+                    "obtenido": "None",
+                    "duracion": 71.3
+                },
+                {
+                    "test": 9,
+                    "estado": "fallado",
+                    "esperado": "[2]",
+                    "obtenido": "None",
+                    "duracion": 63.76
+                },
+                {
+                    "test": 10,
+                    "estado": "fallado",
+                    "esperado": "[8, 8, 8]",
+                    "obtenido": "None",
+                    "duracion": 71.09
+                }
+            ]
+        },
+        {
+            "fecha": "2026-05-04 16:40:44",
             "codigo": "def filtro_bq(lista):\r\n    lista_impar = []\r\n    for numero in lista:\r\n        if numero % 2 == 0:\r\n            lista_impar.append(numero)\r\n\r\n    lista_impar_invertida = []\r\n    cantidad = len(lista_impar)\r\n    for _ in range(cantidad):\r\n        ultimo = lista_impar[cantidad - 1]\r\n        lista_impar_invertida.append(ultimo)\r\n        cantidad -= 1\r\n    return lista_impar_invertida",
             "resultados_tests": [
                 {

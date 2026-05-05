@@ -17,6 +17,7 @@ const EvaluacionModal = ({
   ]);
   const [mostrarFormatoJSON, setMostrarFormatoJSON] = useState(false);
   const [generandoIA, setGenerandoIA] = useState(false);
+  const [progresoGeneracion, setProgresoGeneracion] = useState(0);
 
   useEffect(() => {
     if (modalAbierto) {
@@ -112,6 +113,15 @@ const EvaluacionModal = ({
     if (!files || files.length === 0) return;
 
     setGenerandoIA(true);
+    setProgresoGeneracion(0);
+    
+    const progressInterval = setInterval(() => {
+      setProgresoGeneracion((prev) => {
+        if (prev >= 95) return 95;
+        return prev + Math.floor(Math.random() * 5) + 1;
+      });
+    }, 500);
+
     let textoMaterial = "";
 
     try {
@@ -127,7 +137,9 @@ const EvaluacionModal = ({
 
       if (!textoMaterial.trim()) {
           alert("No se encontraron archivos de texto legibles.");
+          clearInterval(progressInterval);
           setGenerandoIA(false);
+          setProgresoGeneracion(0);
           e.target.value = null;
           return;
       }
@@ -139,6 +151,8 @@ const EvaluacionModal = ({
       });
       
       if (response.ok) {
+        clearInterval(progressInterval);
+        setProgresoGeneracion(100);
         const data = await response.json();
         if (data.titulo) setTitulo(data.titulo);
         if (data.tipo && tiposDisponibles.includes(data.tipo)) setTipo(data.tipo);
@@ -146,15 +160,24 @@ const EvaluacionModal = ({
         if (data.preguntas && Array.isArray(data.preguntas)) {
            setPreguntas(data.preguntas);
         }
-        alert("¡Evaluación generada con IA exitosamente!");
+        setTimeout(() => {
+          alert("¡Evaluación generada con IA exitosamente!");
+          setGenerandoIA(false);
+          setProgresoGeneracion(0);
+        }, 500);
       } else {
+        clearInterval(progressInterval);
+        setGenerandoIA(false);
+        setProgresoGeneracion(0);
         const errorData = await response.json();
         alert(`Error al generar: ${errorData.detail || "Error interno del servidor"}`);
       }
     } catch (error) {
+      clearInterval(progressInterval);
+      setGenerandoIA(false);
+      setProgresoGeneracion(0);
       alert("Error de conexión con el generador de IA. Asegúrate de que el backend esté corriendo y la API key configurada.");
     } finally {
-      setGenerandoIA(false);
       e.target.value = null;
     }
   };
@@ -235,6 +258,22 @@ const EvaluacionModal = ({
                  <input type="file" webkitdirectory="true" directory="true" multiple style={{ display: 'none' }} onChange={handleGenerarConIA} disabled={generandoIA} />
               </label>
             </div>
+            {generandoIA && (
+              <div style={{ marginTop: '15px', width: '100%' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '5px', color: 'var(--neon-purple)', fontWeight: 'bold' }}>
+                  <span>Generando Evaluación con IA...</span>
+                  <span>{progresoGeneracion}%</span>
+                </div>
+                <div style={{ width: '100%', backgroundColor: 'rgba(255,255,255,0.1)', borderRadius: '10px', overflow: 'hidden', height: '10px' }}>
+                  <div style={{ 
+                    height: '100%', 
+                    width: `${progresoGeneracion}%`, 
+                    backgroundColor: 'var(--neon-purple)',
+                    transition: 'width 0.5s ease-out'
+                  }}></div>
+                </div>
+              </div>
+            )}
             {mostrarFormatoJSON && (
               <div style={{ marginTop: '10px', background: 'rgba(0,0,0,0.4)', border: '1px solid #333', padding: '15px', borderRadius: '5px', width: '100%', fontSize: '0.9rem', color: 'var(--text-muted)', textAlign: 'left' }}>
                 <p style={{marginBottom: '10px', color: 'var(--text-main)'}}>El archivo JSON debe tener esta estructura:</p>

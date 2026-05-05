@@ -60,28 +60,36 @@ REGLAS ESTRICTAS QUE DEBES CUMPLIR:
         response = model.generate_content(prompt)
         text_response = response.text.strip()
         
-        # Limpieza básica por si acaso
-        if text_response.startswith("```json"):
-            text_response = text_response[7:]
-        if text_response.endswith("```"):
-            text_response = text_response[:-3]
-            
-        text_response = text_response.strip()
+        # Extracción robusta de JSON
+        start_idx = text_response.find('{')
+        end_idx = text_response.rfind('}')
         
+        if start_idx != -1 and end_idx != -1:
+            clean_json = text_response[start_idx:end_idx+1]
+        else:
+            clean_json = text_response
+            
         # Validar JSON
-        evaluacion_json = json.loads(text_response)
+        evaluacion_json = json.loads(clean_json)
         return evaluacion_json
         
     except json.JSONDecodeError as e:
-        print("Error de parseo JSON:", text_response)
+        print("Error de parseo JSON:", clean_json)
         raise HTTPException(status_code=500, detail="La IA no generó un JSON válido.")
     except Exception as e:
-        print("Error en generación:", str(e))
-        # Si falla por modelo no encontrado, intentamos listar los modelos disponibles
-        if "404" in str(e):
+        error_msg = str(e)
+        print("Error en generación:", error_msg)
+        
+        if "429" in error_msg or "quota" in error_msg.lower():
+            raise HTTPException(
+                status_code=429, 
+                detail="Has excedido el límite gratuito de palabras (tokens) por minuto de la API de IA. Por favor, espera aproximadamente 1 minuto y vuelve a intentarlo."
+            )
+            
+        if "404" in error_msg:
             try:
                 available = [m.name for m in genai.list_models() if 'generateContent' in m.supported_generation_methods]
-                raise HTTPException(status_code=500, detail=f"Error 404 de modelo. Modelos disponibles para tu llave: {available}. (Avisale a la IA)")
+                raise HTTPException(status_code=500, detail=f"Error 404 de modelo. Modelos disponibles: {available}.")
             except Exception:
                 pass
-        raise HTTPException(status_code=500, detail=f"Error interno: {str(e)}")
+        raise HTTPException(status_code=500, detail=f"Error interno: {error_msg}")
