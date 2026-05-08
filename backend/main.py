@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from routers import evaluaciones, ejecucion, generador
+from routers import evaluaciones, ejecucion
 
 app = FastAPI(title="Plataforma de Código - Proyecto BQ")
 
@@ -14,7 +14,6 @@ app.add_middleware(
 
 app.include_router(evaluaciones.router)
 app.include_router(ejecucion.router)
-app.include_router(generador.router)
 
 
 @app.get("/")

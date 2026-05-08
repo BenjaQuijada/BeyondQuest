@@ -14,10 +14,7 @@ const EvaluacionModal = ({
   const [contenidoEvaluacion, setContenidoEvaluacion] = useState('');
   const [preguntas, setPreguntas] = useState([
     { titulo: 'Pregunta 1', objetivo: '', casos_prueba: [{ input: '', output: '' }] }
-  ]);
   const [mostrarFormatoJSON, setMostrarFormatoJSON] = useState(false);
-  const [generandoIA, setGenerandoIA] = useState(false);
-  const [progresoGeneracion, setProgresoGeneracion] = useState(0);
 
   useEffect(() => {
     if (modalAbierto) {
@@ -108,80 +105,6 @@ const EvaluacionModal = ({
     e.target.value = null;
   };
 
-  const handleGenerarConIA = async (e) => {
-    const files = Array.from(e.target.files);
-    if (!files || files.length === 0) return;
-
-    setGenerandoIA(true);
-    setProgresoGeneracion(0);
-    
-    const progressInterval = setInterval(() => {
-      setProgresoGeneracion((prev) => {
-        if (prev >= 95) return 95;
-        return prev + Math.floor(Math.random() * 5) + 1;
-      });
-    }, 500);
-
-    let textoMaterial = "";
-
-    try {
-      // Leemos todos los archivos seleccionados o los de la carpeta
-      for (const file of files) {
-        // Ignorar archivos que no son de texto si es posible, o intentar leerlos
-        if (!file.name.match(/\.(png|jpg|jpeg|gif|pdf|zip|exe|dll|so|dylib|bin)$/i)) {
-            const text = await file.text();
-            const nombrePath = file.webkitRelativePath || file.name;
-            textoMaterial += `\n\n--- Archivo: ${nombrePath} ---\n${text}`;
-        }
-      }
-
-      if (!textoMaterial.trim()) {
-          alert("No se encontraron archivos de texto legibles.");
-          clearInterval(progressInterval);
-          setGenerandoIA(false);
-          setProgresoGeneracion(0);
-          e.target.value = null;
-          return;
-      }
-
-      const response = await fetch("http://127.0.0.1:8000/generar-evaluacion", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ texto: textoMaterial, tipo: tipo })
-      });
-      
-      if (response.ok) {
-        clearInterval(progressInterval);
-        setProgresoGeneracion(100);
-        const data = await response.json();
-        if (data.titulo) setTitulo(data.titulo);
-        if (data.tipo && tiposDisponibles.includes(data.tipo)) setTipo(data.tipo);
-        if (data.contenido) setContenidoEvaluacion(data.contenido);
-        if (data.preguntas && Array.isArray(data.preguntas)) {
-           setPreguntas(data.preguntas);
-        }
-        setTimeout(() => {
-          alert("¡Evaluación generada con IA exitosamente!");
-          setGenerandoIA(false);
-          setProgresoGeneracion(0);
-        }, 500);
-      } else {
-        clearInterval(progressInterval);
-        setGenerandoIA(false);
-        setProgresoGeneracion(0);
-        const errorData = await response.json();
-        alert(`Error al generar: ${errorData.detail || "Error interno del servidor"}`);
-      }
-    } catch (error) {
-      clearInterval(progressInterval);
-      setGenerandoIA(false);
-      setProgresoGeneracion(0);
-      alert("Error de conexión con el generador de IA. Asegúrate de que el backend esté corriendo y la API key configurada.");
-    } finally {
-      e.target.value = null;
-    }
-  };
-
   const guardarEvaluacion = async () => {
     try {
       const url = evaluacionEditandoId 
@@ -249,31 +172,7 @@ const EvaluacionModal = ({
                  📥 Importar Evaluación (JSON)
                  <input type="file" accept=".json" style={{ display: 'none' }} onChange={handleImportJSON} />
               </label>
-              <label className="btn-secundario" style={{ cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '5px', background: 'rgba(155, 89, 182, 0.2)', color: '#d2b4de', borderColor: '#9b59b6' }}>
-                 {generandoIA ? "⏳ Pensando..." : "✨ IA (Archivos)"}
-                 <input type="file" multiple accept=".md,.py,.txt,.json,.csv" style={{ display: 'none' }} onChange={handleGenerarConIA} disabled={generandoIA} />
-              </label>
-              <label className="btn-secundario" style={{ cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '5px', background: 'rgba(155, 89, 182, 0.2)', color: '#d2b4de', borderColor: '#9b59b6' }}>
-                 {generandoIA ? "⏳ Pensando..." : "📁 IA (Carpeta)"}
-                 <input type="file" webkitdirectory="true" directory="true" multiple style={{ display: 'none' }} onChange={handleGenerarConIA} disabled={generandoIA} />
-              </label>
             </div>
-            {generandoIA && (
-              <div style={{ marginTop: '15px', width: '100%' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '5px', color: 'var(--neon-purple)', fontWeight: 'bold' }}>
-                  <span>Generando Evaluación con IA...</span>
-                  <span>{progresoGeneracion}%</span>
-                </div>
-                <div style={{ width: '100%', backgroundColor: 'rgba(255,255,255,0.1)', borderRadius: '10px', overflow: 'hidden', height: '10px' }}>
-                  <div style={{ 
-                    height: '100%', 
-                    width: `${progresoGeneracion}%`, 
-                    backgroundColor: 'var(--neon-purple)',
-                    transition: 'width 0.5s ease-out'
-                  }}></div>
-                </div>
-              </div>
-            )}
             {mostrarFormatoJSON && (
               <div style={{ marginTop: '10px', background: 'rgba(0,0,0,0.4)', border: '1px solid #333', padding: '15px', borderRadius: '5px', width: '100%', fontSize: '0.9rem', color: 'var(--text-muted)', textAlign: 'left' }}>
                 <p style={{marginBottom: '10px', color: 'var(--text-main)'}}>El archivo JSON debe tener esta estructura:</p>
