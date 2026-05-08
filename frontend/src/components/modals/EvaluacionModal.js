@@ -14,7 +14,8 @@ const EvaluacionModal = ({
   const [contenidoEvaluacion, setContenidoEvaluacion] = useState('');
   const [preguntas, setPreguntas] = useState([
     { titulo: 'Pregunta 1', objetivo: '', casos_prueba: [{ input: '', output: '' }] }
-  const [mostrarFormatoJSON, setMostrarFormatoJSON] = useState(false);
+  ]);
+  const [mostrarPromptIA, setMostrarPromptIA] = useState(false);
 
   useEffect(() => {
     if (modalAbierto) {
@@ -31,7 +32,7 @@ const EvaluacionModal = ({
         setContenidoEvaluacion('');
         setPreguntas([{ titulo: 'Pregunta 1', objetivo: '', casos_prueba: [{ input: '', output: '' }] }]);
       }
-      setMostrarFormatoJSON(false);
+      setMostrarPromptIA(false);
     }
   }, [modalAbierto, evaluacionAEditar]);
 
@@ -151,6 +152,49 @@ const EvaluacionModal = ({
     }
   };
 
+  const promptIA = `# ROL: Arquitecto de Contenido Educativo Senior
+Tu objetivo es transformar materiales de estudio técnicos en una evaluación interactiva de alto rigor académico para la plataforma "BeyondQuest".
+
+# INSTRUCCIONES DE DISEÑO:
+1. ANÁLISIS DE CONCEPTOS: Identifica los pilares técnicos en el material que se proporcionará (pueden ser apuntes, código, o celdas de Jupyter Notebook).
+2. DENSIDAD DE EJERCICIOS: Genera un mínimo de 2 preguntas por cada concepto clave identificado.
+3. CURVA DE DIFICULTAD (ESTRICTA):
+   - Pregunta 1 de cada concepto: Nivel MEDIO. Enfoque en la implementación correcta y uso estándar de sintaxis.
+   - Pregunta 2 (y posteriores): Nivel DIFÍCIL. Enfoque en optimización, manejo de casos de borde (edge cases), integración de múltiples estructuras o lógica avanzada.
+4. CALIBRACIÓN DE TEST CASES: Cada pregunta debe contar con exactamente 10 casos de prueba que cubran:
+   - Entradas estándar.
+   - Entradas vacías o nulas.
+   - Valores extremos o negativos.
+   - Tipos de datos variados si el problema lo permite.
+5. FORMATO DE INPUT: El campo "input" DEBE ser código ejecutable (driver code) en una sola línea (o usando \\n para saltos) que llame a la función y la imprima. Ejemplo: "print(solucion([1, 2, 3]))".
+6. NARRATIVA: Los enunciados deben ser profesionales, detallados y creativos, bajo una estética de ciencia ficción técnica o ciberpunk galáctico.
+
+# FORMATO DE SALIDA (JSON ESTRICTO):
+Debes responder ÚNICAMENTE con un objeto JSON válido. No incluyas explicaciones adicionales fuera del JSON.
+
+{
+  "titulo": "Nombre de la Misión",
+  "tipo": "Sets", // Opciones: "Interrogaciones", "Tareas", "Sets", "Actividades", "Compilados"
+  "contenido": "Breve resumen teórico (Markdown) con los conceptos clave, reglas de oro y tips de eficiencia.",
+  "preguntas": [
+    {
+      "titulo": "Número. Nombre del Desafío",
+      "objetivo": "Enunciado inmersivo y detallado con las restricciones técnicas específicas.",
+      "casos_prueba": [
+        { "input": "print(funcion_objetivo(args))", "output": "resultado_esperado" }
+      ]
+    }
+  ]
+}
+
+# MATERIAL DE ESTUDIO A PROCESAR:
+[PEGA AQUÍ EL CONTENIDO DE TUS ARCHIVOS O APUNTES]`;
+
+  const copiarPrompt = () => {
+    navigator.clipboard.writeText(promptIA);
+    alert("¡Prompt copiado al portapapeles!");
+  };
+
   return (
     <div className="modal-overlay" style={{ overflowY: 'auto', padding: '20px' }}>
       <div className="modal-contenido" style={{ maxWidth: '800px', margin: 'auto' }}>
@@ -163,34 +207,26 @@ const EvaluacionModal = ({
           <div style={{display: 'flex', flexDirection: 'column', alignItems: 'flex-end', marginBottom: '15px'}}>
             <div style={{display: 'flex', gap: '10px'}}>
               <button 
-                onClick={() => setMostrarFormatoJSON(!mostrarFormatoJSON)} 
+                onClick={() => setMostrarPromptIA(!mostrarPromptIA)} 
                 style={{ background: 'transparent', border: '1px solid var(--neon-purple)', color: 'var(--neon-purple)', padding: '8px 15px', borderRadius: '5px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '5px' }}
               >
-                ℹ️ Ver Formato JSON
+                ✨ Prompt para IA
               </button>
               <label className="btn-secundario" style={{ cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
                  📥 Importar Evaluación (JSON)
                  <input type="file" accept=".json" style={{ display: 'none' }} onChange={handleImportJSON} />
               </label>
             </div>
-            {mostrarFormatoJSON && (
+            {mostrarPromptIA && (
               <div style={{ marginTop: '10px', background: 'rgba(0,0,0,0.4)', border: '1px solid #333', padding: '15px', borderRadius: '5px', width: '100%', fontSize: '0.9rem', color: 'var(--text-muted)', textAlign: 'left' }}>
-                <p style={{marginBottom: '10px', color: 'var(--text-main)'}}>El archivo JSON debe tener esta estructura:</p>
-                <pre style={{ margin: 0, overflowX: 'auto', background: '#1e1e1e', padding: '10px', borderRadius: '5px' }}>
-{`{
-  "titulo": "Nombre de tu Evaluación",
-  "tipo": "Sets", // "Interrogaciones", "Tareas", "Sets", "Actividades", o "Compilados"
-  "contenido": "Material de apoyo opcional...",
-  "preguntas": [
-    {
-      "titulo": "1. Pregunta",
-      "objetivo": "Enunciado de la pregunta...",
-      "casos_prueba": [
-        { "input": "print(tu_funcion())", "output": "output_esperado" }
-      ]
-    }
-  ]
-}`}
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
+                  <p style={{ margin: 0, color: 'var(--text-main)', fontWeight: 'bold' }}>Copia este prompt en tu IA favorita (ej. ChatGPT, Claude):</p>
+                  <button onClick={copiarPrompt} className="btn-secundario" style={{ padding: '5px 10px', fontSize: '0.8rem' }}>
+                    📋 Copiar Prompt
+                  </button>
+                </div>
+                <pre style={{ margin: 0, overflowX: 'auto', background: '#1e1e1e', padding: '10px', borderRadius: '5px', whiteSpace: 'pre-wrap' }}>
+{promptIA}
                 </pre>
               </div>
             )}

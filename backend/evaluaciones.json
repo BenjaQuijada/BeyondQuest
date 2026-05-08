@@ -1,7 +1,7 @@
 [
     {
         "id": 1,
-        "titulo": "Misión 1: Fundamentos y POO",
+        "titulo": "Semana 1: Fundamentos y POO",
         "tipo": "Sets",
         "contenido": "### 🧠 Archivo de Inteligencia: Fundamentos y POO\n\nAntes de lanzarte a codear, necesitas dominar estas herramientas tácticas:\n\n* **Manipulación Avanzada:** Las listas por comprensión te permiten crear listas filtrando datos en una sola línea `[exp para exp in lista if cond]`. El slicing (`secuencia[inicio:término:pasos]`) sirve para invertir o rebanar. Los f-strings (`f'Hola {nombre}'`) inyectan variables en texto de forma limpia.\n* **Programación Orientada a Objetos (POO):** Las variables de instancia (`self.x`) pertenecen a cada objeto. Las variables de clase se comparten entre todas las instancias. Usamos `_` para atributos protegidos y `__` para ultra-privados (lo que activa el name mangling: `_NombreClase__atributo`).\n* **Archivos (I/O):** Usa `open()` especificando `encoding='utf-8'` para no perder tildes. Usa `with` (Context Managers) para cerrar archivos automáticamente pase lo que pase. Modos `wb` o `rb` manipulan bytes en vez de strings.\n* **Typing:** Anotar variables (`num: int = 5`) y retornos (`-> str:`) hace el código profesional. Apóyate en el módulo `typing` para usar `List`, `Optional` y `Union`.",
         "curso_id": 1,
@@ -480,7 +480,7 @@
     },
     {
         "id": 2,
-        "titulo": "Misión: Arquitectura de Datos BeyondQuest",
+        "titulo": "Semana 3: Estructura de Datos",
         "tipo": "Sets",
         "contenido": "Esta evaluación cubre el dominio de estructuras de datos en Python: Tuplas y Named Tuples[cite: 1], Stacks y Colas eficientes con Deque[cite: 2], Diccionarios y Defaultdicts[cite: 3], Sets y operaciones de conjuntos[cite: 4], y el manejo de argumentos variables (*args, **kwargs)[cite: 5].",
         "curso_id": 1,
@@ -959,7 +959,7 @@
     },
     {
         "id": 3,
-        "titulo": "Evaluación BeyondQuest: Arquitecturas OOP Galácticas",
+        "titulo": "Semana 4: OOP Avanzado",
         "tipo": "Sets",
         "contenido": "### Resumen teórico\nEsta evaluación aborda Programación Orientada a Objetos en Python desde una mirada de ingeniería galáctica: herencia, sobreescritura, super(), polimorfismo, duck typing, sobrecarga de operadores, multiherencia, MRO y resolución de conflictos. También se evalúa el uso de clases abstractas para imponer contratos de implementación.\n\nLos decoradores se trabajan como funciones de primera clase capaces de envolver comportamiento mediante closures, junto con patrones frecuentes como properties y métodos estáticos. Además, se incluyen preguntas de modelamiento mediante diagramas de clases, relaciones de contención/herencia y validación estructural de diseños.\n\nFinalmente, los ejercicios bonus incorporan metaclases como mecanismo avanzado para modificar la creación de clases, automatizar registros, impedir comportamientos no deseados o implementar patrones como singleton.",
         "curso_id": 1,
