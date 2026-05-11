@@ -16,7 +16,7 @@ const SandboxTerminal = ({ abierto, onClose }) => {
     setOutputData('Ejecutando...');
 
     try {
-      const resp = await fetch('http://127.0.0.1:8000/ejecutar_personalizado', {
+      const resp = await fetch('https://beyondquest-backend.onrender.com/ejecutar_personalizado', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

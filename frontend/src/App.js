@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import Editor from '@monaco-editor/react';
-import { Book, FlaskConical, Code2, PenLine, Save, FolderOpen, Play, Trash2 } from 'lucide-react';
+import { Book, FlaskConical, Code2, PenLine, Save, FolderOpen, Play } from 'lucide-react';
 import HistorialModal from './components/modals/HistorialModal';
 import CursoModal from './components/modals/CursoModal';
 import EvaluacionModal from './components/modals/EvaluacionModal';
@@ -85,13 +85,13 @@ function App() {
 
   const cargarEvaluaciones = async () => {
     try {
-      const respuesta = await fetch("http://127.0.0.1:8000/evaluaciones");
+      const respuesta = await fetch("https://beyondquest-backend.onrender.com/evaluaciones");
       if (respuesta.ok) {
         const datos = await respuesta.json();
         setEvaluaciones(datos);
       }
       
-      const respTodos = await fetch("http://127.0.0.1:8000/codigo_guardado/todos");
+      const respTodos = await fetch("https://beyondquest-backend.onrender.com/codigo_guardado/todos");
       if (respTodos.ok) {
         const todosHistorial = await respTodos.json();
         
@@ -128,7 +128,7 @@ function App() {
 
   const cargarHistorial = async () => {
     try {
-      const resp = await fetch(`http://127.0.0.1:8000/codigo_guardado/${evaluacionActivaId}/${preguntaActivaId}`);
+      const resp = await fetch(`https://beyondquest-backend.onrender.com/codigo_guardado/${evaluacionActivaId}/${preguntaActivaId}`);
       if (resp.ok) {
         const datos = await resp.json();
         setHistorialCodigos(datos);
@@ -144,7 +144,7 @@ function App() {
     
     const fetchLatestCode = async () => {
       try {
-        const resp = await fetch(`http://127.0.0.1:8000/codigo_guardado/${evaluacionActivaId}/${preguntaActivaId}`);
+        const resp = await fetch(`https://beyondquest-backend.onrender.com/codigo_guardado/${evaluacionActivaId}/${preguntaActivaId}`);
         if (resp.ok) {
           const datos = await resp.json();
           if (datos && datos.length > 0) {
@@ -181,7 +181,7 @@ function App() {
 
   const guardarCodigoBackend = async (codigo = codigoActual, resultados = resultadosActuales, silently = false) => {
     try {
-      const resp = await fetch(`http://127.0.0.1:8000/guardar_codigo`, {
+      const resp = await fetch(`https://beyondquest-backend.onrender.com/guardar_codigo`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -204,7 +204,7 @@ function App() {
     actualizarSesion('consola', "Ejecutando caso personalizado...");
     setPestanaActiva('personalizado'); // Keep tab open
     try {
-      const resp = await fetch(`http://127.0.0.1:8000/ejecutar_personalizado`, {
+      const resp = await fetch(`https://beyondquest-backend.onrender.com/ejecutar_personalizado`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -240,7 +240,7 @@ function App() {
     actualizarSesion('consola', "Enviando código al Juez BQ...");
 
     try {
-      const respuesta = await fetch("http://127.0.0.1:8000/ejecutar", {
+      const respuesta = await fetch("https://beyondquest-backend.onrender.com/ejecutar", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
