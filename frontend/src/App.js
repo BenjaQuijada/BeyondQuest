@@ -6,9 +6,11 @@ import CursoModal from './components/modals/CursoModal';
 import EvaluacionModal from './components/modals/EvaluacionModal';
 import DiffViewer from './components/DiffViewer';
 import SandboxTerminal from './components/SandboxTerminal';
+import LoginScreen from './components/LoginScreen';
 import './App.css';
 
 function App() {
+  const [usuarioActual, setUsuarioActual] = useState(null);
   const [vistaActual, setVistaActual] = useState('cursos');
   const [sandboxAbierto, setSandboxAbierto] = useState(false);
   
@@ -85,13 +87,17 @@ function App() {
 
   const cargarEvaluaciones = async () => {
     try {
-      const respuesta = await fetch("https://beyondquest-backend.onrender.com/evaluaciones");
+      const respuesta = await fetch("https://beyondquest-backend.onrender.com/evaluaciones", {
+        headers: { 'User-Id': usuarioActual.id }
+      });
       if (respuesta.ok) {
         const datos = await respuesta.json();
         setEvaluaciones(datos);
       }
       
-      const respTodos = await fetch("https://beyondquest-backend.onrender.com/codigo_guardado/todos");
+      const respTodos = await fetch("https://beyondquest-backend.onrender.com/codigo_guardado/todos", {
+        headers: { 'User-Id': usuarioActual.id }
+      });
       if (respTodos.ok) {
         const todosHistorial = await respTodos.json();
         
@@ -128,7 +134,9 @@ function App() {
 
   const cargarHistorial = async () => {
     try {
-      const resp = await fetch(`https://beyondquest-backend.onrender.com/codigo_guardado/${evaluacionActivaId}/${preguntaActivaId}`);
+      const resp = await fetch(`https://beyondquest-backend.onrender.com/codigo_guardado/${evaluacionActivaId}/${preguntaActivaId}`, {
+        headers: { 'User-Id': usuarioActual.id }
+      });
       if (resp.ok) {
         const datos = await resp.json();
         setHistorialCodigos(datos);
@@ -144,7 +152,9 @@ function App() {
     
     const fetchLatestCode = async () => {
       try {
-        const resp = await fetch(`https://beyondquest-backend.onrender.com/codigo_guardado/${evaluacionActivaId}/${preguntaActivaId}`);
+        const resp = await fetch(`https://beyondquest-backend.onrender.com/codigo_guardado/${evaluacionActivaId}/${preguntaActivaId}`, {
+          headers: { 'User-Id': usuarioActual.id }
+        });
         if (resp.ok) {
           const datos = await resp.json();
           if (datos && datos.length > 0) {
@@ -183,7 +193,10 @@ function App() {
     try {
       const resp = await fetch(`https://beyondquest-backend.onrender.com/guardar_codigo`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 
+          'Content-Type': 'application/json',
+          'User-Id': usuarioActual.id
+        },
         body: JSON.stringify({
           id_evaluacion: evaluacionActivaId,
           id_pregunta: preguntaActivaId,
@@ -242,7 +255,10 @@ function App() {
     try {
       const respuesta = await fetch("https://beyondquest-backend.onrender.com/ejecutar", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { 
+          "Content-Type": "application/json",
+          "User-Id": usuarioActual.id
+        },
         body: JSON.stringify({
           lenguaje: "python",
           codigo: codigoActual,
@@ -852,12 +868,17 @@ function App() {
     );
   };
 
+  if (!usuarioActual) {
+    return <LoginScreen onLogin={(user) => setUsuarioActual(user)} />;
+  }
+
   return (
     <div className="app-container">
       <header className="navegacion-superior">
         <div className="logo-clearn" onClick={() => setVistaActual('cursos')} style={{ cursor: 'pointer', marginRight: '30px' }}>BeyondQuest</div>
         <div className="breadcrumb">
-          <span>Estudiante</span> {vistaActual !== 'cursos' && <> {'>'} <span>{cursoActivo ? cursoActivo.nombre : 'Programación Avanzada'}</span> </>}
+          <span className={vistaActual !== 'cursos' ? "breadcrumb-link" : ""} onClick={() => vistaActual !== 'cursos' && setVistaActual('cursos')}>Estudiante</span> 
+          {vistaActual !== 'cursos' && <> {'>'} <span className={vistaActual === 'editor' ? "breadcrumb-link" : ""} onClick={() => vistaActual === 'editor' && setVistaActual('dashboard')}>{cursoActivo ? cursoActivo.nombre : 'Programación Avanzada'}</span> </>}
           {vistaActual === 'editor' && <> {'>'} <span>Resolviendo...</span> </>}
         </div>
         <div className="iconos-usuario" style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
@@ -887,6 +908,7 @@ function App() {
         cursoActivo={cursoActivo}
         cargarEvaluaciones={cargarEvaluaciones}
         tiposDisponibles={tiposDisponibles}
+        usuarioActual={usuarioActual}
       />
       
       <SandboxTerminal abierto={sandboxAbierto} onClose={() => setSandboxAbierto(false)} />

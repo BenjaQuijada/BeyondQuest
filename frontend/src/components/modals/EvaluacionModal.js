@@ -115,7 +115,11 @@ const EvaluacionModal = ({
 
       const respuesta = await fetch(url, {
         method: method,
-        headers: { "Content-Type": "application/json" },
+        headers: { 
+          "Content-Type": "application/json",
+          "User-Id": usuarioActual ? usuarioActual.id : 'default',
+          "User-Email": usuarioActual && usuarioActual.email ? usuarioActual.email : ''
+        },
         body: JSON.stringify({
           titulo: titulo,
           tipo: tipo,
@@ -140,7 +144,13 @@ const EvaluacionModal = ({
   const eliminarEvaluacion = async (id) => {
     if(!window.confirm("¿Seguro que deseas eliminar esta evaluación permanentemente?")) return;
     try {
-      const resp = await fetch(`https://beyondquest-backend.onrender.com/evaluaciones/${id}`, { method: 'DELETE' });
+      const resp = await fetch(`https://beyondquest-backend.onrender.com/evaluaciones/${id}`, { 
+        method: 'DELETE',
+        headers: { 
+          "User-Id": usuarioActual ? usuarioActual.id : 'default',
+          "User-Email": usuarioActual && usuarioActual.email ? usuarioActual.email : ''
+        }
+      });
       if(resp.ok) {
         cargarEvaluaciones();
         setModalAbierto(false);

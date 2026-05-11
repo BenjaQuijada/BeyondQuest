@@ -1,4 +1,5 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, Header
+from typing import Optional
 from models import Evaluacion
 from database import leer_evaluaciones, guardar_evaluaciones
 
@@ -9,15 +10,15 @@ router = APIRouter(
 
 
 @router.get("")
-def obtener_evaluaciones():
-    """Devuelve la lista de todas las evaluaciones guardadas."""
-    return leer_evaluaciones()
+def obtener_evaluaciones(user_id: str = Header(default="default", alias="User-Id")):
+    """Devuelve la lista de todas las evaluaciones guardadas del usuario."""
+    return leer_evaluaciones(user_id)
 
 
 @router.post("")
-def crear_evaluacion(evaluacion: Evaluacion):
-    """Guarda una nueva evaluación en el archivo JSON."""
-    evaluaciones = leer_evaluaciones()
+def crear_evaluacion(evaluacion: Evaluacion, user_id: str = Header(default="default", alias="User-Id"), user_email: str = Header(default="", alias="User-Email")):
+    """Guarda una nueva evaluación en la base de datos del usuario."""
+    evaluaciones = leer_evaluaciones(user_id)
     
     nuevo_id = len(evaluaciones) + 1
     
@@ -40,14 +41,14 @@ def crear_evaluacion(evaluacion: Evaluacion):
     }
     
     evaluaciones.append(nueva_eval)
-    guardar_evaluaciones(evaluaciones)
+    guardar_evaluaciones(evaluaciones, user_id, user_email)
     
     return {"status": "creado", "mensaje": "Evaluación guardada exitosamente", "evaluacion": nueva_eval}
 
 
 @router.put("/{eval_id}")
-def editar_evaluacion(eval_id: int, evaluacion: Evaluacion):
-    evaluaciones = leer_evaluaciones()
+def editar_evaluacion(eval_id: int, evaluacion: Evaluacion, user_id: str = Header(default="default", alias="User-Id"), user_email: str = Header(default="", alias="User-Email")):
+    evaluaciones = leer_evaluaciones(user_id)
     for i, e in enumerate(evaluaciones):
         if e["id"] == eval_id:
             preguntas_con_id = []
@@ -65,19 +66,19 @@ def editar_evaluacion(eval_id: int, evaluacion: Evaluacion):
             evaluaciones[i]["curso_id"] = evaluacion.curso_id
             evaluaciones[i]["preguntas"] = preguntas_con_id
             
-            guardar_evaluaciones(evaluaciones)
+            guardar_evaluaciones(evaluaciones, user_id, user_email)
             return {"status": "editado", "evaluacion": evaluaciones[i]}
             
     return {"status": "error", "mensaje": "Evaluación no encontrada"}
 
 
 @router.delete("/{eval_id}")
-def eliminar_evaluacion(eval_id: int):
-    evaluaciones = leer_evaluaciones()
+def eliminar_evaluacion(eval_id: int, user_id: str = Header(default="default", alias="User-Id"), user_email: str = Header(default="", alias="User-Email")):
+    evaluaciones = leer_evaluaciones(user_id)
     nuevas_evaluaciones = [e for e in evaluaciones if e["id"] != eval_id]
     
     if len(nuevas_evaluaciones) == len(evaluaciones):
         return {"status": "error", "mensaje": "Evaluación no encontrada"}
         
-    guardar_evaluaciones(nuevas_evaluaciones)
+    guardar_evaluaciones(nuevas_evaluaciones, user_id, user_email)
     return {"status": "eliminado", "mensaje": "Evaluación eliminada exitosamente"}

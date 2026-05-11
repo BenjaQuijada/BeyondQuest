@@ -1,7 +1,8 @@
 import subprocess
 import datetime
 import time
-from fastapi import APIRouter
+from fastapi import APIRouter, Header
+from typing import Optional
 from models import EnvioEjercicio, CodigoGuardar, EnvioPersonalizado
 from database import leer_evaluaciones, leer_codigo_guardado, escribir_codigo_guardado
 
@@ -17,11 +18,11 @@ router = APIRouter(tags=["ejecucion"])
 
 
 @router.post("/ejecutar")
-def ejecutar_codigo(envio: EnvioEjercicio):
+def ejecutar_codigo(envio: EnvioEjercicio, user_id: str = Header(default="default", alias="User-Id")):
     if envio.lenguaje.lower() != "python":
         return {"status": "error", "mensaje": "Solo soporta Python."}
         
-    evaluaciones = leer_evaluaciones()
+    evaluaciones = leer_evaluaciones(user_id)
     evaluacion = next((e for e in evaluaciones if e["id"] == envio.id_evaluacion), None)
     
     if evaluacion:
@@ -129,8 +130,8 @@ def ejecutar_codigo(envio: EnvioEjercicio):
 
 
 @router.post("/guardar_codigo")
-def guardar_codigo(datos: CodigoGuardar):
-    historial = leer_codigo_guardado()
+def guardar_codigo(datos: CodigoGuardar, user_id: str = Header(default="default", alias="User-Id")):
+    historial = leer_codigo_guardado(user_id)
     key = f"{datos.id_evaluacion}-{datos.id_pregunta}"
     
     if key not in historial:
@@ -146,20 +147,20 @@ def guardar_codigo(datos: CodigoGuardar):
     if len(historial[key]) > 10:
         historial[key] = historial[key][-10:]
     
-    escribir_codigo_guardado(historial)
+    escribir_codigo_guardado(historial, user_id)
     return {"status": "guardado", "mensaje": "Código guardado exitosamente."}
 
 
 @router.get("/codigo_guardado/{id_evaluacion}/{id_pregunta}")
-def obtener_codigo_guardado(id_evaluacion: int, id_pregunta: int):
-    historial = leer_codigo_guardado()
+def obtener_codigo_guardado(id_evaluacion: int, id_pregunta: int, user_id: str = Header(default="default", alias="User-Id")):
+    historial = leer_codigo_guardado(user_id)
     key = f"{id_evaluacion}-{id_pregunta}"
     return historial.get(key, [])
 
 
 @router.get("/codigo_guardado/todos")
-def obtener_todos_codigos_guardados():
-    historial = leer_codigo_guardado()
+def obtener_todos_codigos_guardados(user_id: str = Header(default="default", alias="User-Id")):
+    historial = leer_codigo_guardado(user_id)
     res = {}
     for key, entregas in historial.items():
         if entregas:

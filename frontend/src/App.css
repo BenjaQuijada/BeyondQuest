@@ -59,6 +59,16 @@ body {
   margin: 0 10px;
 }
 
+.breadcrumb-link {
+  cursor: pointer;
+  transition: color 0.2s, text-shadow 0.2s;
+}
+
+.breadcrumb-link:hover {
+  color: var(--neon-cyan) !important;
+  text-shadow: 0 0 5px rgba(0, 240, 255, 0.5);
+}
+
 .iconos-usuario {
   display: flex;
   align-items: center;
