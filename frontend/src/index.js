@@ -11,11 +11,18 @@ console.error = (...args) => {
   originalError.call(console, ...args);
 };
 
-window.addEventListener('error', function(e) {
-  if (e.message === 'ResizeObserver loop limit exceeded' || e.message === 'ResizeObserver loop completed with undelivered notifications.') {
-    e.stopImmediatePropagation();
-  }
-});
+if (typeof window !== 'undefined' && window.ResizeObserver) {
+  const OriginalResizeObserver = window.ResizeObserver;
+  window.ResizeObserver = class ResizeObserver extends OriginalResizeObserver {
+    constructor(callback) {
+      super((entries, observer) => {
+        window.requestAnimationFrame(() => {
+          callback(entries, observer);
+        });
+      });
+    }
+  };
+}
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(

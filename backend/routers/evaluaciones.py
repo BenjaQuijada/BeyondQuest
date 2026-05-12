@@ -1,5 +1,10 @@
+import sys
+import os
+
+# Asegurar que la carpeta backend esté en el path de Python
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
 from fastapi import APIRouter, Header
-from typing import Optional
 from models import Evaluacion
 from database import leer_evaluaciones, guardar_evaluaciones
 
@@ -20,7 +25,7 @@ def crear_evaluacion(evaluacion: Evaluacion, user_id: str = Header(default="defa
     """Guarda una nueva evaluación en la base de datos del usuario."""
     evaluaciones = leer_evaluaciones(user_id)
     
-    nuevo_id = len(evaluaciones) + 1
+    nuevo_id = max([e.get("id", 0) for e in evaluaciones], default=0) + 1
     
     preguntas_con_id = []
     for i, p in enumerate(evaluacion.preguntas):

@@ -1,4 +1,27 @@
+# Dependencias
 node_modules/
+
+# Python
 __pycache__/
 *.pyc
+*.pyo
+*.db
+venv/
+env/
+.venv/
+
+# Variables de entorno
 .env
+.env.*
+!.env.example
+
+# Build
+build/
+
+# IDEs
+.vscode/
+.idea/
+
+# Sistema
+.DS_Store
+Thumbs.db

@@ -1,8 +1,13 @@
 import subprocess
 import datetime
 import time
+import sys
+import os
+
+# Asegurar que la carpeta backend esté en el path de Python
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
 from fastapi import APIRouter, Header
-from typing import Optional
 from models import EnvioEjercicio, CodigoGuardar, EnvioPersonalizado
 from database import leer_evaluaciones, leer_codigo_guardado, escribir_codigo_guardado
 
@@ -68,7 +73,7 @@ def ejecutar_codigo(envio: EnvioEjercicio, user_id: str = Header(default="defaul
                 input=input_data,
                 capture_output=True,
                 text=True,
-                timeout=3
+                timeout=1.0 # Reduced from 3s to 1s to make it much faster
             )
             fin = time.time()
             duracion_ms = round((fin - inicio) * 1000, 2)
@@ -103,6 +108,7 @@ def ejecutar_codigo(envio: EnvioEjercicio, user_id: str = Header(default="defaul
                 "test": idx + 1,
                 "estado": "timeout"
             })
+            break # Abort early to prevent waiting for all subsequent cases
             
     aprobado = tests_pasados == len(casos)
     
@@ -116,7 +122,7 @@ def ejecutar_codigo(envio: EnvioEjercicio, user_id: str = Header(default="defaul
         elif r["estado"] == "error":
             salida_consola += f"⚠️ Test {r['test']}: Error de ejecución\n   {r['error']}\n"
         elif r["estado"] == "timeout":
-            salida_consola += f"⏳ Test {r['test']}: Timeout (Tardó más de 3 segundos)\n"
+            salida_consola += f"⏳ Test {r['test']}: Timeout (Tardó más de 1 segundo)\n"
             
     if aprobado:
         salida_consola += "\n🎉 ¡Felicidades! Todos los casos de prueba pasaron."

@@ -24,6 +24,7 @@ function App() {
   }, [usuarioActual]);
   const [vistaActual, setVistaActual] = useState('cursos');
   const [sandboxAbierto, setSandboxAbierto] = useState(false);
+  const [menuCuentaAbierto, setMenuCuentaAbierto] = useState(false);
   
   const [modalAbierto, setModalAbierto] = useState(false);
   const [evaluacionAEditar, setEvaluacionAEditar] = useState(null);
@@ -783,7 +784,7 @@ function App() {
                                 <div style={{ background: 'rgba(255,255,255,0.02)', padding: '15px', borderRadius: '8px', border: '1px solid #333' }}>
                                   <span style={{color: '#9b59b6', display: 'block', marginBottom: '10px'}}>Timeout (Demasiado lento)</span>
                                   <div className="test-case-box" style={{ color: '#9b59b6', background: 'rgba(0,0,0,0.5)', minHeight: '80px' }}>
-                                    El código tardó más de 3 segundos en ejecutarse. Esto suele ocurrir por un bucle infinito (while True) o por usar la función input() sin proporcionar la entrada correcta.
+                                    El código tardó más de 1 segundo en ejecutarse. Esto suele ocurrir por un bucle infinito (while True) o por usar la función input() sin proporcionar la entrada correcta.
                                   </div>
                                 </div>
                               ) : (
@@ -915,7 +916,55 @@ function App() {
           >
             {'>_'}
           </button>
-          <div className="logo-clearn" style={{ cursor: 'default', fontSize: '1.5rem', padding: '0', margin: '0' }}>BQ</div>
+          <div style={{ position: 'relative' }}>
+            <div 
+              onClick={() => setMenuCuentaAbierto(!menuCuentaAbierto)}
+              style={{
+                display: 'flex', alignItems: 'center', gap: '10px', cursor: 'pointer',
+                background: 'rgba(255, 255, 255, 0.05)', padding: '5px 15px', borderRadius: '20px',
+                border: '1px solid var(--neon-cyan)', transition: 'all 0.3s'
+              }}
+            >
+              {usuarioActual.picture ? (
+                <img src={usuarioActual.picture} alt="Avatar" style={{ width: '30px', height: '30px', borderRadius: '50%' }} />
+              ) : (
+                <div style={{ width: '30px', height: '30px', borderRadius: '50%', background: 'var(--neon-purple)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 'bold', color: 'white' }}>
+                  {usuarioActual.name ? usuarioActual.name.charAt(0).toUpperCase() : 'U'}
+                </div>
+              )}
+              <span style={{ color: 'white', fontWeight: 'bold' }}>{usuarioActual.name || 'Usuario'}</span>
+              <span style={{ color: 'var(--neon-cyan)', fontSize: '0.8rem' }}>▼</span>
+            </div>
+            
+            {menuCuentaAbierto && (
+              <div style={{
+                position: 'absolute', top: '100%', right: '0', marginTop: '10px',
+                background: '#161824', border: '1px solid #333', borderRadius: '10px',
+                boxShadow: '0 5px 20px rgba(0,0,0,0.5)', minWidth: '200px', zIndex: 1000,
+                overflow: 'hidden'
+              }}>
+                <div style={{ padding: '15px', borderBottom: '1px solid #333' }}>
+                  <p style={{ margin: '0 0 5px 0', fontWeight: 'bold', color: 'white' }}>{usuarioActual.name}</p>
+                  <p style={{ margin: 0, fontSize: '0.85rem', color: 'var(--text-muted)', wordBreak: 'break-all' }}>{usuarioActual.email}</p>
+                </div>
+                <button 
+                  onClick={() => {
+                    setUsuarioActual(null);
+                    setMenuCuentaAbierto(false);
+                  }}
+                  style={{
+                    width: '100%', background: 'transparent', border: 'none', color: '#e74c3c',
+                    padding: '12px 15px', textAlign: 'left', cursor: 'pointer', fontWeight: 'bold',
+                    transition: 'background 0.2s'
+                  }}
+                  onMouseOver={(e) => e.currentTarget.style.background = 'rgba(231, 76, 60, 0.1)'}
+                  onMouseOut={(e) => e.currentTarget.style.background = 'transparent'}
+                >
+                  Cerrar Sesión
+                </button>
+              </div>
+            )}
+          </div>
         </div>
       </header>
 
