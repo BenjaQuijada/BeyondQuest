@@ -10,7 +10,18 @@ import LoginScreen from './components/LoginScreen';
 import './App.css';
 
 function App() {
-  const [usuarioActual, setUsuarioActual] = useState(null);
+  const [usuarioActual, setUsuarioActual] = useState(() => {
+    const savedUser = localStorage.getItem('clearn_user');
+    return savedUser ? JSON.parse(savedUser) : null;
+  });
+
+  useEffect(() => {
+    if (usuarioActual) {
+      localStorage.setItem('clearn_user', JSON.stringify(usuarioActual));
+    } else {
+      localStorage.removeItem('clearn_user');
+    }
+  }, [usuarioActual]);
   const [vistaActual, setVistaActual] = useState('cursos');
   const [sandboxAbierto, setSandboxAbierto] = useState(false);
   
@@ -129,9 +140,11 @@ function App() {
   };
 
   useEffect(() => {
-    cargarEvaluaciones();
+    if (usuarioActual) {
+      cargarEvaluaciones();
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [usuarioActual]);
 
   const cargarHistorial = async () => {
     try {
