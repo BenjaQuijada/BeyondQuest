@@ -5008,7 +5008,8 @@
                         "input": "print(serializar_carga_estelar('neon'))",
                         "output": "\"neon\""
                     }
-                ]
+                ],
+                "id": 1
             },
             {
                 "titulo": "2. Reconstrucción de Entidades JSON",
@@ -5054,7 +5055,8 @@
                         "input": "print(reconstruir_entidad_json('{\"a\":[true,null,-1]}'))",
                         "output": "('dict', {'a': [True, None, -1]})"
                     }
-                ]
+                ],
+                "id": 2
             },
             {
                 "titulo": "3. Validador de Puertos Orbitales",
@@ -5100,7 +5102,8 @@
                         "input": "print(validar_socket_orbital('1.2.3.4', '80'))",
                         "output": "PUERTO_INVALIDO"
                     }
-                ]
+                ],
+                "id": 3
             },
             {
                 "titulo": "4. Selección de Protocolo de Transmisión",
@@ -5146,7 +5149,8 @@
                         "input": "print(seleccionar_protocolo({'requiere_orden':0,'requiere_confirmacion':1,'cifrado':1}))",
                         "output": "TCP+TLS"
                     }
-                ]
+                ],
+                "id": 4
             },
             {
                 "titulo": "5. Cartógrafo de URLs del Nexus",
@@ -5192,7 +5196,8 @@
                         "input": "print(analizar_url_nexus('custom://node'))",
                         "output": "('custom', 'node', None, '/', 0)"
                     }
-                ]
+                ],
+                "id": 5
             },
             {
                 "titulo": "6. Intérprete de Estados HTTP",
@@ -5238,7 +5243,8 @@
                         "input": "print(clasificar_estado_http('200'))",
                         "output": "desconocido"
                     }
-                ]
+                ],
+                "id": 6
             },
             {
                 "titulo": "7. Constructor de Consultas GET Ciberespaciales",
@@ -5284,7 +5290,8 @@
                         "input": "print(construir_get_ciber('http://x/','/',{}))",
                         "output": "http://x"
                     }
-                ]
+                ],
+                "id": 7
             },
             {
                 "titulo": "8. Decodificador de Respuestas API",
@@ -5330,7 +5337,8 @@
                         "input": "print(procesar_respuesta_api({'status_code':299,'json':'limite'}))",
                         "output": "('ok', 'limite')"
                     }
-                ]
+                ],
+                "id": 8
             },
             {
                 "titulo": "9. Paquete POST con Credencial de Plasma",
@@ -5376,7 +5384,8 @@
                         "input": "print(preparar_post_plasma({'none':None}, None))",
                         "output": "{'headers': {'Content-Type': 'application/json'}, 'body': '{\"none\":null}'}"
                     }
-                ]
+                ],
+                "id": 9
             },
             {
                 "titulo": "10. Cliente GitHub de la Nebulosa",
@@ -5422,7 +5431,8 @@
                         "input": "print(resumir_repositorios_nave({'status_code':200,'json':[{'name':'p','private':True}]}))",
                         "output": "[]"
                     }
-                ]
+                ],
+                "id": 10
             },
             {
                 "titulo": "11. Router Flask del Astropuerto",
@@ -5468,7 +5478,8 @@
                         "input": "print(router_astropuerto('GET','/x'))",
                         "output": "(404, {'error': 'NO_ENCONTRADO'})"
                     }
-                ]
+                ],
+                "id": 11
             },
             {
                 "titulo": "12. Respuestas Personalizadas del Servidor Lunar",
@@ -5514,7 +5525,8 @@
                         "input": "print(crear_respuesta_lunar(True, 200))",
                         "output": "(200, '{\"data\":true}')"
                     }
-                ]
+                ],
+                "id": 12
             },
             {
                 "titulo": "13. Pool de Requests al Cinturón de Kuiper",
@@ -5560,7 +5572,8 @@
                         "input": "print(planificar_pool_requests([7,6,5,4,3,2], 3))",
                         "output": "11"
                     }
-                ]
+                ],
+                "id": 13
             },
             {
                 "titulo": "14. Defensa contra Race Conditions",
@@ -5606,9 +5619,12 @@
                         "input": "print(simular_actualizacion_recurso([('x',100),('y',-50),('x',-20)], True))",
                         "output": "('seguro', 30)"
                     }
-                ]
+                ],
+                "id": 14
             }
-        ]
+        ],
+        "id": 9,
+        "curso_id": 1
     },
     {
         "titulo": "Semana 11: Protocolos Binarios de la Red Profunda",
@@ -5659,7 +5675,8 @@
                         "input": "print(auditar_capsulas_pickle([[{'id': 1}, {'id': 2}], {'ok': True}]))",
                         "output": "[('list', True), ('dict', True)]"
                     }
-                ]
+                ],
+                "id": 1
             },
             {
                 "titulo": "2. Firewall Anti-Pickle de Nyx",
@@ -5705,7 +5722,8 @@
                         "input": "print(cargar_pickles_confiables([('ghost', b''), ('ghost', __import__('pickle').dumps('ok'))], {'ghost'}))",
                         "output": "['corrupto', 'ok']"
                     }
-                ]
+                ],
+                "id": 2
             },
             {
                 "titulo": "3. Codificador de Balizas UTF",
@@ -5751,7 +5769,8 @@
                         "input": "print(codificar_balizas(['0', '🚀'], 'utf-8'))",
                         "output": "['30', 'f09f9a80']"
                     }
-                ]
+                ],
+                "id": 3
             },
             {
                 "titulo": "4. Reconstrucción de Paquetes Hexa-Sombra",
@@ -5797,7 +5816,8 @@
                         "input": "print(reconstruir_mensaje_hex(['e2', '84', 'a2']))",
                         "output": "™"
                     }
-                ]
+                ],
+                "id": 4
             },
             {
                 "titulo": "5. Cirugía de Bytearray en el Núcleo",
@@ -5843,7 +5863,8 @@
                         "input": "print(reparar_firma_binaria([100, 200], [('set', 1, -1)]))",
                         "output": "[100, 255]"
                     }
-                ]
+                ],
+                "id": 5
             },
             {
                 "titulo": "6. Fragmentador de Archivos Estelares",
@@ -5889,7 +5910,8 @@
                         "input": "print(fragmentar_payload(bytes(range(5)), 3))",
                         "output": "['000102', '0304']"
                     }
-                ]
+                ],
+                "id": 6
             },
             {
                 "titulo": "7. Secuencia TCP del Puerto Obsidiana",
@@ -5935,7 +5957,8 @@
                         "input": "print(validar_flujo_tcp(['socket', 'bind', 'listen', 'accept', 'close'], 'desconocido'))",
                         "output": "error"
                     }
-                ]
+                ],
+                "id": 7
             },
             {
                 "titulo": "8. Stream TCP sin Fronteras",
@@ -5981,7 +6004,8 @@
                         "input": "print(extraer_mensajes_stream([b'alpha\\nbe', b'ta\\ngamma']))",
                         "output": "['alpha', 'beta']"
                     }
-                ]
+                ],
+                "id": 8
             },
             {
                 "titulo": "9. Decodificador de Frames Longitudinales",
@@ -6027,7 +6051,8 @@
                         "input": "print(decodificar_frames(bytes([1]) + b'Z'))",
                         "output": "['Z']"
                     }
-                ]
+                ],
+                "id": 9
             },
             {
                 "titulo": "10. Router Binario JSON/Pickle",
@@ -6073,7 +6098,8 @@
                         "input": "print(empaquetar_para_red(42, 'pickle')[0])",
                         "output": "pickle"
                     }
-                ]
+                ],
+                "id": 10
             },
             {
                 "titulo": "11. Datagramas UDP de la Nebulosa Roja",
@@ -6119,7 +6145,8 @@
                         "input": "print(planificar_datagramas_udp([('edge', 65535)], 'π'))",
                         "output": "[('edge', 65535, 2)]"
                     }
-                ]
+                ],
+                "id": 11
             },
             {
                 "titulo": "12. Reensamblador UDP de Fragmentos Perdidos",
@@ -6165,9 +6192,12 @@
                         "input": "print(reensamblar_udp([(1, 2, 'β'), (0, 2, 'α')]))",
                         "output": "αβ"
                     }
-                ]
+                ],
+                "id": 12
             }
-        ]
+        ],
+        "id": 10,
+        "curso_id": 1
     },
     {
         "titulo": "Tarea 0: DCColores",
@@ -6218,7 +6248,8 @@
                         "input": "from tablero import Tablero\ninicio=[[1, 0, -1], [0, 0, 0], [-1, 0, 1]]\nmeta=[[-1, 0, 1], [0, 0, 0], [1, 0, -1]]\nt=Tablero(inicio, meta)\nprint((t.inicio, t.meta))",
                         "output": "([[1, 0, -1], [0, 0, 0], [-1, 0, 1]], [[-1, 0, 1], [0, 0, 0], [1, 0, -1]])"
                     }
-                ]
+                ],
+                "id": 1
             },
             {
                 "titulo": "2. Pulso Terraformador de Vecindad",
@@ -6264,7 +6295,8 @@
                         "input": "from tablero import Tablero\ninicio=[[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0]]\nmeta=[[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]]\nt=Tablero(inicio, meta)\nprint(t.cambiar_color([fila[:] for fila in inicio], 7, 0))",
                         "output": "[[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0], [-1, -1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0], [-1, -1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0], [-1, -1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0]]"
                     }
-                ]
+                ],
+                "id": 2
             },
             {
                 "titulo": "3. Secuencia de Disparos del Rover",
@@ -6310,7 +6342,8 @@
                         "input": "from tablero import Tablero\ninicio=[[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]]\nmeta=[[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]]\nt=Tablero(inicio, meta)\nres=t.aplicar_cambios([(0, 10), (8, 5), (15, 0)])\nprint((res, t.inicio == inicio))",
                         "output": "([[1, 1, 1, 1, 1, 1, 1, 1, 1, -1, -1], [1, 1, 1, 1, 1, 1, 1, 1, 1, -1, -1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, -1, -1, -1, 1, 1, 1, 1], [1, 1, 1, 1, -1, -1, -1, 1, 1, 1, 1], [1, 1, 1, 1, -1, -1, -1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [-1, -1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [-1, -1, 1, 1, 1, 1, 1, 1, 1, 1, 1]], True)"
                     }
-                ]
+                ],
+                "id": 3
             },
             {
                 "titulo": "4. Verificador de Terraformación Objetivo",
@@ -6356,7 +6389,8 @@
                         "input": "from tablero import Tablero\ninicio=[[1, 0, 1], [0, 1, 0], [1, 0, 1]]\nmeta=[[-1, 0, -1], [0, -1, 0], [-1, 0, -1]]\nt=Tablero(inicio, meta)\nprint(t.validar_solucion([(1, 1)]))",
                         "output": "True"
                     }
-                ]
+                ],
+                "id": 4
             },
             {
                 "titulo": "5. Búsqueda de Solución en la Tormenta Roja",
@@ -6402,7 +6436,8 @@
                         "input": "from tablero import Tablero\ninicio=[[1, 0, 1], [0, 1, 0], [1, 0, 1]]\nmeta=[[-1, 0, -1], [0, -1, 0], [-1, 0, -1]]\nt=Tablero(inicio, meta)\nres=t.encontrar_solucion([], 1)\nprint((res != [], t.validar_solucion(res), len(res) <= 1, all(c in res for c in [])))",
                         "output": "(True, True, True, True)"
                     }
-                ]
+                ],
+                "id": 5
             },
             {
                 "titulo": "6. Compresor de Coordenadas Redundantes",
@@ -6448,7 +6483,8 @@
                         "input": "from tablero import Tablero\ninicio=[[0, -1, 1, 0], [-1, 1, -1, 1], [0, 1, 1, -1], [1, 0, -1, -1]]\nmeta=[[0, -1, 1, 0], [1, 1, -1, -1], [0, 1, 1, 1], [-1, 0, -1, -1]]\nt=Tablero(inicio, meta)\nprint(sorted(t.optimizar_solucion([(9, 9), (8, 8), (7, 7), (8, 8), (9, 9), (6, 6)])))",
                         "output": "[(6, 6), (7, 7)]"
                     }
-                ]
+                ],
+                "id": 6
             },
             {
                 "titulo": "7. Cargador de Archivos BRD de la Colonia",
@@ -6494,7 +6530,8 @@
                         "input": "import os\nfrom dccolores import DCColores\nos.makedirs('data', exist_ok=True)\nopen('data/bq_lineal.brd','w',encoding='utf-8').write('1 4\\n#O#O\\nO#O#\\n')\nj=DCColores()\nj.cargar_tablero('bq_lineal')\nprint((j.tableros[-1].inicio, j.tableros[-1].meta, j.tablero_actual, j.cambios_actuales))",
                         "output": "([[1, -1, 1, -1]], [[-1, 1, -1, 1]], -1, [])"
                     }
-                ]
+                ],
+                "id": 7
             },
             {
                 "titulo": "8. Registro CHG de Misiones Terraformadoras",
@@ -6540,8 +6577,11 @@
                         "input": "import os\nfrom dccolores import DCColores\nos.makedirs('data', exist_ok=True)\nopen('data/bq_save_10.brd','w',encoding='utf-8').write('1 4\\n#O#O\\nO#O#\\n')\nj=DCColores()\nj.cargar_tablero('bq_save_10')\nj.tablero_actual=len(j.tableros)-1\nj.cambios_actuales=[(0, 1), (0, 2)]\nj.guardar_cambios('bq_out_10')\nprint(open('data/bq_out_10.chg',encoding='utf-8').read().strip())",
                         "output": "1 4 2\n#O#O\n0 1\nO#OO\n0 2\nOO##"
                     }
-                ]
+                ],
+                "id": 8
             }
-        ]
+        ],
+        "id": 11,
+        "curso_id": 1
     }
 ]
