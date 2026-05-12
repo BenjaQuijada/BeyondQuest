@@ -6583,5 +6583,1003 @@
         ],
         "id": 11,
         "curso_id": 1
+    },
+    {
+        "id": 12,
+        "titulo": "Tarea 1: DCClue - Investigación Galáctica en el DCC",
+        "tipo": "Tareas",
+        "contenido": "### Resumen teórico\nEsta misión adapta la Tarea 1 oficial, **DCClue**, a desafíos unitarios ejecutables en BeyondQuest. El foco está en transformar el juego de deducción por consola en piezas testeables: lectura robusta de CSV, selección de crimen, repartición de pistas, movimiento por dados, pasadizos secretos, consultas, descartes, acusaciones, historial y persistencia de partidas.\n\nLas reglas centrales exigen modelar entidades con POO avanzada, usar estructuras de datos adecuadas y manejar errores sin cerrar el programa. Para que la plataforma pueda evaluar automáticamente, cada desafío reemplaza una interacción larga por una función pura y determinista, manteniendo la lógica de DCClue: sospechosos, armas, habitaciones, pistas únicas, límites de respuesta según tipo de personaje y habitación, guardado/cargado de progreso y revisión de requisitos de diseño.\n\nRegla de oro: separa la lógica del juego de la interfaz por terminal. Las funciones deben ser predecibles, no depender de `input()`, archivos reales ni aleatoriedad no controlada; así se puede probar cada componente de forma aislada antes de integrarlo en una experiencia completa.",
+        "curso_id": 1,
+        "preguntas": [
+            {
+                "id": 1,
+                "titulo": "1. Manifiesto de sospechosos del Distrito DCC",
+                "objetivo": "Implementa `normalizar_personajes_csv(texto)`. Recibirás el contenido completo de un CSV de personajes con encabezado `nombre,tipo,respuesta_oficina,respuesta_sala,respuesta_patio`. Debes validar tipos permitidos (`Profesor`, `Ayudante`, `Estudiante`), números enteros no negativos, nombres únicos y filas vacías ignorables. Retorna una lista de tuplas normalizadas `(nombre, tipo, oficina, sala, patio)` en el orden del archivo; ante corrupción retorna `ERROR`.",
+                "casos_prueba": [
+                    {
+                        "input": "print(normalizar_personajes_csv('nombre,tipo,respuesta_oficina,respuesta_sala,respuesta_patio\\nJaime Middleton,Profesor,3,2,1'))",
+                        "output": "[('Jaime Middleton', 'Profesor', 3, 2, 1)]"
+                    },
+                    {
+                        "input": "print(normalizar_personajes_csv('nombre,tipo,respuesta_oficina,respuesta_sala,respuesta_patio\\nJosefa Buch,Ayudante,2,3,1\\nAlejandro Mora,Estudiante,1,2,3'))",
+                        "output": "[('Josefa Buch', 'Ayudante', 2, 3, 1), ('Alejandro Mora', 'Estudiante', 1, 2, 3)]"
+                    },
+                    {
+                        "input": "print(normalizar_personajes_csv('nombre,tipo,respuesta_oficina,respuesta_sala,respuesta_patio\\n'))",
+                        "output": "[]"
+                    },
+                    {
+                        "input": "print(normalizar_personajes_csv('nombre,tipo,respuesta_oficina,respuesta_sala,respuesta_patio\\nTamara Vidal,Profesor,0,0,0'))",
+                        "output": "[('Tamara Vidal', 'Profesor', 0, 0, 0)]"
+                    },
+                    {
+                        "input": "print(normalizar_personajes_csv('nombre,tipo,respuesta_oficina,respuesta_sala,respuesta_patio\\nAgustin Becker,Ayudante,2,x,1'))",
+                        "output": "ERROR"
+                    },
+                    {
+                        "input": "print(normalizar_personajes_csv('nombre,tipo,respuesta_oficina,respuesta_sala,respuesta_patio\\nAntonia Sierra,Alien,1,2,3'))",
+                        "output": "ERROR"
+                    },
+                    {
+                        "input": "print(normalizar_personajes_csv('nombre,tipo,respuesta_oficina,respuesta_sala,respuesta_patio\\nA,Profesor,3,2,1\\nA,Profesor,3,2,1'))",
+                        "output": "ERROR"
+                    },
+                    {
+                        "input": "print(normalizar_personajes_csv('nombre,tipo,respuesta_oficina,respuesta_sala\\nA,Profesor,3,2'))",
+                        "output": "ERROR"
+                    },
+                    {
+                        "input": "print(normalizar_personajes_csv('nombre,tipo,respuesta_oficina,respuesta_sala,respuesta_patio\\n ,Profesor,3,2,1'))",
+                        "output": "ERROR"
+                    },
+                    {
+                        "input": "print(normalizar_personajes_csv('nombre,tipo,respuesta_oficina,respuesta_sala,respuesta_patio\\nA,Profesor,3,2,1\\n\\nB,Estudiante,1,2,3'))",
+                        "output": "[('A', 'Profesor', 3, 2, 1), ('B', 'Estudiante', 1, 2, 3)]"
+                    }
+                ]
+            },
+            {
+                "id": 2,
+                "titulo": "2. Índice maestro de evidencia galáctica",
+                "objetivo": "Implementa `resumir_catalogos(personajes, armas, habitaciones)`. Recibirás tres listas de tuplas ya cargadas desde CSV: personajes `(nombre, tipo)`, armas `(nombre, tipo)` y habitaciones `(nombre, tipo)`. Debes retornar un diccionario con conteos por tipo para cada catálogo, con claves internas ordenadas alfabéticamente para producir una salida determinista.",
+                "casos_prueba": [
+                    {
+                        "input": "print(resumir_catalogos([('Jaime', 'Profesor'), ('Josefa', 'Ayudante')], [('Pistola', 'fuego')], [('Dipre', 'oficina')]))",
+                        "output": "{'personajes': {'Ayudante': 1, 'Profesor': 1}, 'armas': {'fuego': 1}, 'habitaciones': {'oficina': 1}}"
+                    },
+                    {
+                        "input": "print(resumir_catalogos([], [], []))",
+                        "output": "{'personajes': {}, 'armas': {}, 'habitaciones': {}}"
+                    },
+                    {
+                        "input": "print(resumir_catalogos([('A', 'Profesor'), ('B', 'Profesor'), ('C', 'Estudiante')], [('K', 'blanca'), ('P', 'fuego')], [('X', 'patio'), ('Y', 'patio')]))",
+                        "output": "{'personajes': {'Estudiante': 1, 'Profesor': 2}, 'armas': {'blanca': 1, 'fuego': 1}, 'habitaciones': {'patio': 2}}"
+                    },
+                    {
+                        "input": "print(resumir_catalogos([('A', 'Ayudante')], [('Silla', 'objeto pesado'), ('Mancuerna', 'objeto pesado')], [('A7', 'sala de clases')]))",
+                        "output": "{'personajes': {'Ayudante': 1}, 'armas': {'objeto pesado': 2}, 'habitaciones': {'sala de clases': 1}}"
+                    },
+                    {
+                        "input": "print(resumir_catalogos([('A', 'Estudiante'), ('B', 'Ayudante'), ('C', 'Profesor')], [], []))",
+                        "output": "{'personajes': {'Ayudante': 1, 'Estudiante': 1, 'Profesor': 1}, 'armas': {}, 'habitaciones': {}}"
+                    },
+                    {
+                        "input": "print(resumir_catalogos([], [('Pistola', 'fuego'), ('Escopeta', 'fuego'), ('Katana', 'blanca')], []))",
+                        "output": "{'personajes': {}, 'armas': {'blanca': 1, 'fuego': 2}, 'habitaciones': {}}"
+                    },
+                    {
+                        "input": "print(resumir_catalogos([], [], [('Dipre', 'oficina'), ('CAI', 'patio'), ('A7', 'sala de clases')]))",
+                        "output": "{'personajes': {}, 'armas': {}, 'habitaciones': {'oficina': 1, 'patio': 1, 'sala de clases': 1}}"
+                    },
+                    {
+                        "input": "print(resumir_catalogos([('Ñ', 'Profesor')], [('Á', 'blanca')], [('Ó', 'oficina')]))",
+                        "output": "{'personajes': {'Profesor': 1}, 'armas': {'blanca': 1}, 'habitaciones': {'oficina': 1}}"
+                    },
+                    {
+                        "input": "print(resumir_catalogos([('A', 'x'), ('B', 'x')], [('C', 'x')], [('D', 'x'), ('E', 'y')]))",
+                        "output": "{'personajes': {'x': 2}, 'armas': {'x': 1}, 'habitaciones': {'x': 1, 'y': 1}}"
+                    },
+                    {
+                        "input": "print(resumir_catalogos([('A', 'Profesor'), ('B', 'Profesor'), ('C', 'Profesor')], [('Arma', 'fuego')], [('H', 'patio'), ('I', 'oficina')]))",
+                        "output": "{'personajes': {'Profesor': 3}, 'armas': {'fuego': 1}, 'habitaciones': {'oficina': 1, 'patio': 1}}"
+                    }
+                ]
+            },
+            {
+                "id": 3,
+                "titulo": "3. Identidad del investigador neón",
+                "objetivo": "Implementa `validar_nombre_jugador(nombre)`. El alias de una nueva partida solo puede contener letras y dígitos, sin espacios ni caracteres especiales, con largo entre 1 y 15 caracteres. Retorna `True` o `False` sin lanzar excepciones ante valores extremos.",
+                "casos_prueba": [
+                    {
+                        "input": "print(validar_nombre_jugador('Nico'))",
+                        "output": "True"
+                    },
+                    {
+                        "input": "print(validar_nombre_jugador('Beaqs2026'))",
+                        "output": "True"
+                    },
+                    {
+                        "input": "print(validar_nombre_jugador('A'))",
+                        "output": "True"
+                    },
+                    {
+                        "input": "print(validar_nombre_jugador('Investigador123'))",
+                        "output": "True"
+                    },
+                    {
+                        "input": "print(validar_nombre_jugador('NombreMuyLargo16'))",
+                        "output": "False"
+                    },
+                    {
+                        "input": "print(validar_nombre_jugador('con espacio'))",
+                        "output": "False"
+                    },
+                    {
+                        "input": "print(validar_nombre_jugador('hack-1'))",
+                        "output": "False"
+                    },
+                    {
+                        "input": "print(validar_nombre_jugador(''))",
+                        "output": "False"
+                    },
+                    {
+                        "input": "print(validar_nombre_jugador('Álvaro1'))",
+                        "output": "True"
+                    },
+                    {
+                        "input": "print(validar_nombre_jugador('007'))",
+                        "output": "True"
+                    }
+                ]
+            },
+            {
+                "id": 4,
+                "titulo": "4. Consola robusta del menú DCClue",
+                "objetivo": "Implementa `seleccionar_elemento(opciones, entrada)`. Debes simular la validación de menús por terminal: si `entrada` es un número entre 1 y la cantidad de opciones, retorna el elemento seleccionado; si es `0`, retorna `VOLVER`; cualquier otro formato, número fuera de rango o tipo inválido debe retornar `INVALIDA`.",
+                "casos_prueba": [
+                    {
+                        "input": "print(seleccionar_elemento(['Nueva', 'Cargar', 'Salir'], '1'))",
+                        "output": "Nueva"
+                    },
+                    {
+                        "input": "print(seleccionar_elemento(['Nueva', 'Cargar', 'Salir'], '2'))",
+                        "output": "Cargar"
+                    },
+                    {
+                        "input": "print(seleccionar_elemento(['Nueva', 'Cargar', 'Salir'], '0'))",
+                        "output": "VOLVER"
+                    },
+                    {
+                        "input": "print(seleccionar_elemento(['Nueva'], '2'))",
+                        "output": "INVALIDA"
+                    },
+                    {
+                        "input": "print(seleccionar_elemento(['A', 'B'], '-1'))",
+                        "output": "INVALIDA"
+                    },
+                    {
+                        "input": "print(seleccionar_elemento(['A', 'B'], 'abc'))",
+                        "output": "INVALIDA"
+                    },
+                    {
+                        "input": "print(seleccionar_elemento(['A', 'B'], ' 2 '))",
+                        "output": "B"
+                    },
+                    {
+                        "input": "print(seleccionar_elemento([], '1'))",
+                        "output": "INVALIDA"
+                    },
+                    {
+                        "input": "print(seleccionar_elemento(['A'], None))",
+                        "output": "INVALIDA"
+                    },
+                    {
+                        "input": "print(seleccionar_elemento(['A', 'B', 'C'], '03'))",
+                        "output": "C"
+                    }
+                ]
+            },
+            {
+                "id": 5,
+                "titulo": "5. Núcleo determinista del crimen",
+                "objetivo": "Implementa `elegir_crimen_determinista(personajes, armas, habitaciones, semilla)`. Para adaptar la selección aleatoria a tests reproducibles, usa la semilla así: sospechoso `semilla % len(personajes)`, arma `(semilla // 2) % len(armas)` y habitación `(semilla // 3) % len(habitaciones)`. Si algún catálogo está vacío retorna `ERROR`.",
+                "casos_prueba": [
+                    {
+                        "input": "print(elegir_crimen_determinista(['Jaime Middleton', 'Josefa Buch', 'Alejandro Mora', 'Tamara Vidal', 'Agustin Becker', 'Antonia Sierra'], ['Pistola', 'Escopeta', 'Cuchillo', 'Katana', 'Mancuerna', 'Silla'], ['Dipre', 'DCContainer', 'A7', 'Sala de estudios', 'CAI', 'Patio de ingenieria'], 0))",
+                        "output": "('Jaime Middleton', 'Pistola', 'Dipre')"
+                    },
+                    {
+                        "input": "print(elegir_crimen_determinista(['Jaime Middleton', 'Josefa Buch', 'Alejandro Mora', 'Tamara Vidal', 'Agustin Becker', 'Antonia Sierra'], ['Pistola', 'Escopeta', 'Cuchillo', 'Katana', 'Mancuerna', 'Silla'], ['Dipre', 'DCContainer', 'A7', 'Sala de estudios', 'CAI', 'Patio de ingenieria'], 1))",
+                        "output": "('Josefa Buch', 'Pistola', 'Dipre')"
+                    },
+                    {
+                        "input": "print(elegir_crimen_determinista(['Jaime Middleton', 'Josefa Buch', 'Alejandro Mora', 'Tamara Vidal', 'Agustin Becker', 'Antonia Sierra'], ['Pistola', 'Escopeta', 'Cuchillo', 'Katana', 'Mancuerna', 'Silla'], ['Dipre', 'DCContainer', 'A7', 'Sala de estudios', 'CAI', 'Patio de ingenieria'], 5))",
+                        "output": "('Antonia Sierra', 'Cuchillo', 'DCContainer')"
+                    },
+                    {
+                        "input": "print(elegir_crimen_determinista(['Jaime Middleton', 'Josefa Buch', 'Alejandro Mora', 'Tamara Vidal', 'Agustin Becker', 'Antonia Sierra'], ['Pistola', 'Escopeta', 'Cuchillo', 'Katana', 'Mancuerna', 'Silla'], ['Dipre', 'DCContainer', 'A7', 'Sala de estudios', 'CAI', 'Patio de ingenieria'], 6))",
+                        "output": "('Jaime Middleton', 'Katana', 'A7')"
+                    },
+                    {
+                        "input": "print(elegir_crimen_determinista(['A'], ['X'], ['R'], 99))",
+                        "output": "('A', 'X', 'R')"
+                    },
+                    {
+                        "input": "print(elegir_crimen_determinista([], ['Pistola', 'Escopeta', 'Cuchillo', 'Katana', 'Mancuerna', 'Silla'], ['Dipre', 'DCContainer', 'A7', 'Sala de estudios', 'CAI', 'Patio de ingenieria'], 1))",
+                        "output": "ERROR"
+                    },
+                    {
+                        "input": "print(elegir_crimen_determinista(['Jaime Middleton', 'Josefa Buch', 'Alejandro Mora', 'Tamara Vidal', 'Agustin Becker', 'Antonia Sierra'], [], ['Dipre', 'DCContainer', 'A7', 'Sala de estudios', 'CAI', 'Patio de ingenieria'], 1))",
+                        "output": "ERROR"
+                    },
+                    {
+                        "input": "print(elegir_crimen_determinista(['Jaime Middleton', 'Josefa Buch', 'Alejandro Mora', 'Tamara Vidal', 'Agustin Becker', 'Antonia Sierra'], ['Pistola', 'Escopeta', 'Cuchillo', 'Katana', 'Mancuerna', 'Silla'], [], 1))",
+                        "output": "ERROR"
+                    },
+                    {
+                        "input": "print(elegir_crimen_determinista(['A', 'B'], ['X', 'Y', 'Z'], ['R', 'S'], 10))",
+                        "output": "('A', 'Z', 'S')"
+                    },
+                    {
+                        "input": "print(elegir_crimen_determinista(['Jaime Middleton', 'Josefa Buch', 'Alejandro Mora', 'Tamara Vidal', 'Agustin Becker', 'Antonia Sierra'], ['Pistola', 'Escopeta', 'Cuchillo', 'Katana', 'Mancuerna', 'Silla'], ['Dipre', 'DCContainer', 'A7', 'Sala de estudios', 'CAI', 'Patio de ingenieria'], -1))",
+                        "output": "('Antonia Sierra', 'Silla', 'Patio de ingenieria')"
+                    }
+                ]
+            },
+            {
+                "id": 6,
+                "titulo": "6. Repartición de pistas entre sospechosos",
+                "objetivo": "Implementa `generar_pistas_deterministas(personajes, armas, habitaciones, secreto)`. Excluye de cada categoría el elemento que pertenece al crimen secreto y asigna pistas a todos los personajes que NO sean el culpable. La asignación debe ser circular y determinista en el orden original de las listas. Retorna tuplas `(personaje_receptor, pista_personaje, pista_arma, pista_habitacion)`.",
+                "casos_prueba": [
+                    {
+                        "input": "print(generar_pistas_deterministas(['Jaime Middleton', 'Josefa Buch', 'Alejandro Mora', 'Tamara Vidal', 'Agustin Becker', 'Antonia Sierra'], ['Pistola', 'Escopeta', 'Cuchillo', 'Katana', 'Mancuerna', 'Silla'], ['Dipre', 'DCContainer', 'A7', 'Sala de estudios', 'CAI', 'Patio de ingenieria'], ('Jaime Middleton', 'Pistola', 'Dipre')))",
+                        "output": "[('Josefa Buch', 'Josefa Buch', 'Escopeta', 'DCContainer'), ('Alejandro Mora', 'Alejandro Mora', 'Cuchillo', 'A7'), ('Tamara Vidal', 'Tamara Vidal', 'Katana', 'Sala de estudios'), ('Agustin Becker', 'Agustin Becker', 'Mancuerna', 'CAI'), ('Antonia Sierra', 'Antonia Sierra', 'Silla', 'Patio de ingenieria')]"
+                    },
+                    {
+                        "input": "print(generar_pistas_deterministas(['Jaime Middleton', 'Josefa Buch', 'Alejandro Mora', 'Tamara Vidal', 'Agustin Becker', 'Antonia Sierra'], ['Pistola', 'Escopeta', 'Cuchillo', 'Katana', 'Mancuerna', 'Silla'], ['Dipre', 'DCContainer', 'A7', 'Sala de estudios', 'CAI', 'Patio de ingenieria'], ('Antonia Sierra', 'Silla', 'Patio de ingenieria')))",
+                        "output": "[('Jaime Middleton', 'Jaime Middleton', 'Pistola', 'Dipre'), ('Josefa Buch', 'Josefa Buch', 'Escopeta', 'DCContainer'), ('Alejandro Mora', 'Alejandro Mora', 'Cuchillo', 'A7'), ('Tamara Vidal', 'Tamara Vidal', 'Katana', 'Sala de estudios'), ('Agustin Becker', 'Agustin Becker', 'Mancuerna', 'CAI')]"
+                    },
+                    {
+                        "input": "print(generar_pistas_deterministas(['A', 'B'], ['X', 'Y'], ['R', 'S'], ('A', 'X', 'R')))",
+                        "output": "[('B', 'B', 'Y', 'S')]"
+                    },
+                    {
+                        "input": "print(generar_pistas_deterministas(['A'], ['X', 'Y'], ['R', 'S'], ('A', 'X', 'R')))",
+                        "output": "[]"
+                    },
+                    {
+                        "input": "print(generar_pistas_deterministas(['A', 'B', 'C'], ['X'], ['R', 'S'], ('A', 'X', 'R')))",
+                        "output": "[]"
+                    },
+                    {
+                        "input": "print(generar_pistas_deterministas(['A', 'B', 'C'], ['X', 'Y'], ['R'], ('A', 'X', 'R')))",
+                        "output": "[]"
+                    },
+                    {
+                        "input": "print(generar_pistas_deterministas(['A', 'B', 'C'], ['X', 'Y'], ['R', 'S'], ('B', 'Y', 'S')))",
+                        "output": "[('A', 'A', 'X', 'R'), ('C', 'C', 'X', 'R')]"
+                    },
+                    {
+                        "input": "print(generar_pistas_deterministas(['A', 'B', 'C', 'D'], ['X', 'Y', 'Z'], ['R', 'S', 'T'], ('D', 'Z', 'T')))",
+                        "output": "[('A', 'A', 'X', 'R'), ('B', 'B', 'Y', 'S'), ('C', 'C', 'X', 'R')]"
+                    },
+                    {
+                        "input": "print(generar_pistas_deterministas([], [], [], ('A', 'X', 'R')))",
+                        "output": "[]"
+                    },
+                    {
+                        "input": "print(generar_pistas_deterministas(['Neo', 'Trin'], ['Laser', 'Daga'], ['Lab', 'Azotea'], ('Neo', 'Daga', 'Lab')))",
+                        "output": "[('Trin', 'Trin', 'Laser', 'Azotea')]"
+                    }
+                ]
+            },
+            {
+                "id": 7,
+                "titulo": "7. Dados orbitales y movimiento permitido",
+                "objetivo": "Implementa `opciones_por_dados(dados, habitaciones)`. Cada dado representa una habitación por posición 1-indexada dentro de la lista. Retorna las habitaciones disponibles sin duplicados, preservando el orden de aparición de los dados. Ignora dados fuera de rango o no enteros.",
+                "casos_prueba": [
+                    {
+                        "input": "print(opciones_por_dados((1, 5), ['Dipre', 'DCContainer', 'A7', 'Sala de estudios', 'CAI', 'Patio de ingenieria']))",
+                        "output": "['Dipre', 'CAI']"
+                    },
+                    {
+                        "input": "print(opciones_por_dados((3, 3), ['Dipre', 'DCContainer', 'A7', 'Sala de estudios', 'CAI', 'Patio de ingenieria']))",
+                        "output": "['A7']"
+                    },
+                    {
+                        "input": "print(opciones_por_dados((0, 7), ['Dipre', 'DCContainer', 'A7', 'Sala de estudios', 'CAI', 'Patio de ingenieria']))",
+                        "output": "[]"
+                    },
+                    {
+                        "input": "print(opciones_por_dados((-1, 2), ['Dipre', 'DCContainer', 'A7', 'Sala de estudios', 'CAI', 'Patio de ingenieria']))",
+                        "output": "['DCContainer']"
+                    },
+                    {
+                        "input": "print(opciones_por_dados((6, 1), ['Dipre', 'DCContainer', 'A7', 'Sala de estudios', 'CAI', 'Patio de ingenieria']))",
+                        "output": "['Patio de ingenieria', 'Dipre']"
+                    },
+                    {
+                        "input": "print(opciones_por_dados((2, 'x'), ['Dipre', 'DCContainer', 'A7', 'Sala de estudios', 'CAI', 'Patio de ingenieria']))",
+                        "output": "['DCContainer']"
+                    },
+                    {
+                        "input": "print(opciones_por_dados((), ['Dipre', 'DCContainer', 'A7', 'Sala de estudios', 'CAI', 'Patio de ingenieria']))",
+                        "output": "[]"
+                    },
+                    {
+                        "input": "print(opciones_por_dados((1, 2), []))",
+                        "output": "[]"
+                    },
+                    {
+                        "input": "print(opciones_por_dados((4, 5, 6), ['Dipre', 'DCContainer', 'A7', 'Sala de estudios', 'CAI', 'Patio de ingenieria']))",
+                        "output": "['Sala de estudios', 'CAI', 'Patio de ingenieria']"
+                    },
+                    {
+                        "input": "print(opciones_por_dados((5, 4, 5), ['Dipre', 'DCContainer', 'A7', 'Sala de estudios', 'CAI', 'Patio de ingenieria']))",
+                        "output": "['CAI', 'Sala de estudios']"
+                    }
+                ]
+            },
+            {
+                "id": 8,
+                "titulo": "8. Pasadizos secretos del campus profundo",
+                "objetivo": "Implementa `mover_por_pasaje(actual, mapa_pasajes)`. Si la habitación existe y tiene pasaje secreto, retorna el destino. Si existe pero no tiene pasaje (`-`, vacío o `None`), retorna `SIN_PASAJE`. Si la habitación no existe en el mapa, retorna `HABITACION_INVALIDA`.",
+                "casos_prueba": [
+                    {
+                        "input": "print(mover_por_pasaje('DCContainer', {'Dipre': '-', 'DCContainer': 'Patio de ingenieria', 'A7': '-', 'Sala de estudios': 'CAI', 'CAI': 'Sala de estudios', 'Patio de ingenieria': 'DCContainer'}))",
+                        "output": "Patio de ingenieria"
+                    },
+                    {
+                        "input": "print(mover_por_pasaje('Patio de ingenieria', {'Dipre': '-', 'DCContainer': 'Patio de ingenieria', 'A7': '-', 'Sala de estudios': 'CAI', 'CAI': 'Sala de estudios', 'Patio de ingenieria': 'DCContainer'}))",
+                        "output": "DCContainer"
+                    },
+                    {
+                        "input": "print(mover_por_pasaje('Dipre', {'Dipre': '-', 'DCContainer': 'Patio de ingenieria', 'A7': '-', 'Sala de estudios': 'CAI', 'CAI': 'Sala de estudios', 'Patio de ingenieria': 'DCContainer'}))",
+                        "output": "SIN_PASAJE"
+                    },
+                    {
+                        "input": "print(mover_por_pasaje('A7', {'Dipre': '-', 'DCContainer': 'Patio de ingenieria', 'A7': '-', 'Sala de estudios': 'CAI', 'CAI': 'Sala de estudios', 'Patio de ingenieria': 'DCContainer'}))",
+                        "output": "SIN_PASAJE"
+                    },
+                    {
+                        "input": "print(mover_por_pasaje('CAI', {'Dipre': '-', 'DCContainer': 'Patio de ingenieria', 'A7': '-', 'Sala de estudios': 'CAI', 'CAI': 'Sala de estudios', 'Patio de ingenieria': 'DCContainer'}))",
+                        "output": "Sala de estudios"
+                    },
+                    {
+                        "input": "print(mover_por_pasaje('Sala de estudios', {'Dipre': '-', 'DCContainer': 'Patio de ingenieria', 'A7': '-', 'Sala de estudios': 'CAI', 'CAI': 'Sala de estudios', 'Patio de ingenieria': 'DCContainer'}))",
+                        "output": "CAI"
+                    },
+                    {
+                        "input": "print(mover_por_pasaje('Laboratorio', {'Dipre': '-', 'DCContainer': 'Patio de ingenieria', 'A7': '-', 'Sala de estudios': 'CAI', 'CAI': 'Sala de estudios', 'Patio de ingenieria': 'DCContainer'}))",
+                        "output": "HABITACION_INVALIDA"
+                    },
+                    {
+                        "input": "print(mover_por_pasaje('X', {'X': ''}))",
+                        "output": "SIN_PASAJE"
+                    },
+                    {
+                        "input": "print(mover_por_pasaje('X', {'X': None}))",
+                        "output": "SIN_PASAJE"
+                    },
+                    {
+                        "input": "print(mover_por_pasaje('X', {'X': 'Y', 'Y': 'X'}))",
+                        "output": "Y"
+                    }
+                ]
+            },
+            {
+                "id": 9,
+                "titulo": "9. Matriz de afinidad interrogatoria",
+                "objetivo": "Implementa `max_respuestas_por_contexto(tipo_personaje, tipo_habitacion)`. Debes codificar la tabla de respuestas: Profesores responden 3/2/1 en oficina/sala/patio; Ayudantes 2/3/1; Estudiantes 1/2/3. Entradas desconocidas retornan 0.",
+                "casos_prueba": [
+                    {
+                        "input": "print(max_respuestas_por_contexto('Profesor', 'oficina'))",
+                        "output": "3"
+                    },
+                    {
+                        "input": "print(max_respuestas_por_contexto('Profesor', 'sala de clases'))",
+                        "output": "2"
+                    },
+                    {
+                        "input": "print(max_respuestas_por_contexto('Profesor', 'patio'))",
+                        "output": "1"
+                    },
+                    {
+                        "input": "print(max_respuestas_por_contexto('Ayudante', 'oficina'))",
+                        "output": "2"
+                    },
+                    {
+                        "input": "print(max_respuestas_por_contexto('Ayudante', 'sala de clases'))",
+                        "output": "3"
+                    },
+                    {
+                        "input": "print(max_respuestas_por_contexto('Ayudante', 'patio'))",
+                        "output": "1"
+                    },
+                    {
+                        "input": "print(max_respuestas_por_contexto('Estudiante', 'oficina'))",
+                        "output": "1"
+                    },
+                    {
+                        "input": "print(max_respuestas_por_contexto('Estudiante', 'sala de clases'))",
+                        "output": "2"
+                    },
+                    {
+                        "input": "print(max_respuestas_por_contexto('Estudiante', 'patio'))",
+                        "output": "3"
+                    },
+                    {
+                        "input": "print(max_respuestas_por_contexto('Alien', 'oficina'))",
+                        "output": "0"
+                    }
+                ]
+            },
+            {
+                "id": 10,
+                "titulo": "10. Interrogatorio con memoria anti-repetición",
+                "objetivo": "Implementa `responder_consulta(pistas, preguntas, ya_respondidas, limite)`. `pistas` contiene las pistas reales de un sospechoso con claves `sospechoso`, `arma`, `habitacion`. Cada pregunta es `(categoria, valor)`. El sospechoso solo confirma una pregunta si coincide con su pista, no fue respondida antes y aún quedan respuestas disponibles según `limite`; en cualquier otro caso responde `sin respuesta`. Retorna una lista de tuplas `(categoria, valor, respuesta)` en orden.",
+                "casos_prueba": [
+                    {
+                        "input": "print(responder_consulta({'sospechoso': 'Jaime', 'arma': 'Katana', 'habitacion': 'A7'}, [('sospechoso', 'Jaime'), ('arma', 'Katana')], [], 2))",
+                        "output": "[('sospechoso', 'Jaime', 'confirmado'), ('arma', 'Katana', 'confirmado')]"
+                    },
+                    {
+                        "input": "print(responder_consulta({'sospechoso': 'Jaime', 'arma': 'Katana', 'habitacion': 'A7'}, [('sospechoso', 'Josefa'), ('arma', 'Katana')], [], 2))",
+                        "output": "[('sospechoso', 'Josefa', 'sin respuesta'), ('arma', 'Katana', 'confirmado')]"
+                    },
+                    {
+                        "input": "print(responder_consulta({'sospechoso': 'Jaime', 'arma': 'Katana', 'habitacion': 'A7'}, [('sospechoso', 'Jaime'), ('arma', 'Katana'), ('habitacion', 'A7')], [], 1))",
+                        "output": "[('sospechoso', 'Jaime', 'confirmado'), ('arma', 'Katana', 'sin respuesta'), ('habitacion', 'A7', 'sin respuesta')]"
+                    },
+                    {
+                        "input": "print(responder_consulta({'sospechoso': 'Jaime', 'arma': 'Katana', 'habitacion': 'A7'}, [('arma', 'Katana')], [('arma', 'Katana')], 3))",
+                        "output": "[('arma', 'Katana', 'sin respuesta')]"
+                    },
+                    {
+                        "input": "print(responder_consulta({'sospechoso': 'A', 'arma': 'B', 'habitacion': 'C'}, [], [], 3))",
+                        "output": "[]"
+                    },
+                    {
+                        "input": "print(responder_consulta({'sospechoso': 'A', 'arma': 'B', 'habitacion': 'C'}, [('habitacion', 'C'), ('arma', 'X')], [], 2))",
+                        "output": "[('habitacion', 'C', 'confirmado'), ('arma', 'X', 'sin respuesta')]"
+                    },
+                    {
+                        "input": "print(responder_consulta({'sospechoso': 'A', 'arma': 'B', 'habitacion': 'C'}, [('sospechoso', 'A')], [], 0))",
+                        "output": "[('sospechoso', 'A', 'sin respuesta')]"
+                    },
+                    {
+                        "input": "print(responder_consulta({'sospechoso': 'A', 'arma': 'B', 'habitacion': 'C'}, [('arma', 'B'), ('arma', 'B')], [], 2))",
+                        "output": "[('arma', 'B', 'confirmado'), ('arma', 'B', 'sin respuesta')]"
+                    },
+                    {
+                        "input": "print(responder_consulta({}, [('arma', 'B')], [], 2))",
+                        "output": "[('arma', 'B', 'sin respuesta')]"
+                    },
+                    {
+                        "input": "print(responder_consulta({'sospechoso': 'A', 'arma': 'B', 'habitacion': 'C'}, [('sospechoso', 'A'), ('arma', 'B'), ('habitacion', 'C')], [('sospechoso', 'A')], 3))",
+                        "output": "[('sospechoso', 'A', 'sin respuesta'), ('arma', 'B', 'confirmado'), ('habitacion', 'C', 'confirmado')]"
+                    }
+                ]
+            },
+            {
+                "id": 11,
+                "titulo": "11. Bitácora de descartes del detective",
+                "objetivo": "Implementa `actualizar_descartes(descartes, respuestas)`. A partir de los descartes actuales y las respuestas de una consulta, agrega solo los valores cuya respuesta sea `confirmado`. Usa categorías `sospechoso`, `arma`, `habitacion` y retorna un diccionario con claves plurales `sospechosos`, `armas`, `habitaciones`, cada lista ordenada alfabéticamente y sin duplicados.",
+                "casos_prueba": [
+                    {
+                        "input": "print(actualizar_descartes({'sospechosos': [], 'armas': [], 'habitaciones': []}, [('sospechoso', 'Jaime', 'confirmado')]))",
+                        "output": "{'sospechosos': ['Jaime'], 'armas': [], 'habitaciones': []}"
+                    },
+                    {
+                        "input": "print(actualizar_descartes({'sospechosos': ['Jaime'], 'armas': [], 'habitaciones': []}, [('sospechoso', 'Jaime', 'confirmado'), ('arma', 'Katana', 'confirmado')]))",
+                        "output": "{'sospechosos': ['Jaime'], 'armas': ['Katana'], 'habitaciones': []}"
+                    },
+                    {
+                        "input": "print(actualizar_descartes({}, []))",
+                        "output": "{'sospechosos': [], 'armas': [], 'habitaciones': []}"
+                    },
+                    {
+                        "input": "print(actualizar_descartes({'armas': ['Silla']}, [('arma', 'Katana', 'sin respuesta')]))",
+                        "output": "{'sospechosos': [], 'armas': ['Silla'], 'habitaciones': []}"
+                    },
+                    {
+                        "input": "print(actualizar_descartes({}, [('habitacion', 'A7', 'confirmado'), ('arma', 'Pistola', 'confirmado')]))",
+                        "output": "{'sospechosos': [], 'armas': ['Pistola'], 'habitaciones': ['A7']}"
+                    },
+                    {
+                        "input": "print(actualizar_descartes({'sospechosos': ['B']}, [('sospechoso', 'A', 'confirmado')]))",
+                        "output": "{'sospechosos': ['A', 'B'], 'armas': [], 'habitaciones': []}"
+                    },
+                    {
+                        "input": "print(actualizar_descartes({'habitaciones': ['CAI']}, [('habitacion', 'CAI', 'confirmado'), ('habitacion', 'Dipre', 'confirmado')]))",
+                        "output": "{'sospechosos': [], 'armas': [], 'habitaciones': ['CAI', 'Dipre']}"
+                    },
+                    {
+                        "input": "print(actualizar_descartes({}, [('x', 'A', 'confirmado')]))",
+                        "output": "{'sospechosos': [], 'armas': [], 'habitaciones': []}"
+                    },
+                    {
+                        "input": "print(actualizar_descartes({'sospechosos': ['Z'], 'armas': ['Y'], 'habitaciones': ['X']}, [('sospechoso', 'A', 'confirmado'), ('arma', 'B', 'confirmado'), ('habitacion', 'C', 'confirmado')]))",
+                        "output": "{'sospechosos': ['A', 'Z'], 'armas': ['B', 'Y'], 'habitaciones': ['C', 'X']}"
+                    },
+                    {
+                        "input": "print(actualizar_descartes({}, [('arma', 'Escopeta', 'confirmado'), ('arma', 'Cuchillo', 'confirmado')]))",
+                        "output": "{'sospechosos': [], 'armas': ['Cuchillo', 'Escopeta'], 'habitaciones': []}"
+                    }
+                ]
+            },
+            {
+                "id": 12,
+                "titulo": "12. Filtro final de acusación",
+                "objetivo": "Implementa `filtrar_opciones_acusacion(universo, descartes)`. Recibe todos los sospechosos, armas y habitaciones posibles, junto con las listas descartadas. Debes retornar únicamente las opciones aún sospechosas, preservando el orden original de cada universo.",
+                "casos_prueba": [
+                    {
+                        "input": "print(filtrar_opciones_acusacion({'sospechosos': ['A', 'B'], 'armas': ['X', 'Y'], 'habitaciones': ['R', 'S']}, {'sospechosos': ['A'], 'armas': [], 'habitaciones': ['S']}))",
+                        "output": "{'sospechosos': ['B'], 'armas': ['X', 'Y'], 'habitaciones': ['R']}"
+                    },
+                    {
+                        "input": "print(filtrar_opciones_acusacion({'sospechosos': ['Jaime Middleton', 'Josefa Buch', 'Alejandro Mora', 'Tamara Vidal', 'Agustin Becker', 'Antonia Sierra'], 'armas': ['Pistola', 'Escopeta', 'Cuchillo', 'Katana', 'Mancuerna', 'Silla'], 'habitaciones': ['Dipre', 'DCContainer', 'A7', 'Sala de estudios', 'CAI', 'Patio de ingenieria']}, {'sospechosos': [], 'armas': [], 'habitaciones': []}))",
+                        "output": "{'sospechosos': ['Jaime Middleton', 'Josefa Buch', 'Alejandro Mora', 'Tamara Vidal', 'Agustin Becker', 'Antonia Sierra'], 'armas': ['Pistola', 'Escopeta', 'Cuchillo', 'Katana', 'Mancuerna', 'Silla'], 'habitaciones': ['Dipre', 'DCContainer', 'A7', 'Sala de estudios', 'CAI', 'Patio de ingenieria']}"
+                    },
+                    {
+                        "input": "print(filtrar_opciones_acusacion({'sospechosos': ['Jaime Middleton', 'Josefa Buch', 'Alejandro Mora', 'Tamara Vidal', 'Agustin Becker', 'Antonia Sierra'], 'armas': ['Pistola', 'Escopeta', 'Cuchillo', 'Katana', 'Mancuerna', 'Silla'], 'habitaciones': ['Dipre', 'DCContainer', 'A7', 'Sala de estudios', 'CAI', 'Patio de ingenieria']}, {'sospechosos': ['Jaime Middleton', 'Josefa Buch', 'Alejandro Mora', 'Tamara Vidal', 'Agustin Becker', 'Antonia Sierra'], 'armas': ['Pistola', 'Escopeta', 'Cuchillo', 'Katana', 'Mancuerna', 'Silla'], 'habitaciones': ['Dipre', 'DCContainer', 'A7', 'Sala de estudios', 'CAI', 'Patio de ingenieria']}))",
+                        "output": "{'sospechosos': [], 'armas': [], 'habitaciones': []}"
+                    },
+                    {
+                        "input": "print(filtrar_opciones_acusacion({'sospechosos': ['A'], 'armas': ['X'], 'habitaciones': ['R']}, {}))",
+                        "output": "{'sospechosos': ['A'], 'armas': ['X'], 'habitaciones': ['R']}"
+                    },
+                    {
+                        "input": "print(filtrar_opciones_acusacion({}, {}))",
+                        "output": "{'sospechosos': [], 'armas': [], 'habitaciones': []}"
+                    },
+                    {
+                        "input": "print(filtrar_opciones_acusacion({'sospechosos': ['A', 'B', 'C'], 'armas': ['X'], 'habitaciones': ['R']}, {'sospechosos': ['B']}))",
+                        "output": "{'sospechosos': ['A', 'C'], 'armas': ['X'], 'habitaciones': ['R']}"
+                    },
+                    {
+                        "input": "print(filtrar_opciones_acusacion({'sospechosos': ['A'], 'armas': ['X', 'Y', 'Z'], 'habitaciones': ['R']}, {'armas': ['Y', 'Q']}))",
+                        "output": "{'sospechosos': ['A'], 'armas': ['X', 'Z'], 'habitaciones': ['R']}"
+                    },
+                    {
+                        "input": "print(filtrar_opciones_acusacion({'sospechosos': ['A'], 'armas': ['X'], 'habitaciones': ['R', 'S', 'T']}, {'habitaciones': ['R', 'T']}))",
+                        "output": "{'sospechosos': ['A'], 'armas': ['X'], 'habitaciones': ['S']}"
+                    },
+                    {
+                        "input": "print(filtrar_opciones_acusacion({'sospechosos': ['A', 'A'], 'armas': ['X'], 'habitaciones': ['R']}, {'sospechosos': ['A']}))",
+                        "output": "{'sospechosos': [], 'armas': ['X'], 'habitaciones': ['R']}"
+                    },
+                    {
+                        "input": "print(filtrar_opciones_acusacion({'sospechosos': ['A', 'B'], 'armas': ['X', 'Y'], 'habitaciones': ['R', 'S']}, {'sospechosos': ['C'], 'armas': ['Z'], 'habitaciones': ['Q']}))",
+                        "output": "{'sospechosos': ['A', 'B'], 'armas': ['X', 'Y'], 'habitaciones': ['R', 'S']}"
+                    }
+                ]
+            },
+            {
+                "id": 13,
+                "titulo": "13. Veredicto de la acusación terminal",
+                "objetivo": "Implementa `resolver_acusacion(acusacion, secreto)`. La acusación debe contener `sospechoso`, `arma` y `habitacion`. Si falta alguno o tiene valor vacío, retorna `FALTAN_DATOS`. Si las tres categorías coinciden exactamente con el secreto, retorna `GANASTE`; en cualquier otro caso retorna `PERDISTE`.",
+                "casos_prueba": [
+                    {
+                        "input": "print(resolver_acusacion({'sospechoso': 'A', 'arma': 'X', 'habitacion': 'R'}, {'sospechoso': 'A', 'arma': 'X', 'habitacion': 'R'}))",
+                        "output": "GANASTE"
+                    },
+                    {
+                        "input": "print(resolver_acusacion({'sospechoso': 'B', 'arma': 'X', 'habitacion': 'R'}, {'sospechoso': 'A', 'arma': 'X', 'habitacion': 'R'}))",
+                        "output": "PERDISTE"
+                    },
+                    {
+                        "input": "print(resolver_acusacion({'sospechoso': 'A', 'arma': 'Y', 'habitacion': 'R'}, {'sospechoso': 'A', 'arma': 'X', 'habitacion': 'R'}))",
+                        "output": "PERDISTE"
+                    },
+                    {
+                        "input": "print(resolver_acusacion({'sospechoso': 'A', 'arma': 'X', 'habitacion': 'S'}, {'sospechoso': 'A', 'arma': 'X', 'habitacion': 'R'}))",
+                        "output": "PERDISTE"
+                    },
+                    {
+                        "input": "print(resolver_acusacion({'sospechoso': 'A', 'arma': 'X'}, {'sospechoso': 'A', 'arma': 'X', 'habitacion': 'R'}))",
+                        "output": "FALTAN_DATOS"
+                    },
+                    {
+                        "input": "print(resolver_acusacion({'sospechoso': '', 'arma': 'X', 'habitacion': 'R'}, {'sospechoso': 'A', 'arma': 'X', 'habitacion': 'R'}))",
+                        "output": "FALTAN_DATOS"
+                    },
+                    {
+                        "input": "print(resolver_acusacion({}, {'sospechoso': 'A', 'arma': 'X', 'habitacion': 'R'}))",
+                        "output": "FALTAN_DATOS"
+                    },
+                    {
+                        "input": "print(resolver_acusacion({'sospechoso': 'A', 'arma': 'X', 'habitacion': 'R'}, {}))",
+                        "output": "PERDISTE"
+                    },
+                    {
+                        "input": "print(resolver_acusacion({'sospechoso': 'Jaime Middleton', 'arma': 'Katana', 'habitacion': 'A7'}, {'sospechoso': 'Jaime Middleton', 'arma': 'Katana', 'habitacion': 'A7'}))",
+                        "output": "GANASTE"
+                    },
+                    {
+                        "input": "print(resolver_acusacion({'sospechoso': 'Jaime Middleton', 'arma': 'katana', 'habitacion': 'A7'}, {'sospechoso': 'Jaime Middleton', 'arma': 'Katana', 'habitacion': 'A7'}))",
+                        "output": "PERDISTE"
+                    }
+                ]
+            },
+            {
+                "id": 14,
+                "titulo": "14. Récord de eficiencia investigativa",
+                "objetivo": "Implementa `registrar_record(records, jugador, gano, rondas, consultas)`. `records` es un diccionario `{jugador: (rondas, consultas)}`. Solo las partidas ganadas actualizan récord. Para un jugador existente, conserva el mejor récord comparando primero menos rondas y luego menos consultas. Retorna el diccionario ordenado por nombre de jugador.",
+                "casos_prueba": [
+                    {
+                        "input": "print(registrar_record({}, 'Nico', True, 5, 12))",
+                        "output": "{'Nico': (5, 12)}"
+                    },
+                    {
+                        "input": "print(registrar_record({'Nico': (5, 12)}, 'Nico', True, 4, 20))",
+                        "output": "{'Nico': (4, 20)}"
+                    },
+                    {
+                        "input": "print(registrar_record({'Nico': (5, 12)}, 'Nico', True, 5, 10))",
+                        "output": "{'Nico': (5, 10)}"
+                    },
+                    {
+                        "input": "print(registrar_record({'Nico': (5, 12)}, 'Nico', True, 6, 1))",
+                        "output": "{'Nico': (5, 12)}"
+                    },
+                    {
+                        "input": "print(registrar_record({'Nico': (5, 12)}, 'Nico', False, 1, 1))",
+                        "output": "{'Nico': (5, 12)}"
+                    },
+                    {
+                        "input": "print(registrar_record({'Zoe': (3, 9)}, 'Ana', True, 4, 8))",
+                        "output": "{'Ana': (4, 8), 'Zoe': (3, 9)}"
+                    },
+                    {
+                        "input": "print(registrar_record({}, 'A', False, 2, 2))",
+                        "output": "{}"
+                    },
+                    {
+                        "input": "print(registrar_record({'B': (2, 2), 'A': (3, 3)}, 'C', True, 1, 9))",
+                        "output": "{'A': (3, 3), 'B': (2, 2), 'C': (1, 9)}"
+                    },
+                    {
+                        "input": "print(registrar_record({'Nico': (5, 12)}, 'Nico', True, 5, 12))",
+                        "output": "{'Nico': (5, 12)}"
+                    },
+                    {
+                        "input": "print(registrar_record({'Nico': (0, 0)}, 'Nico', True, -1, 5))",
+                        "output": "{'Nico': (-1, 5)}"
+                    }
+                ]
+            },
+            {
+                "id": 15,
+                "titulo": "15. Historial paginado de consultas",
+                "objetivo": "Implementa `paginar_historial(historial, pagina)`. El historial debe mostrarse en páginas de 3 turnos. La página 1 muestra los primeros tres elementos, la 2 los siguientes tres, etc. Si la página es menor que 1 o no contiene datos, retorna lista vacía.",
+                "casos_prueba": [
+                    {
+                        "input": "print(paginar_historial(['Turno 1', 'Turno 2', 'Turno 3', 'Turno 4', 'Turno 5', 'Turno 6', 'Turno 7', 'Turno 8'], 1))",
+                        "output": "['Turno 1', 'Turno 2', 'Turno 3']"
+                    },
+                    {
+                        "input": "print(paginar_historial(['Turno 1', 'Turno 2', 'Turno 3', 'Turno 4', 'Turno 5', 'Turno 6', 'Turno 7', 'Turno 8'], 2))",
+                        "output": "['Turno 4', 'Turno 5', 'Turno 6']"
+                    },
+                    {
+                        "input": "print(paginar_historial(['Turno 1', 'Turno 2', 'Turno 3', 'Turno 4', 'Turno 5', 'Turno 6', 'Turno 7', 'Turno 8'], 3))",
+                        "output": "['Turno 7', 'Turno 8']"
+                    },
+                    {
+                        "input": "print(paginar_historial(['Turno 1', 'Turno 2', 'Turno 3', 'Turno 4', 'Turno 5', 'Turno 6', 'Turno 7', 'Turno 8'], 4))",
+                        "output": "[]"
+                    },
+                    {
+                        "input": "print(paginar_historial([], 1))",
+                        "output": "[]"
+                    },
+                    {
+                        "input": "print(paginar_historial(['A'], 1))",
+                        "output": "['A']"
+                    },
+                    {
+                        "input": "print(paginar_historial(['A', 'B', 'C'], 1))",
+                        "output": "['A', 'B', 'C']"
+                    },
+                    {
+                        "input": "print(paginar_historial(['A', 'B', 'C'], 2))",
+                        "output": "[]"
+                    },
+                    {
+                        "input": "print(paginar_historial(['Turno 1', 'Turno 2', 'Turno 3', 'Turno 4', 'Turno 5', 'Turno 6', 'Turno 7', 'Turno 8'], 0))",
+                        "output": "[]"
+                    },
+                    {
+                        "input": "print(paginar_historial(['Turno 1', 'Turno 2', 'Turno 3', 'Turno 4', 'Turno 5', 'Turno 6', 'Turno 7', 'Turno 8'], -1))",
+                        "output": "[]"
+                    }
+                ]
+            },
+            {
+                "id": 16,
+                "titulo": "16. Serializador de partida human-readable",
+                "objetivo": "Implementa `serializar_partida(estado)`. Debes convertir un estado de partida a un texto CSV simple y legible que contenga jugador, habitación actual, rondas, descartes por categoría y secreto. Usa líneas exactas: encabezado `jugador,habitacion,rondas`, luego datos, luego `sospechosos`, `armas`, `habitaciones` con valores separados por `|`, y finalmente `secreto,sospechoso,arma,habitacion`.",
+                "casos_prueba": [
+                    {
+                        "input": "print(serializar_partida({'jugador': 'Nico', 'habitacion': 'A7', 'rondas': 3, 'descartes': {'sospechosos': ['A'], 'armas': ['X'], 'habitaciones': ['R']}, 'secreto': {'sospechoso': 'B', 'arma': 'Y', 'habitacion': 'S'}}))",
+                        "output": "jugador,habitacion,rondas\nNico,A7,3\nsospechosos,A\narmas,X\nhabitaciones,R\nsecreto,B,Y,S"
+                    },
+                    {
+                        "input": "print(serializar_partida({'jugador': 'Ana', 'habitacion': 'Dipre', 'rondas': 0, 'descartes': {}, 'secreto': {}}))",
+                        "output": "jugador,habitacion,rondas\nAna,Dipre,0\nsospechosos,\narmas,\nhabitaciones,\nsecreto,,,"
+                    },
+                    {
+                        "input": "print(serializar_partida({}))",
+                        "output": "jugador,habitacion,rondas\n,,0\nsospechosos,\narmas,\nhabitaciones,\nsecreto,,,"
+                    },
+                    {
+                        "input": "print(serializar_partida({'jugador': 'Z', 'habitacion': 'CAI', 'rondas': 10, 'descartes': {'sospechosos': ['A', 'B'], 'armas': [], 'habitaciones': ['R', 'S']}, 'secreto': {'sospechoso': 'C', 'arma': 'K', 'habitacion': 'T'}}))",
+                        "output": "jugador,habitacion,rondas\nZ,CAI,10\nsospechosos,A|B\narmas,\nhabitaciones,R|S\nsecreto,C,K,T"
+                    },
+                    {
+                        "input": "print(serializar_partida({'jugador': '007', 'habitacion': 'Lab', 'rondas': 1, 'descartes': {'armas': ['Pistola']}, 'secreto': {'arma': 'Katana'}}))",
+                        "output": "jugador,habitacion,rondas\n007,Lab,1\nsospechosos,\narmas,Pistola\nhabitaciones,\nsecreto,,Katana,"
+                    },
+                    {
+                        "input": "print(serializar_partida({'jugador': 'N', 'habitacion': 'H', 'rondas': -1, 'descartes': {'sospechosos': [], 'armas': [], 'habitaciones': []}, 'secreto': {'sospechoso': 'S', 'arma': 'A', 'habitacion': 'H'}}))",
+                        "output": "jugador,habitacion,rondas\nN,H,-1\nsospechosos,\narmas,\nhabitaciones,\nsecreto,S,A,H"
+                    },
+                    {
+                        "input": "print(serializar_partida({'jugador': 'N', 'habitacion': 'H', 'rondas': 2, 'descartes': {'sospechosos': ['Ñ']}, 'secreto': {'sospechoso': 'Ñ', 'arma': 'Á', 'habitacion': 'Ó'}}))",
+                        "output": "jugador,habitacion,rondas\nN,H,2\nsospechosos,Ñ\narmas,\nhabitaciones,\nsecreto,Ñ,Á,Ó"
+                    },
+                    {
+                        "input": "print(serializar_partida({'jugador': 'Player', 'habitacion': 'Sala de estudios', 'rondas': 5, 'descartes': {'habitaciones': ['Dipre']}, 'secreto': {}}))",
+                        "output": "jugador,habitacion,rondas\nPlayer,Sala de estudios,5\nsospechosos,\narmas,\nhabitaciones,Dipre\nsecreto,,,"
+                    },
+                    {
+                        "input": "print(serializar_partida({'jugador': 'A', 'habitacion': 'B', 'rondas': 999, 'descartes': {'sospechosos': ['S1', 'S2', 'S3'], 'armas': ['A1', 'A2'], 'habitaciones': ['H1']}, 'secreto': {'sospechoso': 'S4', 'arma': 'A3', 'habitacion': 'H2'}}))",
+                        "output": "jugador,habitacion,rondas\nA,B,999\nsospechosos,S1|S2|S3\narmas,A1|A2\nhabitaciones,H1\nsecreto,S4,A3,H2"
+                    },
+                    {
+                        "input": "print(serializar_partida({'jugador': '', 'habitacion': '', 'rondas': 0, 'descartes': {'sospechosos': ['A']}, 'secreto': {'sospechoso': 'A', 'arma': 'B', 'habitacion': 'C'}}))",
+                        "output": "jugador,habitacion,rondas\n,,0\nsospechosos,A\narmas,\nhabitaciones,\nsecreto,A,B,C"
+                    }
+                ]
+            },
+            {
+                "id": 17,
+                "titulo": "17. Cargador seguro de partidas guardadas",
+                "objetivo": "Implementa `cargar_resumen_partida(texto)`. Debes reconstruir un resumen de estado desde el formato generado por `serializar_partida`. Si el texto no respeta el encabezado, faltan líneas, las rondas no son enteras o la línea de secreto está corrupta, retorna `ERROR` en lugar de lanzar excepción.",
+                "casos_prueba": [
+                    {
+                        "input": "print(cargar_resumen_partida('jugador,habitacion,rondas\\nNico,A7,3\\nsospechosos,A\\narmas,X\\nhabitaciones,R\\nsecreto,B,Y,S'))",
+                        "output": "{'jugador': 'Nico', 'habitacion': 'A7', 'rondas': 3, 'descartes': {'sospechosos': ['A'], 'armas': ['X'], 'habitaciones': ['R']}, 'secreto': {'sospechoso': 'B', 'arma': 'Y', 'habitacion': 'S'}}"
+                    },
+                    {
+                        "input": "print(cargar_resumen_partida('jugador,habitacion,rondas\\nAna,Dipre,0\\nsospechosos,\\narmas,\\nhabitaciones,\\nsecreto,,,'))",
+                        "output": "{'jugador': 'Ana', 'habitacion': 'Dipre', 'rondas': 0, 'descartes': {'sospechosos': [], 'armas': [], 'habitaciones': []}, 'secreto': {'sospechoso': '', 'arma': '', 'habitacion': ''}}"
+                    },
+                    {
+                        "input": "print(cargar_resumen_partida(''))",
+                        "output": "ERROR"
+                    },
+                    {
+                        "input": "print(cargar_resumen_partida('bad\\nAna,Dipre,0'))",
+                        "output": "ERROR"
+                    },
+                    {
+                        "input": "print(cargar_resumen_partida('jugador,habitacion,rondas\\nAna,Dipre,x\\nsospechosos,\\narmas,\\nhabitaciones,\\nsecreto,,,'))",
+                        "output": "ERROR"
+                    },
+                    {
+                        "input": "print(cargar_resumen_partida('jugador,habitacion,rondas\\nAna,Dipre,1\\nsospechosos,A|B\\narmas,X\\nhabitaciones,R|S\\nsecreto,C,Y,T'))",
+                        "output": "{'jugador': 'Ana', 'habitacion': 'Dipre', 'rondas': 1, 'descartes': {'sospechosos': ['A', 'B'], 'armas': ['X'], 'habitaciones': ['R', 'S']}, 'secreto': {'sospechoso': 'C', 'arma': 'Y', 'habitacion': 'T'}}"
+                    },
+                    {
+                        "input": "print(cargar_resumen_partida('jugador,habitacion,rondas\\nAna,Dipre,1\\nsospechosos,A'))",
+                        "output": "ERROR"
+                    },
+                    {
+                        "input": "print(cargar_resumen_partida('jugador,habitacion,rondas\\nAna,Dipre,-2\\nsospechosos,\\narmas,\\nhabitaciones,\\nsecreto,S,A,H'))",
+                        "output": "{'jugador': 'Ana', 'habitacion': 'Dipre', 'rondas': -2, 'descartes': {'sospechosos': [], 'armas': [], 'habitaciones': []}, 'secreto': {'sospechoso': 'S', 'arma': 'A', 'habitacion': 'H'}}"
+                    },
+                    {
+                        "input": "print(cargar_resumen_partida('jugador,habitacion,rondas\\nA,B,2\\nsospechosos,Ñ\\narmas,Á\\nhabitaciones,Ó\\nsecreto,Ñ,Á,Ó'))",
+                        "output": "{'jugador': 'A', 'habitacion': 'B', 'rondas': 2, 'descartes': {'sospechosos': ['Ñ'], 'armas': ['Á'], 'habitaciones': ['Ó']}, 'secreto': {'sospechoso': 'Ñ', 'arma': 'Á', 'habitacion': 'Ó'}}"
+                    },
+                    {
+                        "input": "print(cargar_resumen_partida('jugador,habitacion,rondas\\nA,B,2\\nsospechosos,Ñ\\narmas,Á\\nhabitaciones,Ó\\nsecreto,solo,dos'))",
+                        "output": "ERROR"
+                    }
+                ]
+            },
+            {
+                "id": 18,
+                "titulo": "18. Auditor de arquitectura OOP avanzada",
+                "objetivo": "Implementa `validar_requisitos_oop(diseno)`. Para adaptar la revisión conceptual de la tarea a BeyondQuest, recibirás un diccionario con banderas booleanas sobre el diseño: `estructura_basica`, `estructura_compuesta`, `herencia`, `multiherencia`, `clase_abstracta`, `polimorfismo` y `decorador`. Retorna `[\"OK\"]` si todo está presente; de lo contrario retorna la lista de requisitos faltantes en ese orden.",
+                "casos_prueba": [
+                    {
+                        "input": "print(validar_requisitos_oop({'estructura_basica': True, 'estructura_compuesta': True, 'herencia': True, 'multiherencia': True, 'clase_abstracta': True, 'polimorfismo': True, 'decorador': True}))",
+                        "output": "['OK']"
+                    },
+                    {
+                        "input": "print(validar_requisitos_oop({}))",
+                        "output": "['estructura_basica', 'estructura_compuesta', 'herencia', 'multiherencia', 'clase_abstracta', 'polimorfismo', 'decorador']"
+                    },
+                    {
+                        "input": "print(validar_requisitos_oop({'herencia': True}))",
+                        "output": "['estructura_basica', 'estructura_compuesta', 'multiherencia', 'clase_abstracta', 'polimorfismo', 'decorador']"
+                    },
+                    {
+                        "input": "print(validar_requisitos_oop({'estructura_basica': True, 'estructura_compuesta': True}))",
+                        "output": "['herencia', 'multiherencia', 'clase_abstracta', 'polimorfismo', 'decorador']"
+                    },
+                    {
+                        "input": "print(validar_requisitos_oop({'estructura_basica': True, 'estructura_compuesta': True, 'herencia': True, 'multiherencia': False, 'clase_abstracta': True, 'polimorfismo': True, 'decorador': True}))",
+                        "output": "['multiherencia']"
+                    },
+                    {
+                        "input": "print(validar_requisitos_oop({'estructura_basica': 1, 'estructura_compuesta': 1, 'herencia': 1, 'multiherencia': 1, 'clase_abstracta': 1, 'polimorfismo': 1, 'decorador': 1}))",
+                        "output": "['OK']"
+                    },
+                    {
+                        "input": "print(validar_requisitos_oop({'estructura_basica': True, 'estructura_compuesta': True, 'herencia': True, 'multiherencia': True, 'clase_abstracta': True, 'polimorfismo': False, 'decorador': False}))",
+                        "output": "['polimorfismo', 'decorador']"
+                    },
+                    {
+                        "input": "print(validar_requisitos_oop({'estructura_basica': False, 'estructura_compuesta': True, 'herencia': False, 'multiherencia': True, 'clase_abstracta': False, 'polimorfismo': True, 'decorador': False}))",
+                        "output": "['estructura_basica', 'herencia', 'clase_abstracta', 'decorador']"
+                    },
+                    {
+                        "input": "print(validar_requisitos_oop({'decorador': True, 'polimorfismo': True, 'clase_abstracta': True, 'multiherencia': True, 'herencia': True, 'estructura_compuesta': True, 'estructura_basica': True, 'extra': False}))",
+                        "output": "['OK']"
+                    },
+                    {
+                        "input": "print(validar_requisitos_oop({'estructura_basica': True, 'estructura_compuesta': True, 'herencia': True, 'multiherencia': True, 'clase_abstracta': True, 'polimorfismo': True}))",
+                        "output": "['decorador']"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": 13,
+        "titulo": "Tarea 2: DCCornucopia - Gestión de Supervivencia y Datos",
+        "tipo": "Tareas",
+        "contenido": "### Bienvenida a DCCornucopia\n\nEl Departamento de Ciencia de la Computación (DCC) está en plena remodelación y los juguetes que quedaron en las oficinas han cobrado vida. Tu misión es utilizar **Programación Funcional**, **Estructuras Ligadas** y **Generadores** para ayudarlos a sobrevivir procesando los datos de sus hábitats y recursos.\n\nEsta misión se enfoca en el **Backend** y el procesamiento de datos a gran escala de forma eficiente.\n\n#### Objetivos\n1.  **Estructuras de Datos**: Implementar una lista ligada personalizada (`NodoLigado`) para el almacenamiento dinámico.\n2.  **Manejo de Archivos**: Cargar archivos CSV masivos utilizando generadores para optimizar el uso de memoria.\n3.  **Consultas Funcionales**: Implementar lógica compleja de filtrado, mapeo y reducción sobre los datos de los juguetes.\n4.  **Simulación**: Modelar el paso del tiempo y la producción de recursos en un sistema reactivo.",
+        "curso_id": 1,
+        "preguntas": [
+            {
+                "id": 1,
+                "titulo": "1. Estructura de Datos Personalizada: NodoLigado",
+                "objetivo": "Implementa la clase `NodoLigado` heredando de `NodoLigadoAbstracto`. Debe permitir el almacenamiento de datos en una cadena de nodos. Implementa: `insertar(other)` (mantiene el orden ascendente por `id`), `remover(id)` (elimina el nodo y reconecta la lista) y `buscar(id)` (retorna el nodo solicitado o `None`).",
+                "casos_prueba": [
+                    {
+                        "input": "n1 = NodoLigado(id=10); n2 = NodoLigado(id=5); n3 = NodoLigado(id=15); head = n1.insertar(n2); head = head.insertar(n3); print(f'{head.id}->{head.siguiente.id}->{head.siguiente.siguiente.id}')",
+                        "output": "5->10->15"
+                    },
+                    {
+                        "input": "n1 = NodoLigado(id=1); n2 = NodoLigado(id=2); n1.siguiente = n2; print(n1.buscar(2).id if n1.buscar(2) else 'None')",
+                        "output": "2"
+                    },
+                    {
+                        "input": "n1 = NodoLigado(id=1); n2 = NodoLigado(id=2); n1.siguiente = n2; head = n1.remover(1); print(head.id)",
+                        "output": "2"
+                    }
+                ]
+            },
+            {
+                "id": 2,
+                "titulo": "2. Ingesta de Datos con Generadores",
+                "objetivo": "Implementa las funciones `cargar_juguete(path)`, `cargar_periodo_dia(path)` y el resto de funciones de carga. Debes leer los archivos CSV correspondientes (sin usar la librería `csv` ni `pandas`) y ceder (`yield`) instancias de las `namedtuples` definidas en `utils.py`. Asegúrate de manejar los separadores correctamente (',' o ';').",
+                "casos_prueba": [
+                    {
+                        "input": "import types; gen = cargar_juguete('data/S/juguetes.csv'); print(isinstance(gen, types.GeneratorType))",
+                        "output": "True"
+                    },
+                    {
+                        "input": "gen = cargar_juguete('data/S/juguetes.csv'); j = next(gen); print(f'{j.id_juguete}, {j.nombre}, {j.afinidades}, {j.sprite}')",
+                        "output": "1, Bulbasaur, (2,), 001"
+                    },
+                    {
+                        "input": "gen = cargar_periodo_dia('data/S/periodo_dia.csv'); p = next(gen); print(f'{p.id_periodo}, {p.nombre}, {p.duración}')",
+                        "output": "1, Madrugada, 00:30"
+                    }
+                ]
+            },
+            {
+                "id": 3,
+                "titulo": "3. Cronología y Derivación de Recursos",
+                "objetivo": "Implementa `ahora_es(generador_periodo_dia, minutos)` para determinar el estado temporal del DCC (día, hora actual y límites del periodo vigente). También implementa `recursos_a_partir_de_recurso(generador_recurso_recurso, id_recurso)` para obtener un generador con los IDs de los recursos que se pueden fabricar directamente a partir de uno base.",
+                "casos_prueba": [
+                    {
+                        "input": "from utils import PeriodoDia; PERIODOS = [PeriodoDia(1, 'Madrugada', '00:30'), PeriodoDia(2, 'Amanecer', '01:00')]; gen = (p for p in PERIODOS); print(ahora_es(gen, 315))",
+                        "output": "(3, '00:45', 'Amanecer', '00:30', '01:30')"
+                    },
+                    {
+                        "input": "from utils import RecursoRecurso; gen = (RecursoRecurso(1, 2), RecursoRecurso(1, 3), RecursoRecurso(2, 4)); print(list(recursos_a_partir_de_recurso(gen, 1)))",
+                        "output": "[2, 3]"
+                    }
+                ]
+            },
+            {
+                "id": 4,
+                "titulo": "4. Análisis de Productividad y Afinidades",
+                "objetivo": "Implementa `juguetes_producen(generador_juguete_recurso, id_recurso)` para listar los IDs de juguetes que generan un recurso específico. Implementa `juguetes_productivos(generador_juguete_recurso, minimo)` para filtrar aquellos con una probabilidad de éxito mayor o igual al umbral dado.",
+                "casos_prueba": [
+                    {
+                        "input": "from utils import JugueteRecurso; gen = (JugueteRecurso(1, 10, 0.5), JugueteRecurso(2, 10, 0.8)); print(list(juguetes_producen(gen, 10)))",
+                        "output": "[1, 2]"
+                    },
+                    {
+                        "input": "from utils import JugueteRecurso; gen = (JugueteRecurso(1, 10, 0.5), JugueteRecurso(2, 10, 0.8)); print(list(juguetes_productivos(gen, 0.7)))",
+                        "output": "[2]"
+                    }
+                ]
+            },
+            {
+                "id": 5,
+                "titulo": "5. Hábitats de Interés Geográfico",
+                "objetivo": "Implementa `habitats_de_interes(generador_juguete, generador_juguete_habitat)`. Debe retornar un generador con los nombres de los hábitats únicos que contienen al menos un juguete cuya ruta de sprite termina en el dígito '0'.",
+                "casos_prueba": [
+                    {
+                        "input": "from utils import Juguete, JugueteHabitat; g_j = (Juguete(1, 'J1', (1,), '010'), Juguete(2, 'J2', (1,), '021')); g_jh = (JugueteHabitat(1, 10), JugueteHabitat(2, 10)); # Habitat 10 es 'Bosque'; print(list(habitats_de_interes(g_j, g_jh)))",
+                        "output": "['Bosque']"
+                    }
+                ]
+            },
+            {
+                "id": 6,
+                "titulo": "6. Cadena de Creación y Dependencias",
+                "objetivo": "Implementa `cadena_creacion(generador_juguete_recurso, generador_recurso_recurso, id_recurso)`. Retorna un diccionario que visualiza la jerarquía de producción: `{id_recurso: [[id_juguetes], {id_ingrediente: [...]}]}`. Debe ser una estructura recursiva que baje hasta los recursos base (sin ingredientes).",
+                "casos_prueba": [
+                    {
+                        "input": "from utils import JugueteRecurso, RecursoRecurso; g_jr = (JugueteRecurso(101, 1, 1.0), JugueteRecurso(102, 2, 1.0)); g_rr = (RecursoRecurso(2, 1),); print(cadena_creacion(g_jr, g_rr, 2))",
+                        "output": "{2: [[102], {1: [[101], {}]}]}"
+                    }
+                ]
+            },
+            {
+                "id": 7,
+                "titulo": "7. Apariciones Horarias y Autosuficiencia",
+                "objetivo": "Implementa `juguetes_a_aparecer` para filtrar juguetes por hábitat y momento del día, y `juguetes_autosuficientes` para detectar juguetes que pueden completar su ciclo de vida solo con objetos base (aquellos que no requieren recursos previos o cuyos recursos se crean de objetos).",
+                "casos_prueba": [
+                    {
+                        "input": "print(list(j.nombre for j in juguetes_autosuficientes(gen_j, gen_jo, gen_or, gen_jr, gen_rr)))",
+                        "output": "['Pikachu', 'Bulbasaur']"
+                    }
+                ]
+            },
+            {
+                "id": 8,
+                "titulo": "8. Viabilidad de Expansión (Hábitats Creables)",
+                "objetivo": "Implementa `habitat_eventualmente_creables(...)`. Esta consulta determina qué hábitats podrían construirse en el futuro basándose en los objetos que ya existen y la capacidad de los juguetes en el refugio para producir los recursos necesarios faltantes.",
+                "casos_prueba": [
+                    {
+                        "input": "print(list(habitat_eventualmente_creables(gen_j, gen_jr, gen_rr, gen_or, gen_ho)))",
+                        "output": "['Laboratorio DCC']"
+                    }
+                ]
+            },
+            {
+                "id": 9,
+                "titulo": "9. Simulación de Producción Activa",
+                "objetivo": "Implementa `avanzar_produccion` y `crear_recursos`. Estas funciones gestionan el estado de los juguetes productores (nodos) y utilizan generadores como corrutinas (`yield` / `.send()`) para procesar la entrada de objetos y transformarlos en recursos según sus probabilidades de éxito.",
+                "casos_prueba": [
+                    {
+                        "input": "cr = crear_recursos(gen_jr, gen_jo); next(cr); # Preparar; r = cr.send((obj1, obj2)); print(type(r).__name__)",
+                        "output": "Recurso"
+                    }
+                ]
+            },
+            {
+                "id": 10,
+                "titulo": "10. El Motor de Simulación DCCornucopia",
+                "objetivo": "Implementa `simular(...)` para coordinar el avance del tiempo, las apariciones de juguetes y la producción de recursos. Debe retornar un generador que ceda eventos clave (`tuple`) para que el frontend pueda visualizarlos cronológicamente.",
+                "casos_prueba": [
+                    {
+                        "input": "s = simular(gen_j, gen_jh, gen_ho, gen_or, gen_rr, gen_jr, gen_jo, gen_pd); print(next(s))",
+                        "output": "('INICIO_SIMULACION', 0)"
+                    }
+                ]
+            }
+        ]
     }
 ]
