@@ -6168,5 +6168,380 @@
                 ]
             }
         ]
+    },
+    {
+        "titulo": "Tarea 0: DCColores",
+        "tipo": "Tareas",
+        "contenido": "### Resumen teórico\nDCColores modela un tablero rectangular donde cada celda puede estar en estado `1`, `-1` o `0`. Los valores `1` y `-1` representan celdas modificables por el láser terraformador, mientras que `0` representa una celda fija. Un cambio aplicado en una coordenada invierte el signo de la celda seleccionada y de sus vecinas horizontales, verticales y diagonales, siempre respetando los bordes del tablero.\n\nLa solución se organiza mediante las clases `Tablero` y `DCColores`. `Tablero` debe inicializar estados, aplicar cambios sin mutar el estado inicial, validar soluciones, buscar soluciones dentro de un límite de movimientos adicionales y eliminar cambios redundantes. `DCColores` debe cargar tableros desde archivos `.brd`, mantener el tablero actual y guardar soluciones en archivos `.chg` siguiendo el formato oficial.\n\nReglas de oro: usa copias profundas para proteger `self.inicio`, nunca modifiques celdas `0`, valida límites antes de acceder a vecinos, representa archivos con `#` para `1`, `O` para `-1` y `_` para `0`, y optimiza soluciones recordando que dos aplicaciones de la misma coordenada se cancelan entre sí.",
+        "preguntas": [
+            {
+                "titulo": "1. Núcleo de Terreno Marciano",
+                "objetivo": "Implementa la clase `Tablero` y su constructor `__init__(self, inicio, meta)`. El núcleo debe almacenar exactamente los estados de inicio y meta recibidos como listas de listas de enteros, sin transformar sus dimensiones ni alterar sus valores. Esta adaptación evalúa el modelamiento base exigido por DCColores antes de activar el láser terraformador.",
+                "casos_prueba": [
+                    {
+                        "input": "from tablero import Tablero\ninicio=[[0, 1, 0], [1, 0, 1], [0, 1, 0]]\nmeta=[[0, 1, 0], [-1, 0, -1], [0, 1, 0]]\nt=Tablero(inicio, meta)\nprint((t.inicio, t.meta))",
+                        "output": "([[0, 1, 0], [1, 0, 1], [0, 1, 0]], [[0, 1, 0], [-1, 0, -1], [0, 1, 0]])"
+                    },
+                    {
+                        "input": "from tablero import Tablero\ninicio=[[0, 1, 0], [1, 0, 1], [0, 1, 0], [1, 1, 1], [0, 0, 0], [1, 0, 1], [0, 1, 0], [1, 1, 0], [0, 0, 1], [1, 1, 1]]\nmeta=[[0, 1, 0], [-1, 0, -1], [0, 1, 0], [-1, -1, -1], [0, 0, 0], [-1, 0, -1], [0, 1, 0], [-1, -1, 0], [0, 0, -1], [-1, -1, -1]]\nt=Tablero(inicio, meta)\nprint((t.inicio, t.meta))",
+                        "output": "([[0, 1, 0], [1, 0, 1], [0, 1, 0], [1, 1, 1], [0, 0, 0], [1, 0, 1], [0, 1, 0], [1, 1, 0], [0, 0, 1], [1, 1, 1]], [[0, 1, 0], [-1, 0, -1], [0, 1, 0], [-1, -1, -1], [0, 0, 0], [-1, 0, -1], [0, 1, 0], [-1, -1, 0], [0, 0, -1], [-1, -1, -1]])"
+                    },
+                    {
+                        "input": "from tablero import Tablero\ninicio=[[1, 0]]\nmeta=[[-1, 0]]\nt=Tablero(inicio, meta)\nprint((t.inicio, t.meta))",
+                        "output": "([[1, 0]], [[-1, 0]])"
+                    },
+                    {
+                        "input": "from tablero import Tablero\ninicio=[[1, 0, 1, 0, 1], [0, 1, 0, 1, 0]]\nmeta=[[-1, 0, -1, 0, -1], [0, -1, 0, -1, 0]]\nt=Tablero(inicio, meta)\nprint((t.inicio, t.meta))",
+                        "output": "([[1, 0, 1, 0, 1], [0, 1, 0, 1, 0]], [[-1, 0, -1, 0, -1], [0, -1, 0, -1, 0]])"
+                    },
+                    {
+                        "input": "from tablero import Tablero\ninicio=[[1, -1, 1, -1], [-1, 1, -1, 1], [1, -1, 1, -1], [-1, 1, -1, 1]]\nmeta=[[-1, 1, -1, 1], [1, -1, 1, -1], [-1, 1, -1, 1], [1, -1, 1, -1]]\nt=Tablero(inicio, meta)\nprint((t.inicio, t.meta))",
+                        "output": "([[1, -1, 1, -1], [-1, 1, -1, 1], [1, -1, 1, -1], [-1, 1, -1, 1]], [[-1, 1, -1, 1], [1, -1, 1, -1], [-1, 1, -1, 1], [1, -1, 1, -1]])"
+                    },
+                    {
+                        "input": "from tablero import Tablero\ninicio=[[0]]\nmeta=[[0]]\nt=Tablero(inicio, meta)\nprint((t.inicio, t.meta))",
+                        "output": "([[0]], [[0]])"
+                    },
+                    {
+                        "input": "from tablero import Tablero\ninicio=[[1]]\nmeta=[[-1]]\nt=Tablero(inicio, meta)\nprint((t.inicio, t.meta))",
+                        "output": "([[1]], [[-1]])"
+                    },
+                    {
+                        "input": "from tablero import Tablero\ninicio=[[1, -1, 0, 1]]\nmeta=[[-1, 1, 0, -1]]\nt=Tablero(inicio, meta)\nprint((t.inicio, t.meta))",
+                        "output": "([[1, -1, 0, 1]], [[-1, 1, 0, -1]])"
+                    },
+                    {
+                        "input": "from tablero import Tablero\ninicio=[[1, 1], [1, 1]]\nmeta=[[-1, -1], [-1, -1]]\nt=Tablero(inicio, meta)\nprint((t.inicio, t.meta))",
+                        "output": "([[1, 1], [1, 1]], [[-1, -1], [-1, -1]])"
+                    },
+                    {
+                        "input": "from tablero import Tablero\ninicio=[[1, 0, -1], [0, 0, 0], [-1, 0, 1]]\nmeta=[[-1, 0, 1], [0, 0, 0], [1, 0, -1]]\nt=Tablero(inicio, meta)\nprint((t.inicio, t.meta))",
+                        "output": "([[1, 0, -1], [0, 0, 0], [-1, 0, 1]], [[-1, 0, 1], [0, 0, 0], [1, 0, -1]])"
+                    }
+                ]
+            },
+            {
+                "titulo": "2. Pulso Terraformador de Vecindad",
+                "objetivo": "Implementa `Tablero.cambiar_color(tablero_actual, x, y)`. El láser debe invertir el signo de la celda indicada y de todas sus vecinas horizontales, verticales y diagonales dentro del tablero. Las celdas con valor `0` son roca fija marciana y nunca cambian. El método debe retornar el tablero actualizado sin depender de dimensiones cuadradas.",
+                "casos_prueba": [
+                    {
+                        "input": "from tablero import Tablero\ninicio=[[-1, 1, -1, 0], [1, -1, 1, -1], [0, 1, -1, 1]]\nmeta=[[-1, 1, -1, 0], [1, -1, 1, -1], [0, 1, -1, 1]]\nt=Tablero(inicio, meta)\nprint(t.cambiar_color([fila[:] for fila in inicio], 1, 1))",
+                        "output": "[[1, -1, 1, 0], [-1, 1, -1, -1], [0, -1, 1, 1]]"
+                    },
+                    {
+                        "input": "from tablero import Tablero\ninicio=[[1, 0, -1], [-1, 1, 1], [1, -1, -1], [0, 1, -1], [-1, 1, -1], [0, 1, -1], [1, -1, -1], [0, 1, 0], [0, -1, -1], [0, -1, -1]]\nmeta=[[0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]]\nt=Tablero(inicio, meta)\nprint(t.cambiar_color([fila[:] for fila in inicio], 4, 1))",
+                        "output": "[[1, 0, -1], [-1, 1, 1], [1, -1, -1], [0, -1, 1], [1, -1, 1], [0, -1, 1], [1, -1, -1], [0, 1, 0], [0, -1, -1], [0, -1, -1]]"
+                    },
+                    {
+                        "input": "from tablero import Tablero\ninicio=[[1, -1], [1, 1]]\nmeta=[[0, 0], [0, 0]]\nt=Tablero(inicio, meta)\nprint(t.cambiar_color([fila[:] for fila in inicio], 0, 0))",
+                        "output": "[[-1, 1], [-1, -1]]"
+                    },
+                    {
+                        "input": "from tablero import Tablero\ninicio=[[0, 1, 0], [1, -1, 1], [0, 1, 0]]\nmeta=[[0, 0, 0], [0, 0, 0], [0, 0, 0]]\nt=Tablero(inicio, meta)\nprint(t.cambiar_color([fila[:] for fila in inicio], 1, 1))",
+                        "output": "[[0, -1, 0], [-1, 1, -1], [0, -1, 0]]"
+                    },
+                    {
+                        "input": "from tablero import Tablero\ninicio=[[1, 1], [-1, -1], [1, 1]]\nmeta=[[0, 0], [0, 0], [0, 0]]\nt=Tablero(inicio, meta)\nprint(t.cambiar_color([fila[:] for fila in inicio], 1, 0))",
+                        "output": "[[-1, -1], [1, 1], [-1, -1]]"
+                    },
+                    {
+                        "input": "from tablero import Tablero\ninicio=[[0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0]]\nmeta=[[0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0]]\nt=Tablero(inicio, meta)\nprint(t.cambiar_color([fila[:] for fila in inicio], 1, 1))",
+                        "output": "[[0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0]]"
+                    },
+                    {
+                        "input": "from tablero import Tablero\ninicio=[[1, 1, 1, 1, 1], [1, 1, 1, 1, 1], [1, 1, 1, 1, 1], [1, 1, 1, 1, 1], [1, 1, 1, 1, 1]]\nmeta=[[0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0]]\nt=Tablero(inicio, meta)\nprint(t.cambiar_color([fila[:] for fila in inicio], 2, 2))",
+                        "output": "[[1, 1, 1, 1, 1], [1, -1, -1, -1, 1], [1, -1, -1, -1, 1], [1, -1, -1, -1, 1], [1, 1, 1, 1, 1]]"
+                    },
+                    {
+                        "input": "from tablero import Tablero\ninicio=[[1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1]]\nmeta=[[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]]\nt=Tablero(inicio, meta)\nprint(t.cambiar_color([fila[:] for fila in inicio], 3, 3))",
+                        "output": "[[1, 1, 1, 1], [1, 1, 1, 1], [1, 1, -1, -1], [1, 1, -1, -1]]"
+                    },
+                    {
+                        "input": "from tablero import Tablero\ninicio=[[-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1], [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1], [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1], [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1], [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1], [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1], [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1], [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1], [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1], [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1], [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1], [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1], [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1]]\nmeta=[[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]]\nt=Tablero(inicio, meta)\nprint(t.cambiar_color([fila[:] for fila in inicio], 0, 5))",
+                        "output": "[[-1, -1, -1, -1, 1, 1, 1, -1, -1, -1, -1], [-1, -1, -1, -1, 1, 1, 1, -1, -1, -1, -1], [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1], [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1], [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1], [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1], [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1], [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1], [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1], [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1], [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1], [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1], [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1]]"
+                    },
+                    {
+                        "input": "from tablero import Tablero\ninicio=[[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0]]\nmeta=[[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]]\nt=Tablero(inicio, meta)\nprint(t.cambiar_color([fila[:] for fila in inicio], 7, 0))",
+                        "output": "[[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0], [-1, -1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0], [-1, -1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0], [-1, -1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0]]"
+                    }
+                ]
+            },
+            {
+                "titulo": "3. Secuencia de Disparos del Rover",
+                "objetivo": "Implementa `Tablero.aplicar_cambios(cambios)`. A partir del estado inicial del tablero, aplica en orden cada coordenada del listado usando la misma regla de vecindad de DCColores. Debes retornar el estado final y proteger `self.inicio` contra modificaciones accidentales mediante copia profunda o una estrategia equivalente.",
+                "casos_prueba": [
+                    {
+                        "input": "from tablero import Tablero\ninicio=[[0, 1, 0], [1, 0, 1], [0, 1, 0]]\nmeta=[[0, 1, 0], [-1, 0, -1], [0, 1, 0]]\nt=Tablero(inicio, meta)\nres=t.aplicar_cambios([(1, 0)])\nprint((res, t.inicio == inicio))",
+                        "output": "([[0, -1, 0], [-1, 0, 1], [0, -1, 0]], True)"
+                    },
+                    {
+                        "input": "from tablero import Tablero\ninicio=[[1, 1, 1, 1], [1, -1, -1, 1], [1, -1, -1, 1], [1, 1, 1, 1]]\nmeta=[[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]]\nt=Tablero(inicio, meta)\nres=t.aplicar_cambios([(1, 1), (2, 2)])\nprint((res, t.inicio == inicio))",
+                        "output": "([[-1, -1, -1, 1], [-1, -1, -1, -1], [-1, -1, -1, -1], [1, -1, -1, -1]], True)"
+                    },
+                    {
+                        "input": "from tablero import Tablero\ninicio=[[0, 1, 1, 1, 0], [1, 0, -1, 0, 1], [0, 1, 1, 1, 0]]\nmeta=[[0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0]]\nt=Tablero(inicio, meta)\nres=t.aplicar_cambios([(0, 1), (1, 4), (2, 2), (2, 2)])\nprint((res, t.inicio == inicio))",
+                        "output": "([[0, -1, -1, -1, 0], [-1, 0, 1, 0, -1], [0, 1, 1, -1, 0]], True)"
+                    },
+                    {
+                        "input": "from tablero import Tablero\ninicio=[[1, -1, 1, -1, 1, -1]]\nmeta=[[0, 0, 0, 0, 0, 0]]\nt=Tablero(inicio, meta)\nres=t.aplicar_cambios([(0, 2), (0, 3)])\nprint((res, t.inicio == inicio))",
+                        "output": "([[1, 1, 1, -1, -1, -1]], True)"
+                    },
+                    {
+                        "input": "from tablero import Tablero\ninicio=[[1, 1], [-1, -1], [1, 1], [-1, -1], [1, 1]]\nmeta=[[0, 0], [0, 0], [0, 0], [0, 0], [0, 0]]\nt=Tablero(inicio, meta)\nres=t.aplicar_cambios([(0, 0), (4, 1), (2, 0), (2, 0)])\nprint((res, t.inicio == inicio))",
+                        "output": "([[-1, -1], [1, 1], [1, 1], [1, 1], [-1, -1]], True)"
+                    },
+                    {
+                        "input": "from tablero import Tablero\ninicio=[[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]]\nmeta=[[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]]\nt=Tablero(inicio, meta)\nres=t.aplicar_cambios([(5, 5)])\nprint((res, t.inicio == inicio))",
+                        "output": "([[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, -1, -1, -1, 1, 1, 1, 1], [1, 1, 1, 1, -1, -1, -1, 1, 1, 1, 1], [1, 1, 1, 1, -1, -1, -1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]], True)"
+                    },
+                    {
+                        "input": "from tablero import Tablero\ninicio=[[1, -1, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1], [-1, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1, 1], [1, -1, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1], [-1, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1, 1], [1, -1, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1], [-1, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1, 1], [1, -1, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1], [-1, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1, 1], [1, -1, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1], [-1, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1, 1], [1, -1, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1], [-1, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1, 1]]\nmeta=[[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]]\nt=Tablero(inicio, meta)\nres=t.aplicar_cambios([(0, 0), (11, 11)])\nprint((res, t.inicio == inicio))",
+                        "output": "([[-1, 1, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1], [1, -1, -1, 1, -1, 1, -1, 1, -1, 1, -1, 1], [1, -1, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1], [-1, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1, 1], [1, -1, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1], [-1, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1, 1], [1, -1, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1], [-1, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1, 1], [1, -1, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1], [-1, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1, 1], [1, -1, 1, -1, 1, -1, 1, -1, 1, -1, -1, 1], [-1, 1, -1, 1, -1, 1, -1, 1, -1, 1, 1, -1]], True)"
+                    },
+                    {
+                        "input": "from tablero import Tablero\ninicio=[[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]]\nmeta=[[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]]\nt=Tablero(inicio, meta)\nres=t.aplicar_cambios([])\nprint((res, t.inicio == inicio))",
+                        "output": "([[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]], True)"
+                    },
+                    {
+                        "input": "from tablero import Tablero\ninicio=[[-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1], [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1], [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1], [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1], [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1], [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1], [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1], [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1], [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1], [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1], [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1]]\nmeta=[[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]]\nt=Tablero(inicio, meta)\nres=t.aplicar_cambios([(5, 7), (5, 7), (0, 0)])\nprint((res, t.inicio == inicio))",
+                        "output": "([[1, 1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1], [1, 1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1], [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1], [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1], [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1], [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1], [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1], [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1], [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1], [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1], [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1]], True)"
+                    },
+                    {
+                        "input": "from tablero import Tablero\ninicio=[[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]]\nmeta=[[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]]\nt=Tablero(inicio, meta)\nres=t.aplicar_cambios([(0, 10), (8, 5), (15, 0)])\nprint((res, t.inicio == inicio))",
+                        "output": "([[1, 1, 1, 1, 1, 1, 1, 1, 1, -1, -1], [1, 1, 1, 1, 1, 1, 1, 1, 1, -1, -1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, -1, -1, -1, 1, 1, 1, 1], [1, 1, 1, 1, -1, -1, -1, 1, 1, 1, 1], [1, 1, 1, 1, -1, -1, -1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [-1, -1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [-1, -1, 1, 1, 1, 1, 1, 1, 1, 1, 1]], True)"
+                    }
+                ]
+            },
+            {
+                "titulo": "4. Verificador de Terraformación Objetivo",
+                "objetivo": "Implementa `Tablero.validar_solucion(cambios)`. El sistema debe aplicar todos los cambios desde el estado inicial y retornar `True` solo si el resultado coincide exactamente con la meta. Debe considerar listas vacías, tableros con celdas fijas, cambios redundantes y soluciones incorrectas.",
+                "casos_prueba": [
+                    {
+                        "input": "from tablero import Tablero\ninicio=[[-1, -1, -1, 1, 1], [-1, 1, -1, 1, -1], [0, 0, -1, 1, 1]]\nmeta=[[-1, -1, -1, 1, 1], [-1, 1, -1, 1, -1], [0, 0, -1, 0, 1]]\nt=Tablero(inicio, meta)\nprint(t.validar_solucion([]))",
+                        "output": "False"
+                    },
+                    {
+                        "input": "from tablero import Tablero\ninicio=[[-1, -1, -1, 1, 1], [-1, 1, -1, 1, -1], [0, 0, -1, 1, 1]]\nmeta=[[-1, -1, -1, -1, -1], [-1, 1, -1, -1, 1], [0, 0, -1, 1, 1]]\nt=Tablero(inicio, meta)\nprint(t.validar_solucion([(0, 4)]))",
+                        "output": "True"
+                    },
+                    {
+                        "input": "from tablero import Tablero\ninicio=[[-1, -1], [-1, 1]]\nmeta=[[-1, -1], [-1, 1]]\nt=Tablero(inicio, meta)\nprint(t.validar_solucion([(0, 1)]))",
+                        "output": "False"
+                    },
+                    {
+                        "input": "from tablero import Tablero\ninicio=[[-1, -1, -1, 1, 1], [-1, 1, -1, 1, -1], [0, 0, -1, 1, 1]]\nmeta=[[1, 1, -1, -1, -1], [1, -1, 1, 1, -1], [0, 0, 1, -1, -1]]\nt=Tablero(inicio, meta)\nprint(t.validar_solucion([(0, 4), (0, 0), (2, 3)]))",
+                        "output": "True"
+                    },
+                    {
+                        "input": "from tablero import Tablero\ninicio=[[-1, -1, -1, 1, 1, 0], [-1, 1, 1, 1, -1, -1], [0, 0, -1, -1, 1, 1], [-1, 1, -1, 1, 1, 0], [0, 1, -1, 1, 1, 1]]\nmeta=[[-1, 1, 1, -1, -1, 0], [-1, 1, 1, 1, -1, -1], [0, 0, -1, 1, 1, 1], [-1, 1, -1, 1, 1, 0], [0, -1, -1, 1, 1, -1]]\nt=Tablero(inicio, meta)\nprint(t.validar_solucion([(0, 4), (0, 0), (2, 3), (2, 0), (2, 1)]))",
+                        "output": "False"
+                    },
+                    {
+                        "input": "from tablero import Tablero\ninicio=[[1, -1, 1], [-1, 0, -1], [1, -1, 1]]\nmeta=[[-1, 1, -1], [1, 0, 1], [-1, 1, -1]]\nt=Tablero(inicio, meta)\nprint(t.validar_solucion([(0, 0), (0, 2), (1, 0), (1, 2), (2, 0), (2, 2), (0, 1), (2, 1)]))",
+                        "output": "True"
+                    },
+                    {
+                        "input": "from tablero import Tablero\ninicio=[[1, -1, 1], [-1, 0, -1], [1, -1, 1]]\nmeta=[[1, -1, 1], [-1, 0, -1], [1, -1, 1]]\nt=Tablero(inicio, meta)\nprint(t.validar_solucion([]))",
+                        "output": "True"
+                    },
+                    {
+                        "input": "from tablero import Tablero\ninicio=[[1, 1, 1], [1, 1, 1], [1, 1, 1]]\nmeta=[[-1, -1, -1], [-1, -1, -1], [-1, -1, -1]]\nt=Tablero(inicio, meta)\nprint(t.validar_solucion([(1, 1)]))",
+                        "output": "True"
+                    },
+                    {
+                        "input": "from tablero import Tablero\ninicio=[[1, 1], [1, 1]]\nmeta=[[-1, -1], [-1, -1]]\nt=Tablero(inicio, meta)\nprint(t.validar_solucion([(0, 0)]))",
+                        "output": "True"
+                    },
+                    {
+                        "input": "from tablero import Tablero\ninicio=[[1, 0, 1], [0, 1, 0], [1, 0, 1]]\nmeta=[[-1, 0, -1], [0, -1, 0], [-1, 0, -1]]\nt=Tablero(inicio, meta)\nprint(t.validar_solucion([(1, 1)]))",
+                        "output": "True"
+                    }
+                ]
+            },
+            {
+                "titulo": "5. Búsqueda de Solución en la Tormenta Roja",
+                "objetivo": "Implementa `Tablero.encontrar_solucion(cambios, cambios_adicionales)`. Desde los cambios iniciales entregados, encuentra una lista completa que llegue a la meta usando a lo más la cantidad permitida de cambios adicionales. Si no existe solución dentro del límite, retorna `[]`. El algoritmo debe manejar casos sin cambios iniciales, límites cero, tableros imposibles y soluciones donde puede existir más de un orden válido.",
+                "casos_prueba": [
+                    {
+                        "input": "from tablero import Tablero\ninicio=[[-1, -1, -1, 1, 1], [-1, 1, -1, 1, -1], [1, 0, -1, 1, 1]]\nmeta=[[1, -1, -1, -1, 1], [-1, -1, -1, -1, -1], [1, 0, 1, 1, 1]]\nt=Tablero(inicio, meta)\nres=t.encontrar_solucion([(2, 0), (1, 1), (0, 2)], 0)\nprint((res == [(2, 0), (1, 1), (0, 2)], t.validar_solucion(res), len(res) <= 3))",
+                        "output": "(True, True, True)"
+                    },
+                    {
+                        "input": "from tablero import Tablero\ninicio=[[-1, -1, -1], [-1, 1, -1], [-1, 0, -1]]\nmeta=[[1, -1, -1], [-1, -1, -1], [-1, 0, 1]]\nt=Tablero(inicio, meta)\nres=t.encontrar_solucion([(2, 0), (1, 1)], 1)\nprint((res != [], t.validar_solucion(res), len(res) <= 3, all(c in res for c in [(2, 0), (1, 1)])))",
+                        "output": "(True, True, True, True)"
+                    },
+                    {
+                        "input": "from tablero import Tablero\ninicio=[[-1, -1, -1, 1, 1], [-1, 1, -1, 1, -1], [0, 0, -1, 1, 1]]\nmeta=[[1, -1, -1, -1, 1], [-1, -1, -1, 1, -1], [0, 0, 1, -1, -1]]\nt=Tablero(inicio, meta)\nres=t.encontrar_solucion([(2, 0), (1, 1), (0, 2)], 1)\nprint(res == [])",
+                        "output": "True"
+                    },
+                    {
+                        "input": "from tablero import Tablero\ninicio=[[-1, -1, -1, 1, 1], [-1, 1, -1, 1, -1], [-1, 0, -1, 1, 1]]\nmeta=[[-1, 1, -1, 1, -1], [1, 1, -1, 1, 1], [-1, 0, 1, 1, 1]]\nt=Tablero(inicio, meta)\nres=t.encontrar_solucion([(2, 0), (1, 1), (0, 2)], 2)\nprint((res != [], t.validar_solucion(res), len(res) <= 5, all(c in res for c in [(2, 0), (1, 1), (0, 2)])))",
+                        "output": "(True, True, True, True)"
+                    },
+                    {
+                        "input": "from tablero import Tablero\ninicio=[[-1, -1, -1, 1, 1], [-1, 1, -1, 1, -1], [0, 0, -1, 1, 1], [1, -1, 1, 0, 1]]\nmeta=[[1, -1, -1, 1, -1], [-1, -1, -1, 1, 1], [0, 0, 1, -1, -1], [1, -1, 1, 0, -1]]\nt=Tablero(inicio, meta)\nres=t.encontrar_solucion([(2, 0), (1, 1), (0, 2)], 2)\nprint(res == [])",
+                        "output": "True"
+                    },
+                    {
+                        "input": "from tablero import Tablero\ninicio=[[1, 1], [1, 1]]\nmeta=[[-1, -1], [-1, -1]]\nt=Tablero(inicio, meta)\nres=t.encontrar_solucion([], 1)\nprint((res != [], t.validar_solucion(res), len(res) <= 1, all(c in res for c in [])))",
+                        "output": "(True, True, True, True)"
+                    },
+                    {
+                        "input": "from tablero import Tablero\ninicio=[[1, 1], [1, 1]]\nmeta=[[-1, 1], [1, -1]]\nt=Tablero(inicio, meta)\nres=t.encontrar_solucion([], 4)\nprint(res == [])",
+                        "output": "True"
+                    },
+                    {
+                        "input": "from tablero import Tablero\ninicio=[[-1, -1, -1, -1, -1], [-1, -1, -1, -1, -1], [-1, -1, -1, -1, -1], [-1, -1, -1, -1, -1], [-1, -1, -1, -1, -1]]\nmeta=[[1, 1, -1, 1, 1], [1, 1, -1, 1, 1], [-1, 1, 1, 1, -1], [1, -1, 1, -1, 1], [1, -1, 1, -1, 1]]\nt=Tablero(inicio, meta)\nres=t.encontrar_solucion([], 5)\nprint((res != [], t.validar_solucion(res), len(res) <= 5, all(c in res for c in [])))",
+                        "output": "(True, True, True, True)"
+                    },
+                    {
+                        "input": "from tablero import Tablero\ninicio=[[1, 1, 1], [1, 1, 1], [1, 1, 1]]\nmeta=[[-1, -1, -1], [-1, -1, -1], [-1, -1, -1]]\nt=Tablero(inicio, meta)\nres=t.encontrar_solucion([], 1)\nprint((res != [], t.validar_solucion(res), len(res) <= 1, all(c in res for c in [])))",
+                        "output": "(True, True, True, True)"
+                    },
+                    {
+                        "input": "from tablero import Tablero\ninicio=[[1, 0, 1], [0, 1, 0], [1, 0, 1]]\nmeta=[[-1, 0, -1], [0, -1, 0], [-1, 0, -1]]\nt=Tablero(inicio, meta)\nres=t.encontrar_solucion([], 1)\nprint((res != [], t.validar_solucion(res), len(res) <= 1, all(c in res for c in [])))",
+                        "output": "(True, True, True, True)"
+                    }
+                ]
+            },
+            {
+                "titulo": "6. Compresor de Coordenadas Redundantes",
+                "objetivo": "Implementa `Tablero.optimizar_solucion(cambios)`. Como aplicar dos veces la misma coordenada anula su efecto, elimina las redundancias dejando solo las coordenadas que aparecen una cantidad impar de veces. La solución optimizada debe ser equivalente a la original y robusta ante listas vacías, listas grandes y redundancias mixtas.",
+                "casos_prueba": [
+                    {
+                        "input": "from tablero import Tablero\ninicio=[[0, -1, 1, 0], [-1, 1, -1, 1], [0, 1, 1, -1], [1, 0, -1, -1]]\nmeta=[[0, -1, 1, 0], [1, 1, -1, -1], [0, 1, 1, 1], [-1, 0, -1, -1]]\nt=Tablero(inicio, meta)\nprint(sorted(t.optimizar_solucion([])))",
+                        "output": "[]"
+                    },
+                    {
+                        "input": "from tablero import Tablero\ninicio=[[0, -1, 1, 0], [-1, 1, -1, 1], [0, 1, 1, -1], [1, 0, -1, -1]]\nmeta=[[0, -1, 1, 0], [1, 1, -1, -1], [0, 1, 1, 1], [-1, 0, -1, -1]]\nt=Tablero(inicio, meta)\nprint(sorted(t.optimizar_solucion([(1, 0), (0, 1), (2, 3), (1, 1)])))",
+                        "output": "[(0, 1), (1, 0), (1, 1), (2, 3)]"
+                    },
+                    {
+                        "input": "from tablero import Tablero\ninicio=[[0, -1, 1, 0], [-1, 1, -1, 1], [0, 1, 1, -1], [1, 0, -1, -1]]\nmeta=[[0, -1, 1, 0], [1, 1, -1, -1], [0, 1, 1, 1], [-1, 0, -1, -1]]\nt=Tablero(inicio, meta)\nprint(sorted(t.optimizar_solucion([(0, 1), (1, 0), (0, 1), (2, 3), (0, 1), (1, 1), (2, 0), (0, 1)])))",
+                        "output": "[(1, 0), (1, 1), (2, 0), (2, 3)]"
+                    },
+                    {
+                        "input": "from tablero import Tablero\ninicio=[[0, -1, 1, 0], [-1, 1, -1, 1], [0, 1, 1, -1], [1, 0, -1, -1]]\nmeta=[[0, -1, 1, 0], [1, 1, -1, -1], [0, 1, 1, 1], [-1, 0, -1, -1]]\nt=Tablero(inicio, meta)\nprint(sorted(t.optimizar_solucion([(1, 0), (2, 3), (0, 1), (2, 3), (1, 1), (3, 3), (2, 2), (2, 3)])))",
+                        "output": "[(0, 1), (1, 0), (1, 1), (2, 2), (2, 3), (3, 3)]"
+                    },
+                    {
+                        "input": "from tablero import Tablero\ninicio=[[0, -1, 1, 0], [-1, 1, -1, 1], [0, 1, 1, -1], [1, 0, -1, -1]]\nmeta=[[0, -1, 1, 0], [1, 1, -1, -1], [0, 1, 1, 1], [-1, 0, -1, -1]]\nt=Tablero(inicio, meta)\nprint(sorted(t.optimizar_solucion([(1, 0), (1, 1), (2, 3), (0, 1), (2, 3), (1, 1), (3, 3), (2, 2), (2, 3)])))",
+                        "output": "[(0, 1), (1, 0), (2, 2), (2, 3), (3, 3)]"
+                    },
+                    {
+                        "input": "from tablero import Tablero\ninicio=[[0, -1, 1, 0], [-1, 1, -1, 1], [0, 1, 1, -1], [1, 0, -1, -1]]\nmeta=[[0, -1, 1, 0], [1, 1, -1, -1], [0, 1, 1, 1], [-1, 0, -1, -1]]\nt=Tablero(inicio, meta)\nprint(sorted(t.optimizar_solucion([(2, 5), (0, 0), (3, 1), (1, 4), (2, 0), (0, 3), (4, 2), (1, 0), (3, 1), (2, 5), (1, 0), (0, 0), (2, 0), (1, 4), (3, 1), (0, 3), (4, 2), (1, 0), (2, 5), (0, 0), (3, 1), (2, 0), (1, 4), (0, 3), (4, 2), (1, 0), (2, 5), (0, 0), (2, 0), (1, 4), (0, 3), (4, 2)])))",
+                        "output": "[]"
+                    },
+                    {
+                        "input": "from tablero import Tablero\ninicio=[[0, -1, 1, 0], [-1, 1, -1, 1], [0, 1, 1, -1], [1, 0, -1, -1]]\nmeta=[[0, -1, 1, 0], [1, 1, -1, -1], [0, 1, 1, 1], [-1, 0, -1, -1]]\nt=Tablero(inicio, meta)\nprint(sorted(t.optimizar_solucion([(5, 10), (0, 2), (11, 3), (3, 8), (7, 12), (2, 5), (13, 0), (9, 2), (4, 9), (1, 1), (5, 10), (0, 2), (3, 8), (1, 1), (13, 2)])))",
+                        "output": "[(2, 5), (4, 9), (7, 12), (9, 2), (11, 3), (13, 0), (13, 2)]"
+                    },
+                    {
+                        "input": "from tablero import Tablero\ninicio=[[0, -1, 1, 0], [-1, 1, -1, 1], [0, 1, 1, -1], [1, 0, -1, -1]]\nmeta=[[0, -1, 1, 0], [1, 1, -1, -1], [0, 1, 1, 1], [-1, 0, -1, -1]]\nt=Tablero(inicio, meta)\nprint(sorted(t.optimizar_solucion([(0, 0), (0, 0), (0, 0)])))",
+                        "output": "[(0, 0)]"
+                    },
+                    {
+                        "input": "from tablero import Tablero\ninicio=[[0, -1, 1, 0], [-1, 1, -1, 1], [0, 1, 1, -1], [1, 0, -1, -1]]\nmeta=[[0, -1, 1, 0], [1, 1, -1, -1], [0, 1, 1, 1], [-1, 0, -1, -1]]\nt=Tablero(inicio, meta)\nprint(sorted(t.optimizar_solucion([(1, 2), (2, 1), (1, 2), (2, 1), (3, 3)])))",
+                        "output": "[(3, 3)]"
+                    },
+                    {
+                        "input": "from tablero import Tablero\ninicio=[[0, -1, 1, 0], [-1, 1, -1, 1], [0, 1, 1, -1], [1, 0, -1, -1]]\nmeta=[[0, -1, 1, 0], [1, 1, -1, -1], [0, 1, 1, 1], [-1, 0, -1, -1]]\nt=Tablero(inicio, meta)\nprint(sorted(t.optimizar_solucion([(9, 9), (8, 8), (7, 7), (8, 8), (9, 9), (6, 6)])))",
+                        "output": "[(6, 6), (7, 7)]"
+                    }
+                ]
+            },
+            {
+                "titulo": "7. Cargador de Archivos BRD de la Colonia",
+                "objetivo": "Implementa `DCColores.__init__` y `DCColores.cargar_tablero(archivo_tablero)`. El juego debe iniciar con `tablero_actual = -1`, `cambios_actuales = []` y cargar tableros desde archivos `.brd` ubicados en `data/`. `cargar_tablero` debe interpretar `#` como `1`, `O` como `-1` y `_` como `0`, creando una nueva instancia de `Tablero` al final de la lista sin eliminar tableros anteriores.",
+                "casos_prueba": [
+                    {
+                        "input": "import os\nfrom dccolores import DCColores\nos.makedirs('data', exist_ok=True)\nopen('data/bq_tablero_01.brd','w',encoding='utf-8').write('2 2\\n##\\n##\\nOO\\nOO\\n')\nj=DCColores()\nj.cargar_tablero('bq_tablero_01')\nprint((j.tableros[-1].inicio, j.tableros[-1].meta, j.tablero_actual, j.cambios_actuales))",
+                        "output": "([[1, 1], [1, 1]], [[-1, -1], [-1, -1]], -1, [])"
+                    },
+                    {
+                        "input": "import os\nfrom dccolores import DCColores\nos.makedirs('data', exist_ok=True)\nopen('data/bq_tablero_02.brd','w',encoding='utf-8').write('3 3\\n#O#\\nO#O\\n#O#\\nO#O\\n#O#\\nO#O\\n')\nj=DCColores()\nj.cargar_tablero('bq_tablero_02')\nprint((j.tableros[-1].inicio, j.tableros[-1].meta, j.tablero_actual, j.cambios_actuales))",
+                        "output": "([[1, -1, 1], [-1, 1, -1], [1, -1, 1]], [[-1, 1, -1], [1, -1, 1], [-1, 1, -1]], -1, [])"
+                    },
+                    {
+                        "input": "import os\nfrom dccolores import DCColores\nos.makedirs('data', exist_ok=True)\nopen('data/bq_tablero_03.brd','w',encoding='utf-8').write('4 4\\n####\\n####\\n####\\n####\\nOO##\\nOO##\\n##OO\\n##OO\\n')\nj=DCColores()\nj.cargar_tablero('bq_tablero_03')\nprint((j.tableros[-1].inicio, j.tableros[-1].meta, j.tablero_actual, j.cambios_actuales))",
+                        "output": "([[1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1]], [[-1, -1, 1, 1], [-1, -1, 1, 1], [1, 1, -1, -1], [1, 1, -1, -1]], -1, [])"
+                    },
+                    {
+                        "input": "import os\nfrom dccolores import DCColores\nos.makedirs('data', exist_ok=True)\nopen('data/bq_tablero_04.brd','w',encoding='utf-8').write('3 4\\n##O_\\n#O#O\\n_#O#\\nO#O_\\nOO##\\n_#OO\\n')\nj=DCColores()\nj.cargar_tablero('bq_tablero_04')\nprint((j.tableros[-1].inicio, j.tableros[-1].meta, j.tablero_actual, j.cambios_actuales))",
+                        "output": "([[1, 1, -1, 0], [1, -1, 1, -1], [0, 1, -1, 1]], [[-1, 1, -1, 0], [-1, -1, 1, 1], [0, 1, -1, -1]], -1, [])"
+                    },
+                    {
+                        "input": "import os\nfrom dccolores import DCColores\nos.makedirs('data', exist_ok=True)\nopen('data/bq_tablero_05.brd','w',encoding='utf-8').write('5 5\\n#####\\n#####\\n#####\\n#####\\n#####\\nOO###\\nO#OO#\\n#OOO#\\n#OO#O\\n###OO\\n')\nj=DCColores()\nj.cargar_tablero('bq_tablero_05')\nprint((j.tableros[-1].inicio, j.tableros[-1].meta, j.tablero_actual, j.cambios_actuales))",
+                        "output": "([[1, 1, 1, 1, 1], [1, 1, 1, 1, 1], [1, 1, 1, 1, 1], [1, 1, 1, 1, 1], [1, 1, 1, 1, 1]], [[-1, -1, 1, 1, 1], [-1, 1, -1, -1, 1], [1, -1, -1, -1, 1], [1, -1, -1, 1, -1], [1, 1, 1, -1, -1]], -1, [])"
+                    },
+                    {
+                        "input": "import os\nfrom dccolores import DCColores\nos.makedirs('data', exist_ok=True)\nopen('data/bq_tablero_06.brd','w',encoding='utf-8').write('5 5\\n##___\\n##___\\n_____\\n___##\\n___##\\nO#___\\n#O___\\n_____\\n___O#\\n___#O\\n')\nj=DCColores()\nj.cargar_tablero('bq_tablero_06')\nprint((j.tableros[-1].inicio, j.tableros[-1].meta, j.tablero_actual, j.cambios_actuales))",
+                        "output": "([[1, 1, 0, 0, 0], [1, 1, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 1, 1], [0, 0, 0, 1, 1]], [[-1, 1, 0, 0, 0], [1, -1, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, -1, 1], [0, 0, 0, 1, -1]], -1, [])"
+                    },
+                    {
+                        "input": "import os\nfrom dccolores import DCColores\nos.makedirs('data', exist_ok=True)\nopen('data/bq_priv_08.brd','w',encoding='utf-8').write('4 5\\n#####\\n#_#_#\\n#####\\n#_#_#\\nOO###\\nO_#_O\\n#OO#O\\n#_O_O\\n')\nj=DCColores()\nj.cargar_tablero('bq_priv_08')\nprint((j.tableros[-1].inicio, j.tableros[-1].meta, j.tablero_actual, j.cambios_actuales))",
+                        "output": "([[1, 1, 1, 1, 1], [1, 0, 1, 0, 1], [1, 1, 1, 1, 1], [1, 0, 1, 0, 1]], [[-1, -1, 1, 1, 1], [-1, 0, 1, 0, -1], [1, -1, -1, 1, -1], [1, 0, -1, 0, -1]], -1, [])"
+                    },
+                    {
+                        "input": "import os\nfrom dccolores import DCColores\nos.makedirs('data', exist_ok=True)\nopen('data/bq_priv_11.brd','w',encoding='utf-8').write('5 5\\n_###_\\n#####\\n#####\\n#####\\n_###_\\n_O#O_\\nOO#OO\\n#####\\nOO#OO\\n_O#O_\\n')\nj=DCColores()\nj.cargar_tablero('bq_priv_11')\nprint((j.tableros[-1].inicio, j.tableros[-1].meta, j.tablero_actual, j.cambios_actuales))",
+                        "output": "([[0, 1, 1, 1, 0], [1, 1, 1, 1, 1], [1, 1, 1, 1, 1], [1, 1, 1, 1, 1], [0, 1, 1, 1, 0]], [[0, -1, 1, -1, 0], [-1, -1, 1, -1, -1], [1, 1, 1, 1, 1], [-1, -1, 1, -1, -1], [0, -1, 1, -1, 0]], -1, [])"
+                    },
+                    {
+                        "input": "import os\nfrom dccolores import DCColores\nos.makedirs('data', exist_ok=True)\nopen('data/bq_priv_19_nosolucion.brd','w',encoding='utf-8').write('2 4\\n####\\n####\\n####\\n###O\\n')\nj=DCColores()\nj.cargar_tablero('bq_priv_19_nosolucion')\nprint((j.tableros[-1].inicio, j.tableros[-1].meta, j.tablero_actual, j.cambios_actuales))",
+                        "output": "([[1, 1, 1, 1], [1, 1, 1, 1]], [[1, 1, 1, 1], [1, 1, 1, -1]], -1, [])"
+                    },
+                    {
+                        "input": "import os\nfrom dccolores import DCColores\nos.makedirs('data', exist_ok=True)\nopen('data/bq_lineal.brd','w',encoding='utf-8').write('1 4\\n#O#O\\nO#O#\\n')\nj=DCColores()\nj.cargar_tablero('bq_lineal')\nprint((j.tableros[-1].inicio, j.tableros[-1].meta, j.tablero_actual, j.cambios_actuales))",
+                        "output": "([[1, -1, 1, -1]], [[-1, 1, -1, 1]], -1, [])"
+                    }
+                ]
+            },
+            {
+                "titulo": "8. Registro CHG de Misiones Terraformadoras",
+                "objetivo": "Implementa `DCColores.guardar_cambios(nombre_archivo)`. El método debe guardar en `data/` un archivo `.chg` usando el tablero indicado por `tablero_actual`, el estado inicial en modo texto y, para cada cambio actual, la coordenada seguida del estado resultante tras aplicarlo. Debe respetar el formato de dimensiones, cantidad de cambios, sobrescritura de archivos y representación `#`, `O`, `_`.",
+                "casos_prueba": [
+                    {
+                        "input": "import os\nfrom dccolores import DCColores\nos.makedirs('data', exist_ok=True)\nopen('data/bq_save_01.brd','w',encoding='utf-8').write('2 2\\n##\\n##\\nOO\\nOO\\n')\nj=DCColores()\nj.cargar_tablero('bq_save_01')\nj.tablero_actual=len(j.tableros)-1\nj.cambios_actuales=[]\nj.guardar_cambios('bq_out_01')\nprint(open('data/bq_out_01.chg',encoding='utf-8').read().strip())",
+                        "output": "2 2 0\n##\n##"
+                    },
+                    {
+                        "input": "import os\nfrom dccolores import DCColores\nos.makedirs('data', exist_ok=True)\nopen('data/bq_save_02.brd','w',encoding='utf-8').write('2 2\\n##\\n##\\nOO\\nOO\\n')\nj=DCColores()\nj.cargar_tablero('bq_save_02')\nj.tablero_actual=len(j.tableros)-1\nj.cambios_actuales=[(0, 0)]\nj.guardar_cambios('bq_out_02')\nprint(open('data/bq_out_02.chg',encoding='utf-8').read().strip())",
+                        "output": "2 2 1\n##\n##\n0 0\nOO\nOO"
+                    },
+                    {
+                        "input": "import os\nfrom dccolores import DCColores\nos.makedirs('data', exist_ok=True)\nopen('data/bq_save_03.brd','w',encoding='utf-8').write('3 4\\n##O_\\n#O#O\\n_#O#\\nO#O_\\nOO##\\n_#OO\\n')\nj=DCColores()\nj.cargar_tablero('bq_save_03')\nj.tablero_actual=len(j.tableros)-1\nj.cambios_actuales=[(1, 1), (1, 2)]\nj.guardar_cambios('bq_out_03')\nprint(open('data/bq_out_03.chg',encoding='utf-8').read().strip())",
+                        "output": "3 4 2\n##O_\n#O#O\n_#O#\n1 1\nOO#_\nO#OO\n_O##\n1 2\nO#O_\nOO##\n_#OO"
+                    },
+                    {
+                        "input": "import os\nfrom dccolores import DCColores\nos.makedirs('data', exist_ok=True)\nopen('data/bq_save_04.brd','w',encoding='utf-8').write('3 3\\n###\\n###\\n###\\nOOO\\nOOO\\nOOO\\n')\nj=DCColores()\nj.cargar_tablero('bq_save_04')\nj.tablero_actual=len(j.tableros)-1\nj.cambios_actuales=[(1, 1)]\nj.guardar_cambios('bq_out_04')\nprint(open('data/bq_out_04.chg',encoding='utf-8').read().strip())",
+                        "output": "3 3 1\n###\n###\n###\n1 1\nOOO\nOOO\nOOO"
+                    },
+                    {
+                        "input": "import os\nfrom dccolores import DCColores\nos.makedirs('data', exist_ok=True)\nopen('data/bq_save_05.brd','w',encoding='utf-8').write('3 4\\n####\\n####\\n####\\nOOO#\\nO##O\\n#OOO\\n')\nj=DCColores()\nj.cargar_tablero('bq_save_05')\nj.tablero_actual=len(j.tableros)-1\nj.cambios_actuales=[(0, 1), (2, 2)]\nj.guardar_cambios('bq_out_05')\nprint(open('data/bq_out_05.chg',encoding='utf-8').read().strip())",
+                        "output": "3 4 2\n####\n####\n####\n0 1\nOOO#\nOOO#\n####\n2 2\nOOO#\nO##O\n#OOO"
+                    },
+                    {
+                        "input": "import os\nfrom dccolores import DCColores\nos.makedirs('data', exist_ok=True)\nopen('data/bq_save_06.brd','w',encoding='utf-8').write('4 4\\n####\\n####\\n####\\n####\\nOOO#\\nO##O\\nO##O\\n#OOO\\n')\nj=DCColores()\nj.cargar_tablero('bq_save_06')\nj.tablero_actual=len(j.tableros)-1\nj.cambios_actuales=[]\nj.guardar_cambios('bq_out_06')\nprint(open('data/bq_out_06.chg',encoding='utf-8').read().strip())",
+                        "output": "4 4 0\n####\n####\n####\n####"
+                    },
+                    {
+                        "input": "import os\nfrom dccolores import DCColores\nos.makedirs('data', exist_ok=True)\nopen('data/bq_save_07.brd','w',encoding='utf-8').write('6 6\\n######\\n######\\n######\\n######\\n######\\n######\\n####OO\\n#OOOOO\\n#O##O#\\n#O##O#\\nOOOOO#\\nOO####\\n')\nj=DCColores()\nj.cargar_tablero('bq_save_07')\nj.tablero_actual=len(j.tableros)-1\nj.cambios_actuales=[(0, 5), (2, 2), (3, 3), (5, 0)]\nj.guardar_cambios('bq_out_07')\nprint(open('data/bq_out_07.chg',encoding='utf-8').read().strip())",
+                        "output": "6 6 4\n######\n######\n######\n######\n######\n######\n0 5\n####OO\n####OO\n######\n######\n######\n######\n2 2\n####OO\n#OOOOO\n#OOO##\n#OOO##\n######\n######\n3 3\n####OO\n#OOOOO\n#O##O#\n#O##O#\n##OOO#\n######\n5 0\n####OO\n#OOOOO\n#O##O#\n#O##O#\nOOOOO#\nOO####"
+                    },
+                    {
+                        "input": "import os\nfrom dccolores import DCColores\nos.makedirs('data', exist_ok=True)\nopen('data/bq_save_08.brd','w',encoding='utf-8').write('3 3\\n#_#\\n_#_\\n#_#\\nO_O\\n_O_\\nO_O\\n')\nj=DCColores()\nj.cargar_tablero('bq_save_08')\nj.tablero_actual=len(j.tableros)-1\nj.cambios_actuales=[(1, 1)]\nj.guardar_cambios('bq_out_08')\nprint(open('data/bq_out_08.chg',encoding='utf-8').read().strip())",
+                        "output": "3 3 1\n#_#\n_#_\n#_#\n1 1\nO_O\n_O_\nO_O"
+                    },
+                    {
+                        "input": "import os\nfrom dccolores import DCColores\nos.makedirs('data', exist_ok=True)\nopen('data/bq_save_09.brd','w',encoding='utf-8').write('2 3\\n___\\n___\\n___\\n___\\n')\nj=DCColores()\nj.cargar_tablero('bq_save_09')\nj.tablero_actual=len(j.tableros)-1\nj.cambios_actuales=[(0, 0)]\nj.guardar_cambios('bq_out_09')\nprint(open('data/bq_out_09.chg',encoding='utf-8').read().strip())",
+                        "output": "2 3 1\n___\n___\n0 0\n___\n___"
+                    },
+                    {
+                        "input": "import os\nfrom dccolores import DCColores\nos.makedirs('data', exist_ok=True)\nopen('data/bq_save_10.brd','w',encoding='utf-8').write('1 4\\n#O#O\\nO#O#\\n')\nj=DCColores()\nj.cargar_tablero('bq_save_10')\nj.tablero_actual=len(j.tableros)-1\nj.cambios_actuales=[(0, 1), (0, 2)]\nj.guardar_cambios('bq_out_10')\nprint(open('data/bq_out_10.chg',encoding='utf-8').read().strip())",
+                        "output": "1 4 2\n#O#O\n0 1\nO#OO\n0 2\nOO##"
+                    }
+                ]
+            }
+        ]
     }
 ]
