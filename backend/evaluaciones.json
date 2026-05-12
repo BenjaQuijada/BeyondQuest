@@ -4958,5 +4958,1215 @@
         ],
         "id": 8,
         "curso_id": 1
+    },
+    {
+        "titulo": "Semana 10: Webservices, Serialización y Redes Galácticas",
+        "tipo": "Sets",
+        "contenido": "### Resumen teórico\nEsta misión evalúa serialización JSON, comunicación en redes, estructura de URLs, códigos HTTP y consumo de APIs desde el lado cliente. La regla de oro es separar datos de transporte: JSON convierte objetos compatibles a texto intercambiable, mientras HTTP define métodos, estados, headers, body y endpoints.\n\nTambién se trabaja el diseño server-side estilo Flask: rutas, métodos, parámetros dinámicos, query params, body JSON y respuestas con códigos adecuados. Un servidor robusto valida entradas, responde errores de forma consistente y no mezcla lógica de negocio con detalles de transporte.\n\nFinalmente, se integran consultas concurrentes, reintentos, rate limiting y race conditions. La eficiencia no consiste solo en paralelizar: también hay que controlar estado compartido, usar locks cuando corresponde y diseñar clientes tolerantes a fallas.",
+        "preguntas": [
+            {
+                "titulo": "1. Codificador de Cargas Estelares",
+                "objetivo": "Implementa `serializar_carga_estelar(objeto)`. En la red logística de BeyondQuest, cada carga debe transformarse a JSON canónico antes de cruzar portales de datos. La función debe retornar un string JSON usando llaves ordenadas alfabéticamente, sin espacios innecesarios, compatible con tipos básicos de JSON. Recuerda que las tuplas deben serializarse como listas y que `None`, `True` y `False` deben convertirse al formato JSON correspondiente.",
+                "casos_prueba": [
+                    {
+                        "input": "print(serializar_carga_estelar({'sector':'A','nivel':3}))",
+                        "output": "{\"nivel\":3,\"sector\":\"A\"}"
+                    },
+                    {
+                        "input": "print(serializar_carga_estelar([1,2,3]))",
+                        "output": "[1,2,3]"
+                    },
+                    {
+                        "input": "print(serializar_carga_estelar((1,'x',False)))",
+                        "output": "[1,\"x\",false]"
+                    },
+                    {
+                        "input": "print(serializar_carga_estelar({'activo':True,'carga':None}))",
+                        "output": "{\"activo\":true,\"carga\":null}"
+                    },
+                    {
+                        "input": "print(serializar_carga_estelar({}))",
+                        "output": "{}"
+                    },
+                    {
+                        "input": "print(serializar_carga_estelar([]))",
+                        "output": "[]"
+                    },
+                    {
+                        "input": "print(serializar_carga_estelar({'b':2,'a':1,'c':0}))",
+                        "output": "{\"a\":1,\"b\":2,\"c\":0}"
+                    },
+                    {
+                        "input": "print(serializar_carga_estelar({'temp':-7.5,'ok':False}))",
+                        "output": "{\"ok\":false,\"temp\":-7.5}"
+                    },
+                    {
+                        "input": "print(serializar_carga_estelar({'nodos':[3,1,2],'meta':{'z':0,'a':9}}))",
+                        "output": "{\"meta\":{\"a\":9,\"z\":0},\"nodos\":[3,1,2]}"
+                    },
+                    {
+                        "input": "print(serializar_carga_estelar('neon'))",
+                        "output": "\"neon\""
+                    }
+                ]
+            },
+            {
+                "titulo": "2. Reconstrucción de Entidades JSON",
+                "objetivo": "Implementa `reconstruir_entidad_json(cadena)`. El archivo de memoria de una colonia puede contener JSON válido, JSON dañado o estructuras transformadas por la serialización. La función debe intentar deserializar el string recibido. Si es válido, retorna una tupla `(tipo, valor)` donde `tipo` es `dict`, `list`, `str`, `int`, `float`, `bool` o `none`. Si el JSON es inválido, retorna `('error', 'JSON_INVALIDO')`. Debe distinguir correctamente que `true` y `false` son booleanos, no enteros.",
+                "casos_prueba": [
+                    {
+                        "input": "print(reconstruir_entidad_json('{\"x\":1}'))",
+                        "output": "('dict', {'x': 1})"
+                    },
+                    {
+                        "input": "print(reconstruir_entidad_json('[1,2,3]'))",
+                        "output": "('list', [1, 2, 3])"
+                    },
+                    {
+                        "input": "print(reconstruir_entidad_json('\"neo\"'))",
+                        "output": "('str', 'neo')"
+                    },
+                    {
+                        "input": "print(reconstruir_entidad_json('42'))",
+                        "output": "('int', 42)"
+                    },
+                    {
+                        "input": "print(reconstruir_entidad_json('-3.5'))",
+                        "output": "('float', -3.5)"
+                    },
+                    {
+                        "input": "print(reconstruir_entidad_json('true'))",
+                        "output": "('bool', True)"
+                    },
+                    {
+                        "input": "print(reconstruir_entidad_json('null'))",
+                        "output": "('none', None)"
+                    },
+                    {
+                        "input": "print(reconstruir_entidad_json('{mal json}'))",
+                        "output": "('error', 'JSON_INVALIDO')"
+                    },
+                    {
+                        "input": "print(reconstruir_entidad_json('[]'))",
+                        "output": "('list', [])"
+                    },
+                    {
+                        "input": "print(reconstruir_entidad_json('{\"a\":[true,null,-1]}'))",
+                        "output": "('dict', {'a': [True, None, -1]})"
+                    }
+                ]
+            },
+            {
+                "titulo": "3. Validador de Puertos Orbitales",
+                "objetivo": "Implementa `validar_socket_orbital(ip, puerto)`. Antes de abrir un canal entre naves, BeyondQuest debe verificar direcciones IPv4 y puertos. La IP debe tener exactamente cuatro octetos numéricos entre 0 y 255, sin signos negativos ni texto. El puerto debe ser entero entre 0 y 65535. Retorna `OK:<ip>:<puerto>` si todo es válido. Si la IP falla retorna `IP_INVALIDA`; si el puerto falla retorna `PUERTO_INVALIDO`; si ambos fallan, prioriza `IP_INVALIDA`.",
+                "casos_prueba": [
+                    {
+                        "input": "print(validar_socket_orbital('127.0.0.1', 8080))",
+                        "output": "OK:127.0.0.1:8080"
+                    },
+                    {
+                        "input": "print(validar_socket_orbital('192.168.1.10', 0))",
+                        "output": "OK:192.168.1.10:0"
+                    },
+                    {
+                        "input": "print(validar_socket_orbital('255.255.255.255', 65535))",
+                        "output": "OK:255.255.255.255:65535"
+                    },
+                    {
+                        "input": "print(validar_socket_orbital('256.1.1.1', 80))",
+                        "output": "IP_INVALIDA"
+                    },
+                    {
+                        "input": "print(validar_socket_orbital('10.0.0', 80))",
+                        "output": "IP_INVALIDA"
+                    },
+                    {
+                        "input": "print(validar_socket_orbital('10.0.0.a', 80))",
+                        "output": "IP_INVALIDA"
+                    },
+                    {
+                        "input": "print(validar_socket_orbital('10.0.0.1', -1))",
+                        "output": "PUERTO_INVALIDO"
+                    },
+                    {
+                        "input": "print(validar_socket_orbital('10.0.0.1', 65536))",
+                        "output": "PUERTO_INVALIDO"
+                    },
+                    {
+                        "input": "print(validar_socket_orbital('', 80))",
+                        "output": "IP_INVALIDA"
+                    },
+                    {
+                        "input": "print(validar_socket_orbital('1.2.3.4', '80'))",
+                        "output": "PUERTO_INVALIDO"
+                    }
+                ]
+            },
+            {
+                "titulo": "4. Selección de Protocolo de Transmisión",
+                "objetivo": "Implementa `seleccionar_protocolo(mision)`. Cada misión llega como diccionario con las llaves opcionales `requiere_orden`, `requiere_confirmacion`, `baja_latencia` y `cifrado`. Si requiere orden o confirmación, la base usa TCP; si no, usa UDP. Si además `cifrado` es verdadero, retorna `TCP+TLS` o `UDP+DTLS`. Si `baja_latencia` es verdadera y no requiere orden ni confirmación, debe preferirse UDP. Valores ausentes se consideran `False`.",
+                "casos_prueba": [
+                    {
+                        "input": "print(seleccionar_protocolo({'requiere_orden':True}))",
+                        "output": "TCP"
+                    },
+                    {
+                        "input": "print(seleccionar_protocolo({'requiere_confirmacion':True,'cifrado':True}))",
+                        "output": "TCP+TLS"
+                    },
+                    {
+                        "input": "print(seleccionar_protocolo({'baja_latencia':True}))",
+                        "output": "UDP"
+                    },
+                    {
+                        "input": "print(seleccionar_protocolo({'baja_latencia':True,'cifrado':True}))",
+                        "output": "UDP+DTLS"
+                    },
+                    {
+                        "input": "print(seleccionar_protocolo({}))",
+                        "output": "UDP"
+                    },
+                    {
+                        "input": "print(seleccionar_protocolo({'requiere_orden':False,'requiere_confirmacion':False,'cifrado':False}))",
+                        "output": "UDP"
+                    },
+                    {
+                        "input": "print(seleccionar_protocolo({'requiere_orden':True,'baja_latencia':True}))",
+                        "output": "TCP"
+                    },
+                    {
+                        "input": "print(seleccionar_protocolo({'requiere_confirmacion':True,'baja_latencia':True,'cifrado':False}))",
+                        "output": "TCP"
+                    },
+                    {
+                        "input": "print(seleccionar_protocolo({'cifrado':True}))",
+                        "output": "UDP+DTLS"
+                    },
+                    {
+                        "input": "print(seleccionar_protocolo({'requiere_orden':0,'requiere_confirmacion':1,'cifrado':1}))",
+                        "output": "TCP+TLS"
+                    }
+                ]
+            },
+            {
+                "titulo": "5. Cartógrafo de URLs del Nexus",
+                "objetivo": "Implementa `analizar_url_nexus(url)`. La función debe descomponer una URL en una tupla `(scheme, host, port, path, query_count)`. Si no existe puerto explícito, usa 443 para `https`, 80 para `http` y `None` para otros esquemas. El path vacío debe normalizarse como `/`. `query_count` es la cantidad de parámetros presentes después de `?`, ignorando una query vacía. No debes realizar requests reales; solo analizar el string.",
+                "casos_prueba": [
+                    {
+                        "input": "print(analizar_url_nexus('https://api.neon.com/users?id=1&sort=asc'))",
+                        "output": "('https', 'api.neon.com', 443, '/users', 2)"
+                    },
+                    {
+                        "input": "print(analizar_url_nexus('http://localhost:5000/'))",
+                        "output": "('http', 'localhost', 5000, '/', 0)"
+                    },
+                    {
+                        "input": "print(analizar_url_nexus('https://x.io'))",
+                        "output": "('https', 'x.io', 443, '/', 0)"
+                    },
+                    {
+                        "input": "print(analizar_url_nexus('http://x.io/a/b?z=9'))",
+                        "output": "('http', 'x.io', 80, '/a/b', 1)"
+                    },
+                    {
+                        "input": "print(analizar_url_nexus('ftp://files.mars.net/data'))",
+                        "output": "('ftp', 'files.mars.net', None, '/data', 0)"
+                    },
+                    {
+                        "input": "print(analizar_url_nexus('https://host:8443/path?q=1&q=2'))",
+                        "output": "('https', 'host', 8443, '/path', 2)"
+                    },
+                    {
+                        "input": "print(analizar_url_nexus('http://127.0.0.1:8080/api/v1'))",
+                        "output": "('http', '127.0.0.1', 8080, '/api/v1', 0)"
+                    },
+                    {
+                        "input": "print(analizar_url_nexus('https://dominio.cl/?'))",
+                        "output": "('https', 'dominio.cl', 443, '/', 0)"
+                    },
+                    {
+                        "input": "print(analizar_url_nexus('https://dominio.cl/?a=1&b='))",
+                        "output": "('https', 'dominio.cl', 443, '/', 2)"
+                    },
+                    {
+                        "input": "print(analizar_url_nexus('custom://node'))",
+                        "output": "('custom', 'node', None, '/', 0)"
+                    }
+                ]
+            },
+            {
+                "titulo": "6. Intérprete de Estados HTTP",
+                "objetivo": "Implementa `clasificar_estado_http(codigo)`. La central de monitoreo recibe códigos HTTP y debe clasificarlos. Retorna `informativo` para 100-199, `exito` para 200-299, `redireccion` para 300-399, `error_cliente` para 400-499, `error_servidor` para 500-599 y `desconocido` para cualquier otro valor o tipo no entero.",
+                "casos_prueba": [
+                    {
+                        "input": "print(clasificar_estado_http(200))",
+                        "output": "exito"
+                    },
+                    {
+                        "input": "print(clasificar_estado_http(201))",
+                        "output": "exito"
+                    },
+                    {
+                        "input": "print(clasificar_estado_http(301))",
+                        "output": "redireccion"
+                    },
+                    {
+                        "input": "print(clasificar_estado_http(404))",
+                        "output": "error_cliente"
+                    },
+                    {
+                        "input": "print(clasificar_estado_http(500))",
+                        "output": "error_servidor"
+                    },
+                    {
+                        "input": "print(clasificar_estado_http(100))",
+                        "output": "informativo"
+                    },
+                    {
+                        "input": "print(clasificar_estado_http(599))",
+                        "output": "error_servidor"
+                    },
+                    {
+                        "input": "print(clasificar_estado_http(99))",
+                        "output": "desconocido"
+                    },
+                    {
+                        "input": "print(clasificar_estado_http(600))",
+                        "output": "desconocido"
+                    },
+                    {
+                        "input": "print(clasificar_estado_http('200'))",
+                        "output": "desconocido"
+                    }
+                ]
+            },
+            {
+                "titulo": "7. Constructor de Consultas GET Ciberespaciales",
+                "objetivo": "Implementa `construir_get_ciber(base, endpoint, params)`. Debe unir una URL base y un endpoint evitando dobles `/`, y agregar query params ordenados alfabéticamente por llave. Los valores deben convertirse a string. Si `params` está vacío o es `None`, no agregues `?`. Si el endpoint viene vacío, conserva solo la base normalizada sin `/` final adicional.",
+                "casos_prueba": [
+                    {
+                        "input": "print(construir_get_ciber('https://api.neo.com/','users',{'page':2,'q':'ana'}))",
+                        "output": "https://api.neo.com/users?page=2&q=ana"
+                    },
+                    {
+                        "input": "print(construir_get_ciber('https://api.neo.com','/users',{'q':'ana','page':2}))",
+                        "output": "https://api.neo.com/users?page=2&q=ana"
+                    },
+                    {
+                        "input": "print(construir_get_ciber('https://api.neo.com/','',{}))",
+                        "output": "https://api.neo.com"
+                    },
+                    {
+                        "input": "print(construir_get_ciber('https://api.neo.com','products',None))",
+                        "output": "https://api.neo.com/products"
+                    },
+                    {
+                        "input": "print(construir_get_ciber('http://localhost:5000/','api/v1',{'z':0,'a':1}))",
+                        "output": "http://localhost:5000/api/v1?a=1&z=0"
+                    },
+                    {
+                        "input": "print(construir_get_ciber('http://x','/a/b/',{'k':'v'}))",
+                        "output": "http://x/a/b/?k=v"
+                    },
+                    {
+                        "input": "print(construir_get_ciber('http://x/','/a',{'n':-1}))",
+                        "output": "http://x/a?n=-1"
+                    },
+                    {
+                        "input": "print(construir_get_ciber('http://x','a',{'ok':True}))",
+                        "output": "http://x/a?ok=True"
+                    },
+                    {
+                        "input": "print(construir_get_ciber('http://x','a',{'empty':''}))",
+                        "output": "http://x/a?empty="
+                    },
+                    {
+                        "input": "print(construir_get_ciber('http://x/','/',{}))",
+                        "output": "http://x"
+                    }
+                ]
+            },
+            {
+                "titulo": "8. Decodificador de Respuestas API",
+                "objetivo": "Implementa `procesar_respuesta_api(respuesta)`. Recibirás un diccionario que simula una respuesta HTTP con `status_code`, `json` y opcionalmente `error`. Si el código está entre 200 y 299, retorna `('ok', data)`. Si es 404 retorna `('not_found', None)`. Si es 429 retorna `('retry', segundos)`, usando `retry_after` si existe o 1 por defecto. Para otros códigos retorna `('error', codigo)`. Si falta `status_code`, retorna `('error', 'SIN_STATUS')`.",
+                "casos_prueba": [
+                    {
+                        "input": "print(procesar_respuesta_api({'status_code':200,'json':{'id':1}}))",
+                        "output": "('ok', {'id': 1})"
+                    },
+                    {
+                        "input": "print(procesar_respuesta_api({'status_code':201,'json':[1,2]}))",
+                        "output": "('ok', [1, 2])"
+                    },
+                    {
+                        "input": "print(procesar_respuesta_api({'status_code':204,'json':None}))",
+                        "output": "('ok', None)"
+                    },
+                    {
+                        "input": "print(procesar_respuesta_api({'status_code':404,'json':{'msg':'x'}}))",
+                        "output": "('not_found', None)"
+                    },
+                    {
+                        "input": "print(procesar_respuesta_api({'status_code':429,'retry_after':5}))",
+                        "output": "('retry', 5)"
+                    },
+                    {
+                        "input": "print(procesar_respuesta_api({'status_code':429}))",
+                        "output": "('retry', 1)"
+                    },
+                    {
+                        "input": "print(procesar_respuesta_api({'status_code':500,'json':{}}))",
+                        "output": "('error', 500)"
+                    },
+                    {
+                        "input": "print(procesar_respuesta_api({}))",
+                        "output": "('error', 'SIN_STATUS')"
+                    },
+                    {
+                        "input": "print(procesar_respuesta_api({'status_code':399,'json':'redir'}))",
+                        "output": "('error', 399)"
+                    },
+                    {
+                        "input": "print(procesar_respuesta_api({'status_code':299,'json':'limite'}))",
+                        "output": "('ok', 'limite')"
+                    }
+                ]
+            },
+            {
+                "titulo": "9. Paquete POST con Credencial de Plasma",
+                "objetivo": "Implementa `preparar_post_plasma(payload, token)`. La nave cliente debe preparar un paquete de envío a una API. Retorna un diccionario con dos llaves: `headers` y `body`. `headers` debe incluir `Content-Type: application/json`; si `token` no es vacío ni `None`, agrega `Authorization: Bearer <token>`. `body` debe ser el payload serializado en JSON canónico con llaves ordenadas y sin espacios. Si el payload no es un diccionario, retorna `{'error': 'PAYLOAD_INVALIDO'}`.",
+                "casos_prueba": [
+                    {
+                        "input": "print(preparar_post_plasma({'a':1}, 'tok'))",
+                        "output": "{'headers': {'Content-Type': 'application/json', 'Authorization': 'Bearer tok'}, 'body': '{\"a\":1}'}"
+                    },
+                    {
+                        "input": "print(preparar_post_plasma({'b':2,'a':1}, None))",
+                        "output": "{'headers': {'Content-Type': 'application/json'}, 'body': '{\"a\":1,\"b\":2}'}"
+                    },
+                    {
+                        "input": "print(preparar_post_plasma({}, 'abc'))",
+                        "output": "{'headers': {'Content-Type': 'application/json', 'Authorization': 'Bearer abc'}, 'body': '{}'}"
+                    },
+                    {
+                        "input": "print(preparar_post_plasma({'ok':True}, ''))",
+                        "output": "{'headers': {'Content-Type': 'application/json'}, 'body': '{\"ok\":true}'}"
+                    },
+                    {
+                        "input": "print(preparar_post_plasma({'n':-1}, 't'))",
+                        "output": "{'headers': {'Content-Type': 'application/json', 'Authorization': 'Bearer t'}, 'body': '{\"n\":-1}'}"
+                    },
+                    {
+                        "input": "print(preparar_post_plasma([1,2], 't'))",
+                        "output": "{'error': 'PAYLOAD_INVALIDO'}"
+                    },
+                    {
+                        "input": "print(preparar_post_plasma('x', 't'))",
+                        "output": "{'error': 'PAYLOAD_INVALIDO'}"
+                    },
+                    {
+                        "input": "print(preparar_post_plasma({'items':[3,1]}, 'z'))",
+                        "output": "{'headers': {'Content-Type': 'application/json', 'Authorization': 'Bearer z'}, 'body': '{\"items\":[3,1]}'}"
+                    },
+                    {
+                        "input": "print(preparar_post_plasma({'meta':{'z':0,'a':1}}, 'z'))",
+                        "output": "{'headers': {'Content-Type': 'application/json', 'Authorization': 'Bearer z'}, 'body': '{\"meta\":{\"a\":1,\"z\":0}}'}"
+                    },
+                    {
+                        "input": "print(preparar_post_plasma({'none':None}, None))",
+                        "output": "{'headers': {'Content-Type': 'application/json'}, 'body': '{\"none\":null}'}"
+                    }
+                ]
+            },
+            {
+                "titulo": "10. Cliente GitHub de la Nebulosa",
+                "objetivo": "Implementa `resumir_repositorios_nave(respuesta)`. Recibe una respuesta simulada de una API de repositorios con `status_code` y `json`. Si el status no es 200, retorna `ERROR:<codigo>`. Si es 200, `json` será una lista de diccionarios con `name`, `stargazers_count` y `private`. Debes retornar una lista con los nombres de repositorios públicos ordenados por más estrellas y luego alfabéticamente. Si faltan estrellas, usa 0; si falta `private`, asume público.",
+                "casos_prueba": [
+                    {
+                        "input": "print(resumir_repositorios_nave({'status_code':200,'json':[{'name':'a','stargazers_count':5,'private':False},{'name':'b','stargazers_count':7,'private':False}]}))",
+                        "output": "['b', 'a']"
+                    },
+                    {
+                        "input": "print(resumir_repositorios_nave({'status_code':404,'json':[]}))",
+                        "output": "ERROR:404"
+                    },
+                    {
+                        "input": "print(resumir_repositorios_nave({'status_code':200,'json':[]}))",
+                        "output": "[]"
+                    },
+                    {
+                        "input": "print(resumir_repositorios_nave({'status_code':200,'json':[{'name':'secret','stargazers_count':100,'private':True},{'name':'open','stargazers_count':1,'private':False}]}))",
+                        "output": "['open']"
+                    },
+                    {
+                        "input": "print(resumir_repositorios_nave({'status_code':200,'json':[{'name':'z'},{'name':'a'}]}))",
+                        "output": "['a', 'z']"
+                    },
+                    {
+                        "input": "print(resumir_repositorios_nave({'status_code':200,'json':[{'name':'x','stargazers_count':2},{'name':'a','stargazers_count':2}]}))",
+                        "output": "['a', 'x']"
+                    },
+                    {
+                        "input": "print(resumir_repositorios_nave({'status_code':500,'json':[{'name':'x'}]}))",
+                        "output": "ERROR:500"
+                    },
+                    {
+                        "input": "print(resumir_repositorios_nave({'status_code':200,'json':[{'name':'neg','stargazers_count':-1},{'name':'zero','stargazers_count':0}]}))",
+                        "output": "['zero', 'neg']"
+                    },
+                    {
+                        "input": "print(resumir_repositorios_nave({'status_code':200,'json':[{'name':'solo','private':False}]}))",
+                        "output": "['solo']"
+                    },
+                    {
+                        "input": "print(resumir_repositorios_nave({'status_code':200,'json':[{'name':'p','private':True}]}))",
+                        "output": "[]"
+                    }
+                ]
+            },
+            {
+                "titulo": "11. Router Flask del Astropuerto",
+                "objetivo": "Implementa `router_astropuerto(method, path, body=None, args=None)`. Simula rutas de una API Flask sin levantar servidor real. Debe responder: `GET /` -> `(200, {'msg':'online'})`; `GET /pilotos/<nombre>` -> `(200, {'piloto': nombre})`; `GET /buscar` usa `args['q']` y retorna `(200, {'q': valor})`, o `(400, {'error':'FALTA_Q'})`; `POST /pilotos` requiere body con `nombre` y retorna `(201, {'creado': nombre})`; cualquier otro caso retorna `(404, {'error':'NO_ENCONTRADO'})`. El método debe ser sensible a mayúsculas.",
+                "casos_prueba": [
+                    {
+                        "input": "print(router_astropuerto('GET','/'))",
+                        "output": "(200, {'msg': 'online'})"
+                    },
+                    {
+                        "input": "print(router_astropuerto('GET','/pilotos/Neo'))",
+                        "output": "(200, {'piloto': 'Neo'})"
+                    },
+                    {
+                        "input": "print(router_astropuerto('GET','/buscar', args={'q':'nave'}))",
+                        "output": "(200, {'q': 'nave'})"
+                    },
+                    {
+                        "input": "print(router_astropuerto('GET','/buscar', args={}))",
+                        "output": "(400, {'error': 'FALTA_Q'})"
+                    },
+                    {
+                        "input": "print(router_astropuerto('POST','/pilotos', body={'nombre':'Trinity'}))",
+                        "output": "(201, {'creado': 'Trinity'})"
+                    },
+                    {
+                        "input": "print(router_astropuerto('POST','/pilotos', body={}))",
+                        "output": "(400, {'error': 'FALTA_NOMBRE'})"
+                    },
+                    {
+                        "input": "print(router_astropuerto('DELETE','/pilotos/Neo'))",
+                        "output": "(404, {'error': 'NO_ENCONTRADO'})"
+                    },
+                    {
+                        "input": "print(router_astropuerto('get','/'))",
+                        "output": "(404, {'error': 'NO_ENCONTRADO'})"
+                    },
+                    {
+                        "input": "print(router_astropuerto('GET','/pilotos/'))",
+                        "output": "(404, {'error': 'NO_ENCONTRADO'})"
+                    },
+                    {
+                        "input": "print(router_astropuerto('GET','/x'))",
+                        "output": "(404, {'error': 'NO_ENCONTRADO'})"
+                    }
+                ]
+            },
+            {
+                "titulo": "12. Respuestas Personalizadas del Servidor Lunar",
+                "objetivo": "Implementa `crear_respuesta_lunar(data, status=200)`. Esta función simula `jsonify` con control de errores. Si `status` no es entero entre 100 y 599, usa 500. Si `data` no puede representarse como diccionario o lista, envuélvelo como `{'data': data}`. Retorna una tupla `(status, body_json)` donde `body_json` es JSON canónico sin espacios y con llaves ordenadas. Debe manejar `None`, listas, diccionarios y strings.",
+                "casos_prueba": [
+                    {
+                        "input": "print(crear_respuesta_lunar({'b':2,'a':1}, 200))",
+                        "output": "(200, '{\"a\":1,\"b\":2}')"
+                    },
+                    {
+                        "input": "print(crear_respuesta_lunar([1,2], 201))",
+                        "output": "(201, '[1,2]')"
+                    },
+                    {
+                        "input": "print(crear_respuesta_lunar('ok', 200))",
+                        "output": "(200, '{\"data\":\"ok\"}')"
+                    },
+                    {
+                        "input": "print(crear_respuesta_lunar(None, 204))",
+                        "output": "(204, '{\"data\":null}')"
+                    },
+                    {
+                        "input": "print(crear_respuesta_lunar({'error':'x'}, 404))",
+                        "output": "(404, '{\"error\":\"x\"}')"
+                    },
+                    {
+                        "input": "print(crear_respuesta_lunar({}, 99))",
+                        "output": "(500, '{}')"
+                    },
+                    {
+                        "input": "print(crear_respuesta_lunar({}, 600))",
+                        "output": "(500, '{}')"
+                    },
+                    {
+                        "input": "print(crear_respuesta_lunar({'n':-1}, '200'))",
+                        "output": "(500, '{\"n\":-1}')"
+                    },
+                    {
+                        "input": "print(crear_respuesta_lunar({'meta':{'z':0,'a':1}}, 202))",
+                        "output": "(202, '{\"meta\":{\"a\":1,\"z\":0}}')"
+                    },
+                    {
+                        "input": "print(crear_respuesta_lunar(True, 200))",
+                        "output": "(200, '{\"data\":true}')"
+                    }
+                ]
+            },
+            {
+                "titulo": "13. Pool de Requests al Cinturón de Kuiper",
+                "objetivo": "Implementa `planificar_pool_requests(duraciones, max_workers)`. Para simular `ThreadPoolExecutor` sin usar internet, cada número representa la duración de una request. Con ejecución concurrente por lotes de tamaño `max_workers`, el tiempo total es la suma del máximo de cada lote. Si `max_workers` es menor o igual a 0, usa 1. Las duraciones negativas se tratan como 0. Retorna el tiempo total simulado.",
+                "casos_prueba": [
+                    {
+                        "input": "print(planificar_pool_requests([3,2,5,1], 2))",
+                        "output": "8"
+                    },
+                    {
+                        "input": "print(planificar_pool_requests([3,2,5,1], 4))",
+                        "output": "5"
+                    },
+                    {
+                        "input": "print(planificar_pool_requests([], 3))",
+                        "output": "0"
+                    },
+                    {
+                        "input": "print(planificar_pool_requests([1,1,1], 1))",
+                        "output": "3"
+                    },
+                    {
+                        "input": "print(planificar_pool_requests([10], 5))",
+                        "output": "10"
+                    },
+                    {
+                        "input": "print(planificar_pool_requests([5,4,3,2,1], 2))",
+                        "output": "9"
+                    },
+                    {
+                        "input": "print(planificar_pool_requests([5,-4,3], 2))",
+                        "output": "8"
+                    },
+                    {
+                        "input": "print(planificar_pool_requests([0,0,0], 2))",
+                        "output": "0"
+                    },
+                    {
+                        "input": "print(planificar_pool_requests([2,9,1,8,3], 0))",
+                        "output": "23"
+                    },
+                    {
+                        "input": "print(planificar_pool_requests([7,6,5,4,3,2], 3))",
+                        "output": "11"
+                    }
+                ]
+            },
+            {
+                "titulo": "14. Defensa contra Race Conditions",
+                "objetivo": "Implementa `simular_actualizacion_recurso(operaciones, usar_lock)`. Cada operación es una tupla `(usuario, delta)`. El recurso parte en 0. Si `usar_lock` es `True`, aplica todos los deltas de forma segura y retorna `('seguro', total)`. Si `usar_lock` es `False`, simula una condición de carrera simplificada: por cada usuario, solo cuenta su último delta, como si sus escrituras previas se perdieran; retorna `('riesgo', total_final)`. Debe soportar deltas negativos, operaciones vacías y usuarios repetidos.",
+                "casos_prueba": [
+                    {
+                        "input": "print(simular_actualizacion_recurso([('a',1),('b',2),('a',3)], True))",
+                        "output": "('seguro', 6)"
+                    },
+                    {
+                        "input": "print(simular_actualizacion_recurso([('a',1),('b',2),('a',3)], False))",
+                        "output": "('riesgo', 5)"
+                    },
+                    {
+                        "input": "print(simular_actualizacion_recurso([], True))",
+                        "output": "('seguro', 0)"
+                    },
+                    {
+                        "input": "print(simular_actualizacion_recurso([], False))",
+                        "output": "('riesgo', 0)"
+                    },
+                    {
+                        "input": "print(simular_actualizacion_recurso([('u',-5),('u',2)], True))",
+                        "output": "('seguro', -3)"
+                    },
+                    {
+                        "input": "print(simular_actualizacion_recurso([('u',-5),('u',2)], False))",
+                        "output": "('riesgo', 2)"
+                    },
+                    {
+                        "input": "print(simular_actualizacion_recurso([('a',1),('b',1),('c',1)], False))",
+                        "output": "('riesgo', 3)"
+                    },
+                    {
+                        "input": "print(simular_actualizacion_recurso([('a',10),('b',-3),('b',4)], False))",
+                        "output": "('riesgo', 14)"
+                    },
+                    {
+                        "input": "print(simular_actualizacion_recurso([('a',0),('a',0)], False))",
+                        "output": "('riesgo', 0)"
+                    },
+                    {
+                        "input": "print(simular_actualizacion_recurso([('x',100),('y',-50),('x',-20)], True))",
+                        "output": "('seguro', 30)"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "titulo": "Semana 11: Protocolos Binarios de la Red Profunda",
+        "tipo": "Sets",
+        "contenido": "### Resumen teórico\nLa misión aborda persistencia binaria con `pickle`, representación de información como `bytes`, codificación/decodificación de texto, mutabilidad mediante `bytearray`, lectura por chunks y transformación de números a bytes. En sistemas reales, los datos enviados por red siempre viajan como bytes, por lo que es clave distinguir entre texto, objetos serializados y flujos binarios.\n\nEn networking con Python, los sockets TCP siguen una secuencia orientada a conexión (`socket`, `connect`/`bind`/`listen`/`accept`, `sendall`, `recv`, `close`) y requieren protocolos de aplicación para separar mensajes dentro del stream. UDP, en cambio, usa datagramas independientes con `sendto` y `recvfrom`, sin conexión previa ni garantía de orden o entrega.\n\nReglas de oro: nunca deserialices pickles de origen desconocido, valida tamaño y completitud de payloads antes de procesarlos, usa chunks para archivos grandes, define framing explícito para mensajes TCP y diseña reensamblado tolerante a duplicados o desorden cuando trabajes con UDP.",
+        "preguntas": [
+            {
+                "titulo": "1. Cápsulas Pickle del Archivo Helios",
+                "objetivo": "Implementa `auditar_capsulas_pickle(objetos)`. En la bóveda Helios, cada objeto debe serializarse con `pickle.dumps` y recuperarse con `pickle.loads`. Para cada objeto recibido, retorna una tupla `(tipo_recuperado, conserva_valor)`, donde `tipo_recuperado` es el nombre de la clase del objeto reconstruido y `conserva_valor` indica si el valor recuperado es igual al original. Debes preservar el orden de entrada y manejar listas vacías.",
+                "casos_prueba": [
+                    {
+                        "input": "print(auditar_capsulas_pickle([('neo', 7), [1, 2], {'x': 3}]))",
+                        "output": "[('tuple', True), ('list', True), ('dict', True)]"
+                    },
+                    {
+                        "input": "print(auditar_capsulas_pickle([]))",
+                        "output": "[]"
+                    },
+                    {
+                        "input": "print(auditar_capsulas_pickle([None, True, False]))",
+                        "output": "[('NoneType', True), ('bool', True), ('bool', True)]"
+                    },
+                    {
+                        "input": "print(auditar_capsulas_pickle([0, -5, 999999]))",
+                        "output": "[('int', True), ('int', True), ('int', True)]"
+                    },
+                    {
+                        "input": "print(auditar_capsulas_pickle(['α', 'red profunda']))",
+                        "output": "[('str', True), ('str', True)]"
+                    },
+                    {
+                        "input": "print(auditar_capsulas_pickle([(1, 2, 3)]))",
+                        "output": "[('tuple', True)]"
+                    },
+                    {
+                        "input": "print(auditar_capsulas_pickle([{1, 2, 3}]))",
+                        "output": "[('set', True)]"
+                    },
+                    {
+                        "input": "print(auditar_capsulas_pickle([{'a': [1, 2], 'b': {'c': 3}}]))",
+                        "output": "[('dict', True)]"
+                    },
+                    {
+                        "input": "print(auditar_capsulas_pickle([b'abc']))",
+                        "output": "[('bytes', True)]"
+                    },
+                    {
+                        "input": "print(auditar_capsulas_pickle([[{'id': 1}, {'id': 2}], {'ok': True}]))",
+                        "output": "[('list', True), ('dict', True)]"
+                    }
+                ]
+            },
+            {
+                "titulo": "2. Firewall Anti-Pickle de Nyx",
+                "objetivo": "Implementa `cargar_pickles_confiables(paquetes, fuentes_permitidas)`. Cada paquete es una tupla `(fuente, payload)`, donde `payload` debería ser bytes generados por `pickle.dumps`. Si la fuente no está permitida, agrega `'bloqueado'`. Si la fuente está permitida pero el payload no puede deserializarse, agrega `'corrupto'`. Si todo es válido, agrega el objeto recuperado. Debes mantener el orden original y no intentar cargar datos de fuentes no permitidas.",
+                "casos_prueba": [
+                    {
+                        "input": "print(cargar_pickles_confiables([('orbital', __import__('pickle').dumps({'hp': 10})), ('pirata', __import__('pickle').dumps([1, 2]))], {'orbital'}))",
+                        "output": "[{'hp': 10}, 'bloqueado']"
+                    },
+                    {
+                        "input": "print(cargar_pickles_confiables([], {'orbital'}))",
+                        "output": "[]"
+                    },
+                    {
+                        "input": "print(cargar_pickles_confiables([('x', b'no-pickle')], {'x'}))",
+                        "output": "['corrupto']"
+                    },
+                    {
+                        "input": "print(cargar_pickles_confiables([('x', __import__('pickle').dumps(0))], set()))",
+                        "output": "['bloqueado']"
+                    },
+                    {
+                        "input": "print(cargar_pickles_confiables([('a', __import__('pickle').dumps(-5)), ('a', b'bad')], {'a'}))",
+                        "output": "[-5, 'corrupto']"
+                    },
+                    {
+                        "input": "print(cargar_pickles_confiables([('a', __import__('pickle').dumps('neo')), ('b', __import__('pickle').dumps('trinity'))], {'a', 'b'}))",
+                        "output": "['neo', 'trinity']"
+                    },
+                    {
+                        "input": "print(cargar_pickles_confiables([('b', __import__('pickle').dumps([3])), ('a', __import__('pickle').dumps([1, 2]))], {'a'}))",
+                        "output": "['bloqueado', [1, 2]]"
+                    },
+                    {
+                        "input": "print(cargar_pickles_confiables([('core', __import__('pickle').dumps(None))], {'core'}))",
+                        "output": "[None]"
+                    },
+                    {
+                        "input": "print(cargar_pickles_confiables([('core', __import__('pickle').dumps({'z': [1]})), ('core', __import__('pickle').dumps(True))], {'core'}))",
+                        "output": "[{'z': [1]}, True]"
+                    },
+                    {
+                        "input": "print(cargar_pickles_confiables([('ghost', b''), ('ghost', __import__('pickle').dumps('ok'))], {'ghost'}))",
+                        "output": "['corrupto', 'ok']"
+                    }
+                ]
+            },
+            {
+                "titulo": "3. Codificador de Balizas UTF",
+                "objetivo": "Implementa `codificar_balizas(mensajes, encoding)`. Cada mensaje debe codificarse usando el encoding indicado y representarse como string hexadecimal mediante `.hex()`. Si un mensaje no puede codificarse con ese encoding, agrega `'ERROR'` para ese elemento. El sistema debe conservar espacios, símbolos y caracteres Unicode cuando el encoding lo permita.",
+                "casos_prueba": [
+                    {
+                        "input": "print(codificar_balizas(['A', 'BC'], 'utf-8'))",
+                        "output": "['41', '4243']"
+                    },
+                    {
+                        "input": "print(codificar_balizas([], 'utf-8'))",
+                        "output": "[]"
+                    },
+                    {
+                        "input": "print(codificar_balizas(['á'], 'utf-8'))",
+                        "output": "['c3a1']"
+                    },
+                    {
+                        "input": "print(codificar_balizas(['á'], 'ascii'))",
+                        "output": "['ERROR']"
+                    },
+                    {
+                        "input": "print(codificar_balizas([''], 'utf-8'))",
+                        "output": "['']"
+                    },
+                    {
+                        "input": "print(codificar_balizas(['π'], 'utf-8'))",
+                        "output": "['cf80']"
+                    },
+                    {
+                        "input": "print(codificar_balizas(['neo city'], 'utf-8'))",
+                        "output": "['6e656f2063697479']"
+                    },
+                    {
+                        "input": "print(codificar_balizas(['ñ', 'n'], 'latin-1'))",
+                        "output": "['f1', '6e']"
+                    },
+                    {
+                        "input": "print(codificar_balizas(['™'], 'latin-1'))",
+                        "output": "['ERROR']"
+                    },
+                    {
+                        "input": "print(codificar_balizas(['0', '🚀'], 'utf-8'))",
+                        "output": "['30', 'f09f9a80']"
+                    }
+                ]
+            },
+            {
+                "titulo": "4. Reconstrucción de Paquetes Hexa-Sombra",
+                "objetivo": "Implementa `reconstruir_mensaje_hex(chunks_hex, encoding='utf-8')`. Recibirás fragmentos hexadecimales que representan bytes consecutivos. Debes convertir cada fragmento con `bytes.fromhex`, concatenarlos y decodificar el resultado con el encoding indicado. Si algún fragmento no es hexadecimal válido o si la decodificación falla, retorna `'CORRUPTO'`. Si no hay chunks, retorna string vacío.",
+                "casos_prueba": [
+                    {
+                        "input": "print(reconstruir_mensaje_hex(['486f', '6c61']))",
+                        "output": "Hola"
+                    },
+                    {
+                        "input": "print(reconstruir_mensaje_hex([]))",
+                        "output": ""
+                    },
+                    {
+                        "input": "print(reconstruir_mensaje_hex(['c3', 'a1']))",
+                        "output": "á"
+                    },
+                    {
+                        "input": "print(reconstruir_mensaje_hex(['zz']))",
+                        "output": "CORRUPTO"
+                    },
+                    {
+                        "input": "print(reconstruir_mensaje_hex(['f1'], 'latin-1'))",
+                        "output": "ñ"
+                    },
+                    {
+                        "input": "print(reconstruir_mensaje_hex(['f1'], 'utf-8'))",
+                        "output": "CORRUPTO"
+                    },
+                    {
+                        "input": "print(reconstruir_mensaje_hex(['', '41']))",
+                        "output": "A"
+                    },
+                    {
+                        "input": "print(reconstruir_mensaje_hex(['30', '31', '32']))",
+                        "output": "012"
+                    },
+                    {
+                        "input": "print(reconstruir_mensaje_hex(['f09f', '9a80']))",
+                        "output": "🚀"
+                    },
+                    {
+                        "input": "print(reconstruir_mensaje_hex(['e2', '84', 'a2']))",
+                        "output": "™"
+                    }
+                ]
+            },
+            {
+                "titulo": "5. Cirugía de Bytearray en el Núcleo",
+                "objetivo": "Implementa `reparar_firma_binaria(data, operaciones)`. Convierte `data` en `bytearray` y aplica operaciones en orden. Las operaciones son tuplas: `('set', indice, valor)`, `('xor', indice, mascara)` y `('add', indice, delta)`. Si el índice está fuera de rango, ignora la operación. En `set`, el valor debe quedar entre 0 y 255 usando `valor % 256`; en `add`, suma y aplica módulo 256; en `xor`, aplica XOR con `mascara % 256`. Retorna una lista de enteros final.",
+                "casos_prueba": [
+                    {
+                        "input": "print(reparar_firma_binaria([1, 2, 3], [('set', 1, 9), ('add', 2, 5)]))",
+                        "output": "[1, 9, 8]"
+                    },
+                    {
+                        "input": "print(reparar_firma_binaria([], [('set', 0, 1)]))",
+                        "output": "[]"
+                    },
+                    {
+                        "input": "print(reparar_firma_binaria([255], [('add', 0, 1)]))",
+                        "output": "[0]"
+                    },
+                    {
+                        "input": "print(reparar_firma_binaria([0], [('set', 0, 300)]))",
+                        "output": "[44]"
+                    },
+                    {
+                        "input": "print(reparar_firma_binaria([10, 20], [('xor', 0, 15)]))",
+                        "output": "[5, 20]"
+                    },
+                    {
+                        "input": "print(reparar_firma_binaria([1, 2, 3], [('add', 9, 5)]))",
+                        "output": "[1, 2, 3]"
+                    },
+                    {
+                        "input": "print(reparar_firma_binaria([5], [('add', 0, -6)]))",
+                        "output": "[255]"
+                    },
+                    {
+                        "input": "print(reparar_firma_binaria([7, 8], [('set', -1, 1), ('xor', 1, 255)]))",
+                        "output": "[7, 247]"
+                    },
+                    {
+                        "input": "print(reparar_firma_binaria([1, 1, 1], [('add', 0, 1), ('add', 0, 1), ('xor', 0, 3)]))",
+                        "output": "[0, 1, 1]"
+                    },
+                    {
+                        "input": "print(reparar_firma_binaria([100, 200], [('set', 1, -1)]))",
+                        "output": "[100, 255]"
+                    }
+                ]
+            },
+            {
+                "titulo": "6. Fragmentador de Archivos Estelares",
+                "objetivo": "Implementa `fragmentar_payload(payload, tamano_chunk)`. El payload será un objeto `bytes`. Debes dividirlo en chunks consecutivos de tamaño máximo `tamano_chunk` y retornar una lista con la representación hexadecimal de cada chunk. Si `tamano_chunk <= 0`, retorna una lista vacía. Este ejercicio simula lectura binaria por chunks para transmitir archivos grandes sin cargarlos como texto.",
+                "casos_prueba": [
+                    {
+                        "input": "print(fragmentar_payload(b'abcdef', 2))",
+                        "output": "['6162', '6364', '6566']"
+                    },
+                    {
+                        "input": "print(fragmentar_payload(b'', 3))",
+                        "output": "[]"
+                    },
+                    {
+                        "input": "print(fragmentar_payload(b'abc', 10))",
+                        "output": "['616263']"
+                    },
+                    {
+                        "input": "print(fragmentar_payload(b'abc', 0))",
+                        "output": "[]"
+                    },
+                    {
+                        "input": "print(fragmentar_payload(b'abc', -1))",
+                        "output": "[]"
+                    },
+                    {
+                        "input": "print(fragmentar_payload(bytes([0, 255, 16]), 2))",
+                        "output": "['00ff', '10']"
+                    },
+                    {
+                        "input": "print(fragmentar_payload('á'.encode('utf-8'), 1))",
+                        "output": "['c3', 'a1']"
+                    },
+                    {
+                        "input": "print(fragmentar_payload(b'12345', 2))",
+                        "output": "['3132', '3334', '35']"
+                    },
+                    {
+                        "input": "print(fragmentar_payload(b'neo', 1))",
+                        "output": "['6e', '65', '6f']"
+                    },
+                    {
+                        "input": "print(fragmentar_payload(bytes(range(5)), 3))",
+                        "output": "['000102', '0304']"
+                    }
+                ]
+            },
+            {
+                "titulo": "7. Secuencia TCP del Puerto Obsidiana",
+                "objetivo": "Implementa `validar_flujo_tcp(eventos, modo)`. Para `modo='cliente'`, el flujo válido exige que aparezcan en orden: `socket`, `connect`, luego opcionalmente varios `sendall` o `recv`, y finalmente `close`. Para `modo='servidor'`, exige: `socket`, `bind`, `listen`, `accept`, luego opcionalmente varios `sendall` o `recv`, y finalmente `close`. Retorna `'ok'` si el flujo respeta el protocolo, o `'error'` en caso contrario. Los eventos extra desconocidos invalidan el flujo.",
+                "casos_prueba": [
+                    {
+                        "input": "print(validar_flujo_tcp(['socket', 'connect', 'sendall', 'recv', 'close'], 'cliente'))",
+                        "output": "ok"
+                    },
+                    {
+                        "input": "print(validar_flujo_tcp([], 'cliente'))",
+                        "output": "error"
+                    },
+                    {
+                        "input": "print(validar_flujo_tcp(['socket', 'bind', 'listen', 'accept', 'recv', 'close'], 'servidor'))",
+                        "output": "ok"
+                    },
+                    {
+                        "input": "print(validar_flujo_tcp(['socket', 'sendall', 'connect', 'close'], 'cliente'))",
+                        "output": "error"
+                    },
+                    {
+                        "input": "print(validar_flujo_tcp(['socket', 'connect', 'close'], 'cliente'))",
+                        "output": "ok"
+                    },
+                    {
+                        "input": "print(validar_flujo_tcp(['socket', 'bind', 'accept', 'listen', 'close'], 'servidor'))",
+                        "output": "error"
+                    },
+                    {
+                        "input": "print(validar_flujo_tcp(['socket', 'bind', 'listen', 'accept', 'sendall', 'sendall', 'close'], 'servidor'))",
+                        "output": "ok"
+                    },
+                    {
+                        "input": "print(validar_flujo_tcp(['socket', 'connect', 'recv'], 'cliente'))",
+                        "output": "error"
+                    },
+                    {
+                        "input": "print(validar_flujo_tcp(['socket', 'connect', 'hack', 'close'], 'cliente'))",
+                        "output": "error"
+                    },
+                    {
+                        "input": "print(validar_flujo_tcp(['socket', 'bind', 'listen', 'accept', 'close'], 'desconocido'))",
+                        "output": "error"
+                    }
+                ]
+            },
+            {
+                "titulo": "8. Stream TCP sin Fronteras",
+                "objetivo": "Implementa `extraer_mensajes_stream(chunks)`. En TCP los mensajes no llegan necesariamente separados como fueron enviados. Recibirás una lista de chunks `bytes` y debes reconstruir todos los mensajes completos separados por `b'\\n'`. Decodifica cada mensaje completo como UTF-8. Si queda un fragmento final sin salto de línea, ignóralo. Si algún mensaje completo no puede decodificarse, agrega `'CORRUPTO'` para ese mensaje.",
+                "casos_prueba": [
+                    {
+                        "input": "print(extraer_mensajes_stream([b'hola\\nneo\\n']))",
+                        "output": "['hola', 'neo']"
+                    },
+                    {
+                        "input": "print(extraer_mensajes_stream([]))",
+                        "output": "[]"
+                    },
+                    {
+                        "input": "print(extraer_mensajes_stream([b'ho', b'la\\nne', b'o\\n']))",
+                        "output": "['hola', 'neo']"
+                    },
+                    {
+                        "input": "print(extraer_mensajes_stream([b'incompleto']))",
+                        "output": "[]"
+                    },
+                    {
+                        "input": "print(extraer_mensajes_stream([b'a\\n', b'b']))",
+                        "output": "['a']"
+                    },
+                    {
+                        "input": "print(extraer_mensajes_stream(['á'.encode('utf-8') + b'\\n']))",
+                        "output": "['á']"
+                    },
+                    {
+                        "input": "print(extraer_mensajes_stream([b'\\xff\\n']))",
+                        "output": "['CORRUPTO']"
+                    },
+                    {
+                        "input": "print(extraer_mensajes_stream([b'\\n']))",
+                        "output": "['']"
+                    },
+                    {
+                        "input": "print(extraer_mensajes_stream([b'a\\n\\nb\\n']))",
+                        "output": "['a', '', 'b']"
+                    },
+                    {
+                        "input": "print(extraer_mensajes_stream([b'alpha\\nbe', b'ta\\ngamma']))",
+                        "output": "['alpha', 'beta']"
+                    }
+                ]
+            },
+            {
+                "titulo": "9. Decodificador de Frames Longitudinales",
+                "objetivo": "Implementa `decodificar_frames(stream)`. El stream es `bytes` y contiene cero o más frames. Cada frame comienza con un byte de largo `n`, seguido por exactamente `n` bytes de payload UTF-8. Retorna una lista con los mensajes decodificados. Si aparece un frame incompleto, agrega `'INCOMPLETO'` y detén el procesamiento. Si el payload completo no puede decodificarse, agrega `'CORRUPTO'` y continúa con el siguiente frame.",
+                "casos_prueba": [
+                    {
+                        "input": "print(decodificar_frames(bytes([3]) + b'neo' + bytes([2]) + b'ai'))",
+                        "output": "['neo', 'ai']"
+                    },
+                    {
+                        "input": "print(decodificar_frames(b''))",
+                        "output": "[]"
+                    },
+                    {
+                        "input": "print(decodificar_frames(bytes([0])))",
+                        "output": "['']"
+                    },
+                    {
+                        "input": "print(decodificar_frames(bytes([5]) + b'abc'))",
+                        "output": "['INCOMPLETO']"
+                    },
+                    {
+                        "input": "print(decodificar_frames(bytes([1, 255])))",
+                        "output": "['CORRUPTO']"
+                    },
+                    {
+                        "input": "print(decodificar_frames(bytes([1]) + b'A' + bytes([0]) + bytes([1]) + b'B'))",
+                        "output": "['A', '', 'B']"
+                    },
+                    {
+                        "input": "print(decodificar_frames(bytes([2]) + 'á'.encode('utf-8')))",
+                        "output": "['á']"
+                    },
+                    {
+                        "input": "print(decodificar_frames(bytes([4]) + '🚀'.encode('utf-8')))",
+                        "output": "['🚀']"
+                    },
+                    {
+                        "input": "print(decodificar_frames(bytes([2]) + b'ab' + bytes([3]) + b'xy'))",
+                        "output": "['ab', 'INCOMPLETO']"
+                    },
+                    {
+                        "input": "print(decodificar_frames(bytes([1]) + b'Z'))",
+                        "output": "['Z']"
+                    }
+                ]
+            },
+            {
+                "titulo": "10. Router Binario JSON/Pickle",
+                "objetivo": "Implementa `empaquetar_para_red(objeto, formato)`. Para `formato='json'`, serializa usando JSON y retorna una tupla `('json', largo_bytes_utf8)`. Para `formato='pickle'`, serializa usando `pickle.dumps` y retorna `('pickle', largo_bytes)`. Para cualquier otro formato, retorna `('error', 0)`. Si JSON no puede serializar el objeto, retorna `('json_error', 0)`. No debes devolver los bytes reales, solo el tipo de paquete y su longitud.",
+                "casos_prueba": [
+                    {
+                        "input": "print(empaquetar_para_red({'a': 1}, 'json'))",
+                        "output": "('json', 8)"
+                    },
+                    {
+                        "input": "print(empaquetar_para_red([1, 2, 3], 'json'))",
+                        "output": "('json', 9)"
+                    },
+                    {
+                        "input": "print(empaquetar_para_red({'a': {1, 2}}, 'json'))",
+                        "output": "('json_error', 0)"
+                    },
+                    {
+                        "input": "print(empaquetar_para_red({'a': {1, 2}}, 'xml'))",
+                        "output": "('error', 0)"
+                    },
+                    {
+                        "input": "print(empaquetar_para_red('', 'json'))",
+                        "output": "('json', 2)"
+                    },
+                    {
+                        "input": "print(empaquetar_para_red('á', 'json'))",
+                        "output": "('json', 8)"
+                    },
+                    {
+                        "input": "print(empaquetar_para_red(None, 'json'))",
+                        "output": "('json', 4)"
+                    },
+                    {
+                        "input": "print(empaquetar_para_red(True, 'json'))",
+                        "output": "('json', 4)"
+                    },
+                    {
+                        "input": "print(empaquetar_para_red({'x': []}, 'json'))",
+                        "output": "('json', 9)"
+                    },
+                    {
+                        "input": "print(empaquetar_para_red(42, 'pickle')[0])",
+                        "output": "pickle"
+                    }
+                ]
+            },
+            {
+                "titulo": "11. Datagramas UDP de la Nebulosa Roja",
+                "objetivo": "Implementa `planificar_datagramas_udp(destinos, mensaje)`. Cada destino es una tupla `(host, puerto)`. UDP no requiere conexión previa, pero cada envío debe indicar destino. Retorna una lista de tuplas `(host, puerto, largo_mensaje_utf8)` solo para destinos válidos: `host` debe ser string no vacío y `puerto` entero entre 0 y 65535. Mantén el orden original.",
+                "casos_prueba": [
+                    {
+                        "input": "print(planificar_datagramas_udp([('localhost', 15000), ('nodo', 80)], 'hola'))",
+                        "output": "[('localhost', 15000, 4), ('nodo', 80, 4)]"
+                    },
+                    {
+                        "input": "print(planificar_datagramas_udp([], 'hola'))",
+                        "output": "[]"
+                    },
+                    {
+                        "input": "print(planificar_datagramas_udp([('', 1), ('ok', 1)], 'x'))",
+                        "output": "[('ok', 1, 1)]"
+                    },
+                    {
+                        "input": "print(planificar_datagramas_udp([('h', -1), ('h', 0), ('h', 65535), ('h', 65536)], 'x'))",
+                        "output": "[('h', 0, 1), ('h', 65535, 1)]"
+                    },
+                    {
+                        "input": "print(planificar_datagramas_udp([('h', 10)], 'á'))",
+                        "output": "[('h', 10, 2)]"
+                    },
+                    {
+                        "input": "print(planificar_datagramas_udp([('h', 10)], ''))",
+                        "output": "[('h', 10, 0)]"
+                    },
+                    {
+                        "input": "print(planificar_datagramas_udp([(123, 10), ('h', '10')], 'x'))",
+                        "output": "[]"
+                    },
+                    {
+                        "input": "print(planificar_datagramas_udp([('alpha', 1), ('alpha', 1)], 'zz'))",
+                        "output": "[('alpha', 1, 2), ('alpha', 1, 2)]"
+                    },
+                    {
+                        "input": "print(planificar_datagramas_udp([('🚀', 5)], 'ok'))",
+                        "output": "[('🚀', 5, 2)]"
+                    },
+                    {
+                        "input": "print(planificar_datagramas_udp([('edge', 65535)], 'π'))",
+                        "output": "[('edge', 65535, 2)]"
+                    }
+                ]
+            },
+            {
+                "titulo": "12. Reensamblador UDP de Fragmentos Perdidos",
+                "objetivo": "Implementa `reensamblar_udp(datagramas)`. Cada datagrama es una tupla `(secuencia, total, payload)`, donde `payload` es string. UDP puede llegar desordenado y con duplicados. Debes usar la primera aparición de cada secuencia válida `0 <= secuencia < total`, ignorar duplicados y reconstruir concatenando desde `0` hasta `total - 1`. Si no hay datagramas o falta algún fragmento requerido, retorna `'INCOMPLETO'`. Si aparecen totales inconsistentes, usa el primer `total` válido observado.",
+                "casos_prueba": [
+                    {
+                        "input": "print(reensamblar_udp([(1, 3, 'B'), (0, 3, 'A'), (2, 3, 'C')]))",
+                        "output": "ABC"
+                    },
+                    {
+                        "input": "print(reensamblar_udp([]))",
+                        "output": "INCOMPLETO"
+                    },
+                    {
+                        "input": "print(reensamblar_udp([(0, 1, 'X')]))",
+                        "output": "X"
+                    },
+                    {
+                        "input": "print(reensamblar_udp([(0, 2, 'A')]))",
+                        "output": "INCOMPLETO"
+                    },
+                    {
+                        "input": "print(reensamblar_udp([(0, 2, 'A'), (0, 2, 'Z'), (1, 2, 'B')]))",
+                        "output": "AB"
+                    },
+                    {
+                        "input": "print(reensamblar_udp([(2, 3, 'C'), (1, 3, 'B'), (0, 3, 'A')]))",
+                        "output": "ABC"
+                    },
+                    {
+                        "input": "print(reensamblar_udp([(-1, 2, 'X'), (0, 2, 'A'), (1, 2, 'B')]))",
+                        "output": "AB"
+                    },
+                    {
+                        "input": "print(reensamblar_udp([(0, 0, 'A')]))",
+                        "output": "INCOMPLETO"
+                    },
+                    {
+                        "input": "print(reensamblar_udp([(0, 3, 'A'), (1, 99, 'B'), (2, 3, 'C')]))",
+                        "output": "ABC"
+                    },
+                    {
+                        "input": "print(reensamblar_udp([(1, 2, 'β'), (0, 2, 'α')]))",
+                        "output": "αβ"
+                    }
+                ]
+            }
+        ]
     }
 ]

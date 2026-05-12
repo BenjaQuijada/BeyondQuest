@@ -20,7 +20,7 @@ echo ========================================
 cd backend
 git add .
 git commit -m "%msg%"
-git push
+git push origin main:master
 cd ..
 
 echo.
