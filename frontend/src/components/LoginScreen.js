@@ -119,7 +119,7 @@ const LoginScreen = ({ onLogin }) => {
 
           <div className="social-login">
             {/* GOOGLE CLIENT ID: Requires valid client ID from Google Cloud Console */}
-            <GoogleOAuthProvider clientId="333395513890-gnl808re4ehv689f4hrb5j9osmk4peqb.apps.googleusercontent.com">
+            <GoogleOAuthProvider clientId={process.env.REACT_APP_GOOGLE_CLIENT_ID || "333395513890-gnl808re4ehv689f4hrb5j9osmk4peqb.apps.googleusercontent.com"}>
               <GoogleLogin
                 onSuccess={handleGoogleSuccess}
                 onError={handleGoogleError}

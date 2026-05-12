@@ -6,7 +6,8 @@ const EvaluacionModal = ({
   evaluacionAEditar,
   cursoActivo,
   cargarEvaluaciones,
-  tiposDisponibles
+  tiposDisponibles,
+  usuarioActual
 }) => {
   const [evaluacionEditandoId, setEvaluacionEditandoId] = useState(null);
   const [titulo, setTitulo] = useState('');
