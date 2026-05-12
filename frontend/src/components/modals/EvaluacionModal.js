@@ -109,9 +109,10 @@ const EvaluacionModal = ({
 
   const guardarEvaluacion = async () => {
     try {
+      const baseUrl = process.env.REACT_APP_API_URL || "http://localhost:8000";
       const url = evaluacionEditandoId 
-        ? `https://beyondquest-backend.onrender.com/evaluaciones/${evaluacionEditandoId}`
-        : "https://beyondquest-backend.onrender.com/evaluaciones";
+        ? `${baseUrl}/evaluaciones/${evaluacionEditandoId}`
+        : `${baseUrl}/evaluaciones`;
       const method = evaluacionEditandoId ? "PUT" : "POST";
 
       const respuesta = await fetch(url, {
@@ -145,7 +146,8 @@ const EvaluacionModal = ({
   const eliminarEvaluacion = async (id) => {
     if(!window.confirm("¿Seguro que deseas eliminar esta evaluación permanentemente?")) return;
     try {
-      const resp = await fetch(`https://beyondquest-backend.onrender.com/evaluaciones/${id}`, { 
+      const apiUrl = process.env.REACT_APP_API_URL || "http://localhost:8000";
+      const resp = await fetch(`${apiUrl}/evaluaciones/${id}`, { 
         method: 'DELETE',
         headers: { 
           "User-Id": usuarioActual ? usuarioActual.id : 'default',

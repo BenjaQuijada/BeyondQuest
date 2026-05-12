@@ -98,7 +98,8 @@ function App() {
 
   const cargarEvaluaciones = async () => {
     try {
-      const respuesta = await fetch("https://beyondquest-backend.onrender.com/evaluaciones", {
+      const apiUrl = process.env.REACT_APP_API_URL || "http://localhost:8000";
+      const respuesta = await fetch(`${apiUrl}/evaluaciones`, {
         headers: { 'User-Id': usuarioActual.id }
       });
       if (respuesta.ok) {
@@ -106,7 +107,7 @@ function App() {
         setEvaluaciones(datos);
       }
       
-      const respTodos = await fetch("https://beyondquest-backend.onrender.com/codigo_guardado/todos", {
+      const respTodos = await fetch(`${apiUrl}/codigo_guardado/todos`, {
         headers: { 'User-Id': usuarioActual.id }
       });
       if (respTodos.ok) {
@@ -148,7 +149,8 @@ function App() {
 
   const cargarHistorial = async () => {
     try {
-      const resp = await fetch(`https://beyondquest-backend.onrender.com/codigo_guardado/${evaluacionActivaId}/${preguntaActivaId}`, {
+      const apiUrl = process.env.REACT_APP_API_URL || "http://localhost:8000";
+      const resp = await fetch(`${apiUrl}/codigo_guardado/${evaluacionActivaId}/${preguntaActivaId}`, {
         headers: { 'User-Id': usuarioActual.id }
       });
       if (resp.ok) {
@@ -166,7 +168,8 @@ function App() {
     
     const fetchLatestCode = async () => {
       try {
-        const resp = await fetch(`https://beyondquest-backend.onrender.com/codigo_guardado/${evaluacionActivaId}/${preguntaActivaId}`, {
+        const apiUrl = process.env.REACT_APP_API_URL || "http://localhost:8000";
+        const resp = await fetch(`${apiUrl}/codigo_guardado/${evaluacionActivaId}/${preguntaActivaId}`, {
           headers: { 'User-Id': usuarioActual.id }
         });
         if (resp.ok) {
@@ -206,7 +209,8 @@ function App() {
 
   const guardarCodigoBackend = async (codigo = codigoActual, resultados = resultadosActuales, silently = false) => {
     try {
-      const resp = await fetch(`https://beyondquest-backend.onrender.com/guardar_codigo`, {
+      const apiUrl = process.env.REACT_APP_API_URL || "http://localhost:8000";
+      const resp = await fetch(`${apiUrl}/guardar_codigo`, {
         method: 'POST',
         headers: { 
           'Content-Type': 'application/json',
@@ -232,7 +236,8 @@ function App() {
     actualizarSesion('consola', "Ejecutando caso personalizado...");
     setPestanaActiva('personalizado'); // Keep tab open
     try {
-      const resp = await fetch(`https://beyondquest-backend.onrender.com/ejecutar_personalizado`, {
+      const apiUrl = process.env.REACT_APP_API_URL || "http://localhost:8000";
+      const resp = await fetch(`${apiUrl}/ejecutar_personalizado`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -268,7 +273,8 @@ function App() {
     actualizarSesion('consola', "Enviando código al Juez BQ...");
 
     try {
-      const respuesta = await fetch("https://beyondquest-backend.onrender.com/ejecutar", {
+      const apiUrl = process.env.REACT_APP_API_URL || "http://localhost:8000";
+      const respuesta = await fetch(`${apiUrl}/ejecutar`, {
         method: "POST",
         headers: { 
           "Content-Type": "application/json",
