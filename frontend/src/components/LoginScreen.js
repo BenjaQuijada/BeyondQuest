@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { GoogleOAuthProvider, GoogleLogin } from '@react-oauth/google';
-import { LogIn, UserPlus, KeyRound, Mail, AlertCircle } from 'lucide-react';
+import { LogIn, UserPlus, KeyRound, Mail } from 'lucide-react';
 import './LoginScreen.css';
 
 const LoginScreen = ({ onLogin }) => {

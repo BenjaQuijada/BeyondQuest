@@ -130,6 +130,7 @@ function App() {
 
   useEffect(() => {
     cargarEvaluaciones();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const cargarHistorial = async () => {
@@ -187,6 +188,7 @@ function App() {
     };
     
     fetchLatestCode();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [evaluacionActivaId, preguntaActivaId]);
 
   const guardarCodigoBackend = async (codigo = codigoActual, resultados = resultadosActuales, silently = false) => {
