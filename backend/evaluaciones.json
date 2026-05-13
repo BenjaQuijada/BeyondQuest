@@ -7441,129 +7441,246 @@
     },
     {
         "id": 13,
-        "titulo": "Tarea 2: DCCornucopia - Gestión de Supervivencia y Datos",
+        "titulo": "Tarea 2: DCCornucopia - Supervivencia Algorítmica",
         "tipo": "Tareas",
-        "contenido": "### Bienvenida a DCCornucopia\n\nEl Departamento de Ciencia de la Computación (DCC) está en plena remodelación y los juguetes que quedaron en las oficinas han cobrado vida. Tu misión es utilizar **Programación Funcional**, **Estructuras Ligadas** y **Generadores** para ayudarlos a sobrevivir procesando los datos de sus hábitats y recursos.\n\nEsta evaluación técnica prueba tu dominio sobre la creación de generadores (`yield`), corrutinas (`send`), recursión y manejo de datos sin librerías externas (prohibido `pandas` o `csv`). Todo el código debe ser altamente eficiente en memoria.",
-        "curso_id": 1,
+        "contenido": "### Bienvenida a DCCornucopia\n\nEl Departamento de Ciencia de la Computación (DCC) está en remodelación y los juguetes abandonados han cobrado vida. Tu misión es utilizar **Programación Funcional**, **Estructuras Ligadas** y **Generadores Lazy** para gestionar sus recursos y asegurar su supervivencia.\n\n**Reglas Críticas de la Plataforma:**\n1.  **Cero Dependencias Externas:** Está estrictamente prohibido usar librerías como `csv` o `pandas`. Debes procesar los archivos de texto manualmente.\n2.  **Independencia de Archivos:** Para que esta plataforma pueda evaluar tu código sin el archivo `utils.pyc` original de la universidad, **todas tus funciones de carga deben ceder (`yield`) tuplas estándar de Python** en lugar de `namedtuples`. Por ejemplo, un Juguete debe ser `(id_juguete, nombre, afinidades, sprite)`.\n3.  **Eficiencia:** El uso de `yield` es obligatorio para procesar archivos grandes sin colapsar la memoria (Lazy Loading).",
         "preguntas": [
             {
                 "id": 1,
-                "titulo": "1. Estructura de Datos Personalizada: NodoLigado",
-                "objetivo": "Crea la clase `NodoLigado` que herede de `NodoLigadoAbstracto`. Implementa 3 métodos: \n1) `insertar(self, other: NodoLigado) -> NodoLigado`: Inserta un nodo nuevo manteniendo la cadena ordenada de forma ascendente según el atributo `self.id`, retornando siempre la cabeza de la lista.\n2) `remover(self, id: int) -> NodoLigado | None`: Busca y elimina el nodo con el `id` indicado, reconectando la cadena y retornando la nueva cabeza.\n3) `buscar(self, id: int) -> NodoLigado | None`: Retorna el nodo exacto que coincida con el `id`, o `None` si no existe.",
+                "titulo": "1. El Núcleo: Clase NodoLigado",
+                "objetivo": "Crea la clase `NodoLigado` que soporte los atributos `id` y `cantidad` (por defecto 0), además del puntero `siguiente`. Implementa 3 métodos: \n1) `insertar(self, other: NodoLigado)`: Inserta un nodo manteniendo la cadena ordenada de forma ascendente según `id`. Retorna la cabeza de la lista.\n2) `remover(self, id_buscado: int)`: Elimina el nodo con ese ID, reconecta los punteros y retorna la nueva cabeza (o `None` si se vacía).\n3) `buscar(self, id_buscado: int)`: Retorna el nodo exacto o `None` si no existe.",
                 "casos_prueba": [
                     {
-                        "input": "n1 = NodoLigado(id=10); n2 = NodoLigado(id=5); n3 = NodoLigado(id=15); head = n1.insertar(n2); head = head.insertar(n3); print(f'{head.id}->{head.siguiente.id}->{head.siguiente.siguiente.id}')",
-                        "output": "5->10->15"
+                        "input": "n1 = NodoLigado(10, 1)\nn2 = NodoLigado(5, 1)\nhead = n1.insertar(n2)\nprint(f'{head.id}->{head.siguiente.id}')",
+                        "output": "5->10"
                     },
                     {
-                        "input": "n1 = NodoLigado(id=1); n2 = NodoLigado(id=2); n1.siguiente = n2; head = n1.remover(1); print(head.id)",
+                        "input": "n1 = NodoLigado(1, 0)\nn2 = NodoLigado(2, 0)\nhead = n1.insertar(n2)\nprint(head.buscar(2).id)",
                         "output": "2"
+                    },
+                    {
+                        "input": "n1 = NodoLigado(1, 0)\nhead = n1.remover(1)\nprint(head)",
+                        "output": "None"
+                    },
+                    {
+                        "input": "head = NodoLigado(5)\nhead = head.insertar(NodoLigado(10))\nhead = head.insertar(NodoLigado(15))\nhead = head.remover(10)\nprint(f'{head.id}->{head.siguiente.id}')",
+                        "output": "5->15"
+                    },
+                    {
+                        "input": "head = NodoLigado(5)\nprint(head.buscar(99))",
+                        "output": "None"
+                    },
+                    {
+                        "input": "head = NodoLigado(10)\nhead = head.insertar(NodoLigado(5))\nhead = head.remover(5)\nprint(head.id)",
+                        "output": "10"
+                    },
+                    {
+                        "input": "head = NodoLigado(1)\nhead = head.insertar(NodoLigado(2))\nhead = head.remover(99)\nprint(f'{head.id}->{head.siguiente.id}')",
+                        "output": "1->2"
+                    },
+                    {
+                        "input": "head = NodoLigado(100, 5)\nhead = head.insertar(NodoLigado(50, 2))\nprint(f'{head.cantidad}, {head.siguiente.cantidad}')",
+                        "output": "2, 5"
+                    },
+                    {
+                        "input": "head = NodoLigado(1)\nfor i in [3, 2, 5, 4]: head = head.insertar(NodoLigado(i))\nprint(head.buscar(5).id)",
+                        "output": "5"
+                    },
+                    {
+                        "input": "head = NodoLigado(1)\nfor i in [3, 2]: head = head.insertar(NodoLigado(i))\nhead = head.remover(3)\nprint(head.buscar(3))",
+                        "output": "None"
                     }
                 ]
             },
             {
                 "id": 2,
-                "titulo": "2. Ingesta de Datos con Generadores Lazy",
-                "objetivo": "Implementa 8 funciones para leer archivos CSV de forma 'lazy' (usando `yield`). Las funciones son: `cargar_juguete(path: str)`, `cargar_juguete_habitat(path: str)`, `cargar_habitat_objeto(path: str)`, `cargar_objeto_recurso(path: str)`, `cargar_recurso_recurso(path: str)`, `cargar_juguete_recurso(path: str)`, `cargar_juguete_objeto(path: str)` y `cargar_periodo_dia(path: str)`. \nReglas: No puedes usar librerías externas. Cada línea del archivo debe transformarse en la `namedtuple` correspondiente importada de `utils`. Los atributos que contienen múltiples valores están separados por `;` y deben convertirse en tuplas de enteros.",
+                "titulo": "2. Ingesta Lazy de Datos (Generadores)",
+                "objetivo": "Implementa `cargar_juguete(path)`, `cargar_periodo_dia(path)` y `cargar_recurso_recurso(path)`. Usa `with open(...)` y `yield` para leer línea a línea. \nReglas de Parseo:\n- `cargar_juguete`: Retorna tuplas `(id_juguete: int, nombre: str, afinidades: tuple[int], sprite: str)`. Las afinidades vienen separadas por `;`. Si está vacío, retorna `()`.\n- `cargar_periodo_dia`: Retorna `(id_periodo: int, nombre: str, duracion: str)`.\n- `cargar_recurso_recurso`: Retorna `(id_recurso: int, recursos: tuple[tuple[int, int]], cantidad: int)`. Formato de recursos en el csv: `id:cant;id:cant`.",
                 "casos_prueba": [
                     {
-                        "input": "import types; gen = cargar_juguete('data/S/juguetes.csv'); print(isinstance(gen, types.GeneratorType))",
+                        "input": "import types\nprint(isinstance(cargar_juguete('fake.csv'), types.GeneratorType))",
                         "output": "True"
                     },
                     {
-                        "input": "gen = cargar_juguete('data/S/juguetes.csv'); j = next(gen); print(f'{j.id_juguete}, {j.nombre}, {j.afinidades}, {j.sprite}')",
-                        "output": "1, Bulbasaur, (2,), 001"
+                        "input": "with open('t1.csv', 'w') as f: f.write('1,Bulbasaur,2;3,001\\n2,Ivysaur,5,002')\nprint(list(cargar_juguete('t1.csv')))",
+                        "output": "[(1, 'Bulbasaur', (2, 3), '001'), (2, 'Ivysaur', (5,), '002')]"
+                    },
+                    {
+                        "input": "with open('t2.csv', 'w') as f: f.write('10,Caterpie,,010')\nprint(list(cargar_juguete('t2.csv'))[0][2])",
+                        "output": "()"
+                    },
+                    {
+                        "input": "with open('t3.csv', 'w') as f: f.write('1,Madrugada,00:30\\n2,Amanecer,01:00')\nprint(list(cargar_periodo_dia('t3.csv')))",
+                        "output": "[(1, 'Madrugada', '00:30'), (2, 'Amanecer', '01:00')]"
+                    },
+                    {
+                        "input": "with open('t4.csv', 'w') as f: f.write('4,3:1;2:2,3')\nprint(list(cargar_recurso_recurso('t4.csv')))",
+                        "output": "[(4, ((3, 1), (2, 2)), 3)]"
+                    },
+                    {
+                        "input": "with open('t5.csv', 'w') as f: f.write('2,,1')\nprint(list(cargar_recurso_recurso('t5.csv'))[0][1])",
+                        "output": "()"
+                    },
+                    {
+                        "input": "with open('t6.csv', 'w') as f: f.write('1,Pikachu,1,025\\n\\n')\nprint(len(list(cargar_juguete('t6.csv'))))",
+                        "output": "1"
+                    },
+                    {
+                        "input": "with open('t7.csv', 'w') as f: f.write('9,Ocaso,01:25')\nres = list(cargar_periodo_dia('t7.csv'))[0]\nprint(type(res[0]) == int and type(res[1]) == str)",
+                        "output": "True"
+                    },
+                    {
+                        "input": "with open('t8.csv', 'w') as f: f.write('10,1:5;2:10;3:15,4')\nprint(list(cargar_recurso_recurso('t8.csv'))[0][1])",
+                        "output": "((1, 5), (2, 10), (3, 15))"
+                    },
+                    {
+                        "input": "with open('t9.csv', 'w') as f: f.write('1,A,1,A\\n2,B,2,B\\n3,C,3,C')\nprint([x[0] for x in cargar_juguete('t9.csv')])",
+                        "output": "[1, 2, 3]"
                     }
                 ]
             },
             {
                 "id": 3,
-                "titulo": "3. Cronología y Derivación de Recursos",
-                "objetivo": "Implementa 2 consultas:\n1) `ahora_es(generador_periodo_dia: Generator, minutos: int) -> tuple`: Calcula el paso del tiempo. Retorna una tupla `(dia_actual, hora_actual_str, nombre_periodo, hora_inicio_str, hora_fin_str)`. Un día es la suma de la duración de todos los periodos. Los intervalos son `[inicio, fin)`.\n2) `recursos_a_partir_de_recurso(generador_recurso_recurso: Generator, id_recurso: int) -> Generator`: Retorna un generador con tuplas `(id_recurso_resultado, afinidades_necesarias, cantidad_requerida)` de todos los recursos en donde `id_recurso` participe como ingrediente directo, ordenado por `id_recurso_resultado` ascendente.",
+                "titulo": "3. Cronología y Filtros de Producción",
+                "objetivo": "Implementa 2 consultas funcionales:\n1) `ahora_es(gen_periodos, minutos: int) -> tuple`: Calcula en qué periodo cae el minuto actual. Un ciclo de día completo es la suma de los minutos de todos los periodos del generador. Los periodos vienen en tuplas `(id, nombre, duracion_MM_SS)`. Retorna `(dia_actual_int, hora_actual_str, nombre_periodo, hora_inicio_periodo_str, hora_fin_periodo_str)`.\n2) `juguetes_producen(gen_jug_rec, id_recurso: int) -> Generator`: Cede los IDs de los juguetes que producen el recurso solicitado, ordenados de forma ascendente. El generador `gen_jug_rec` cede tuplas `(id_juguete, id_recurso, tiempo, cantidad)`.",
                 "casos_prueba": [
                     {
-                        "input": "from utils import PeriodoDia; PERIODOS = [PeriodoDia(1, 'Madrugada', '00:30'), PeriodoDia(2, 'Amanecer', '01:00')]; gen = (p for p in PERIODOS); print(ahora_es(gen, 315))",
+                        "input": "gen = iter([(1, 'Madrugada', '00:30'), (2, 'Amanecer', '01:00')])\nprint(ahora_es(gen, 0))",
+                        "output": "(0, '00:00', 'Madrugada', '00:00', '00:30')"
+                    },
+                    {
+                        "input": "gen = iter([(1, 'Madrugada', '00:30'), (2, 'Amanecer', '01:00')])\nprint(ahora_es(gen, 30))",
+                        "output": "(0, '00:30', 'Amanecer', '00:30', '01:30')"
+                    },
+                    {
+                        "input": "gen = iter([(1, 'Madrugada', '00:30'), (2, 'Amanecer', '01:00')])\nprint(ahora_es(gen, 90))",
+                        "output": "(1, '00:00', 'Madrugada', '00:00', '00:30')"
+                    },
+                    {
+                        "input": "gen = iter([(1, 'Madrugada', '00:30'), (2, 'Amanecer', '01:00')])\nprint(ahora_es(gen, 315))",
                         "output": "(3, '00:45', 'Amanecer', '00:30', '01:30')"
+                    },
+                    {
+                        "input": "gen = iter([(1, 'Largo', '10:00')])\nprint(ahora_es(gen, 120))",
+                        "output": "(0, '02:00', 'Largo', '00:00', '10:00')"
+                    },
+                    {
+                        "input": "gen = iter([(1, 'A', '00:10'), (2, 'B', '00:20')])\nprint(ahora_es(gen, 15))",
+                        "output": "(0, '00:15', 'B', '00:10', '00:30')"
+                    },
+                    {
+                        "input": "gen_jr = iter([(1, 10, '00:05', 2), (2, 20, '00:03', 1), (3, 10, '00:10', 3)])\nprint(list(juguetes_producen(gen_jr, 10)))",
+                        "output": "[1, 3]"
+                    },
+                    {
+                        "input": "gen_jr = iter([(2, 5, '00:05', 1), (1, 5, '00:05', 1)])\nprint(list(juguetes_producen(gen_jr, 5)))",
+                        "output": "[1, 2]"
+                    },
+                    {
+                        "input": "gen_jr = iter([(1, 5, '00:10', 1)])\nprint(list(juguetes_producen(gen_jr, 99)))",
+                        "output": "[]"
+                    },
+                    {
+                        "input": "import types\ngen_jr = iter([(1, 5, '00:10', 1)])\nprint(isinstance(juguetes_producen(gen_jr, 5), types.GeneratorType))",
+                        "output": "True"
                     }
                 ]
             },
             {
                 "id": 4,
-                "titulo": "4. Análisis de Productividad",
-                "objetivo": "Implementa 2 funciones de filtrado funcional:\n1) `juguetes_producen(generador_juguete_recurso: Generator, id_recurso: int) -> Generator`: Cede (`yield`) de forma ascendente los `id_juguete` capaces de producir el recurso dado.\n2) `juguetes_productivos(generador_juguete_recurso: Generator, minimo: float | None = None) -> Generator`: Cede los `id_juguete` (ascendente) según su productividad (Productividad = cantidad / tiempo_en_minutos). Si `minimo` es `None`, retorna los juguetes que empatan con la productividad máxima absoluta. Si `minimo` es un número, retorna los juguetes con productividad *estrictamente mayor* a ese umbral.",
+                "titulo": "4. Cadenas de Dependencias Recursivas",
+                "objetivo": "Implementa `cadena_creacion(gen_jr, gen_rr, id_recurso: int) -> dict`. Construye un diccionario que mapee las dependencias de creación de un recurso hasta sus componentes base. \nFormato exacto esperado: `{id_recurso: {\"recursos\": {id_ingrediente: <diccionario_recursivo>}, \"juguetes\": (tupla_id_juguetes_ascendente)}}`.\nLos generadores ceden: `gen_jr` -> `(id_juguete, id_recurso, tiempo, cant)` y `gen_rr` -> `(id_recurso, ((id_ingrediente, cant),), cant_producida)`.",
                 "casos_prueba": [
                     {
-                        "input": "from utils import JugueteRecurso; gen = (JugueteRecurso(1, 10, '00:05', 2), JugueteRecurso(2, 20, '00:03', 1)); print(list(juguetes_producen(gen, 10)))",
-                        "output": "[1]"
+                        "input": "gen_jr = iter([(101, 1, '1', 1)]); gen_rr = iter([]); print(cadena_creacion(gen_jr, gen_rr, 1))",
+                        "output": "{1: {'recursos': {}, 'juguetes': (101,)}}"
+                    },
+                    {
+                        "input": "gen_jr = iter([(101, 1, '1', 1), (102, 2, '1', 1)])\ngen_rr = iter([(2, ((1, 2),), 1)])\nprint(cadena_creacion(gen_jr, gen_rr, 2))",
+                        "output": "{2: {'recursos': {1: {'recursos': {}, 'juguetes': (101,)}}, 'juguetes': (102,)}}"
+                    },
+                    {
+                        "input": "gen_jr = iter([])\ngen_rr = iter([(3, ((1, 1),), 1)])\nprint(cadena_creacion(gen_jr, gen_rr, 3))",
+                        "output": "{3: {'recursos': {1: {'recursos': {}, 'juguetes': ()}}, 'juguetes': ()}}"
+                    },
+                    {
+                        "input": "gen_jr = iter([(10, 5, '1', 1), (5, 5, '1', 1)])\ngen_rr = iter([])\nprint(cadena_creacion(gen_jr, gen_rr, 5))",
+                        "output": "{5: {'recursos': {}, 'juguetes': (5, 10)}}"
+                    },
+                    {
+                        "input": "gen_jr = iter([(1, 10, '1', 1), (2, 20, '1', 1)])\ngen_rr = iter([(30, ((10, 1), (20, 1)), 1)])\nres = cadena_creacion(gen_jr, gen_rr, 30)\nprint(res[30]['recursos'][10]['juguetes'])",
+                        "output": "(1,)"
+                    },
+                    {
+                        "input": "gen_jr = iter([])\ngen_rr = iter([(10, ((20, 1),), 1), (20, ((30, 1),), 1)])\nres = cadena_creacion(gen_jr, gen_rr, 10)\nprint(30 in res[10]['recursos'][20]['recursos'])",
+                        "output": "True"
+                    },
+                    {
+                        "input": "gen_jr = iter([(1, 1, '1', 1)])\ngen_rr = iter([(1, ((2, 1),), 1)])\nres = cadena_creacion(gen_jr, gen_rr, 1)\nprint(res[1]['juguetes'])",
+                        "output": "(1,)"
+                    },
+                    {
+                        "input": "gen_jr = iter([])\ngen_rr = iter([])\nprint(cadena_creacion(gen_jr, gen_rr, 99))",
+                        "output": "{99: {'recursos': {}, 'juguetes': ()}}"
+                    },
+                    {
+                        "input": "gen_jr = iter([(1, 2, '1', 1)])\ngen_rr = iter([(2, ((3, 1),), 1), (3, ((4, 1),), 1)])\nres = cadena_creacion(gen_jr, gen_rr, 2)\nprint(res[2]['recursos'][3]['recursos'][4]['recursos'])",
+                        "output": "{}"
+                    },
+                    {
+                        "input": "gen_jr = iter([(9, 9, '1', 1)])\ngen_rr = iter([])\nres = cadena_creacion(gen_jr, gen_rr, 9)\nprint(type(res[9]['juguetes']))",
+                        "output": "<class 'tuple'>"
                     }
                 ]
             },
             {
                 "id": 5,
-                "titulo": "5. Filtro de Hábitats de Interés",
-                "objetivo": "Implementa `habitats_de_interes(generador_juguete: Generator, generador_juguete_habitat: Generator) -> Generator`. Debes cruzar ambos generadores para ceder los `id_habitat` (ascendentes y sin duplicados) que actualmente contienen **al menos un juguete** cuyo atributo `sprite` termine en el dígito `'0'`. Ojo: Si el juguete está en el generador de juguetes, se considera 'presente en el refugio'.",
+                "titulo": "5. Gestión del Inventario de Recursos",
+                "objetivo": "Implementa `agregar_recursos(cadena_recursos: NodoLigado | None, nuevos_recursos: tuple) -> NodoLigado`.\nEsta función recibe la cabeza de una cadena de `NodoLigado` (que almacena `id` y `cantidad`) y una tupla de tuplas con nuevos recursos a añadir `((id_recurso, cantidad_a_sumar), ...)`. \nDebe buscar el recurso en la cadena y sumar la cantidad. Si no existe, debe crear un nuevo `NodoLigado` e insertarlo manteniendo el orden ascendente por `id`. Retorna la cabeza de la lista actualizada.",
                 "casos_prueba": [
                     {
-                        "input": "from utils import Juguete, JugueteHabitat; g_j = (Juguete(1, 'J1', (1,), '010'),); g_jh = (JugueteHabitat(1, 10, '01:00', (1,)),); print(list(habitats_de_interes(g_j, g_jh)))",
-                        "output": "[10]"
-                    }
-                ]
-            },
-            {
-                "id": 6,
-                "titulo": "6. Recursividad: Cadena de Creación",
-                "objetivo": "Implementa `cadena_creacion(generador_juguete_recurso: Generator, generador_recurso_recurso: Generator, id_recurso: int) -> dict`. Debes construir un diccionario recursivo que mapee el `id_recurso` a sus productores y dependencias. La estructura exacta requerida es: `{id_recurso: {\"recursos\": {id_ingrediente: <diccionario_recursivo>}, \"juguetes\": (tupla_id_juguetes_ascendente)}}`.",
-                "casos_prueba": [
+                        "input": "head = agregar_recursos(None, ((1, 5), (2, 3)))\nprint(f'{head.id}:{head.cantidad}, {head.siguiente.id}:{head.siguiente.cantidad}')",
+                        "output": "1:5, 2:3"
+                    },
                     {
-                        "input": "from utils import JugueteRecurso, RecursoRecurso; g_jr = (JugueteRecurso(101, 1, '00:10', 5), JugueteRecurso(102, 2, '00:10', 5)); g_rr = (RecursoRecurso(2, ((1, 2),), 1),); print(cadena_creacion(g_jr, g_rr, 2))",
-                        "output": "{2: {'recursos': {1: {'recursos': {}, 'juguetes': (101,)}}, 'juguetes': (102,)}}"
-                    }
-                ]
-            },
-            {
-                "id": 7,
-                "titulo": "7. Predicción de Apariciones y Autosuficiencia",
-                "objetivo": "Implementa:\n1) `juguetes_a_aparecer(generador_juguete_habitat, generador_periodo_dia, id_habitat: int, momento_dia: int = 0) -> Generator`: Cede tuplas `(id_juguete, tiempo_espera_restante)` ordenadas primero por tiempo ascendente, luego por id_juguete.\n2) `juguetes_autosuficientes(generador_juguete, generador_juguete_objeto, generador_objeto_recurso, generador_juguete_recurso, generador_recurso_recurso) -> Generator`: Cede instancias completas de `Juguete` (ordenadas por ID y sin duplicados) si el juguete puede producir todos sus recursos (y dependencias recursivas) usando exclusivamente objetos que le gustan (JugueteObjeto).",
-                "casos_prueba": [
+                        "input": "head = NodoLigado(5, 10)\nhead = agregar_recursos(head, ((5, 7),))\nprint(f'{head.id}:{head.cantidad}')",
+                        "output": "5:17"
+                    },
                     {
-                        "input": "print(list(j.nombre for j in juguetes_autosuficientes(gen_j, gen_jo, gen_or, gen_jr, gen_rr)))",
-                        "output": "['Pikachu', 'Bulbasaur']"
-                    }
-                ]
-            },
-            {
-                "id": 8,
-                "titulo": "8. Viabilidad de Hábitats Creables",
-                "objetivo": "Implementa `habitat_eventualmente_creables(generador_juguete, generador_juguete_recurso, generador_recurso_recurso, generador_objeto_recurso, generador_habitat_objeto) -> Generator`. Debes ceder el `id_habitat` (ascendente) de todos los hábitats que podrían ser construidos con los recursos generables por los juguetes que *actualmente* se encuentran en el refugio (los que vienen en `generador_juguete`), asumiendo tiempo infinito.",
-                "casos_prueba": [
+                        "input": "head = NodoLigado(5, 10)\nhead = agregar_recursos(head, ((99, 4),))\nprint(f'{head.id}->{head.siguiente.id}')",
+                        "output": "5->99"
+                    },
                     {
-                        "input": "print(list(habitat_eventualmente_creables(gen_j, gen_jr, gen_rr, gen_or, gen_ho)))",
-                        "output": "[10, 13]"
-                    }
-                ]
-            },
-            {
-                "id": 9,
-                "titulo": "9. Motor de Producción: Send y Yield",
-                "objetivo": "Implementa el backend reactivo:\n1) `avanzar_produccion(generador_juguete_recurso, generador_juguete_objeto, JugueteProductor: NodoLigado | None, objetos: set, minutos: int = 1) -> Generator`: Actualiza el tiempo interno de cada nodo en la cadena ligada y cede tuplas `(id_recurso, cantidad_producida)` si completaron su ciclo.\n2) `crear_recursos(generador_juguete_recurso, generador_juguete_objeto) -> Generator`: Una corrutina infinita. Debe recibir datos vía `.send()`. Si se le hace `.send(juguete)`, lo registra. Si `.send(set_objetos)`, actualiza la sala. Si `.send(minutos_int)`, procesa el avance y retorna los recursos creados. Al recibir `.send('end')`, retorna el estado final.",
-                "casos_prueba": [
+                        "input": "head = NodoLigado(10, 5)\nhead = agregar_recursos(head, ((2, 3),))\nprint(f'{head.id}->{head.siguiente.id}')",
+                        "output": "2->10"
+                    },
                     {
-                        "input": "cr = crear_recursos(gen_jr, gen_jo); next(cr); r = cr.send(1); print(type(r).__name__)",
-                        "output": "tuple"
-                    }
-                ]
-            },
-            {
-                "id": 10,
-                "titulo": "10. Core Loop: Simulador de DCCornucopia",
-                "objetivo": "Implementa `simular(...)`. Esta función agrupa todo recibiendo los 8 generadores base. Debe funcionar como una corrutina a la cual se le envía `.send('next')` para avanzar un minuto en la simulación, o `.send('end')` para finalizarla. En cada avance temporal, debe ceder (`yield`) tuplas representando eventos clave, por ejemplo: `('INICIO_SIMULACION', 0)`, `('habitat', id_habitat)`, o `('juguete', id_juguete)`. Revisa los tests públicos para coincidir con la firma exacta.",
-                "casos_prueba": [
+                        "input": "head = NodoLigado(1, 1)\nhead = agregar_recursos(head, ((1, 1), (1, 1)))\nprint(head.cantidad)",
+                        "output": "3"
+                    },
                     {
-                        "input": "s = simular(gen_j, gen_jh, gen_ho, gen_or, gen_rr, gen_jr, gen_jo, gen_pd); print(next(s))",
-                        "output": "('INICIO_SIMULACION', 0)"
+                        "input": "head = NodoLigado(1, 10)\nhead.insertar(NodoLigado(3, 10))\nhead = agregar_recursos(head, ((2, 5),))\nprint(f'{head.id}-{head.siguiente.id}-{head.siguiente.siguiente.id}')",
+                        "output": "1-2-3"
+                    },
+                    {
+                        "input": "head = agregar_recursos(None, ((10, 1), (5, 2)))\nprint(f'{head.id}-{head.siguiente.id}')",
+                        "output": "5-10"
+                    },
+                    {
+                        "input": "head = NodoLigado(1, 1)\nhead = agregar_recursos(head, tuple())\nprint(head.cantidad)",
+                        "output": "1"
+                    },
+                    {
+                        "input": "head = agregar_recursos(None, ((1, 5),))\nprint(type(head).__name__)",
+                        "output": "NodoLigado"
+                    },
+                    {
+                        "input": "head = agregar_recursos(None, ((3, 1), (1, 1), (2, 1)))\nprint(f'{head.id}-{head.siguiente.id}-{head.siguiente.siguiente.id}')",
+                        "output": "1-2-3"
                     }
                 ]
             }
-        ]
+        ],
+        "curso_id": 1
     }
 ]
