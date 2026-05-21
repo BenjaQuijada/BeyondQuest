@@ -57,6 +57,12 @@ const LoginScreen = ({ onLogin }) => {
       
       <div className="login-card-wrapper">
         <div className="login-header-text">
+          <img 
+            src="/logo192.png" 
+            alt="BeyondQuest Logo" 
+            className="logo-beyondquest" 
+            style={{ width: '80px', height: '80px', marginBottom: '15px' }} 
+          />
           <h1 className="bq-title">BeyondQuest</h1>
           <p className="bq-subtitle">Plataforma de Aprendizaje Avanzado</p>
         </div>

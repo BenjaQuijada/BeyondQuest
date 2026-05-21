@@ -668,3 +668,17 @@ body {
   justify-content: flex-end;
   gap: 15px;
 }
+
+/* Efecto de brillo neón (glow) adaptable para el logo de BeyondQuest */
+.logo-beyondquest {
+  filter: drop-shadow(0 0 8px rgba(0, 240, 255, 0.6));
+  transition: filter 0.3s ease;
+  width: 40px; /* Ajustable según el diseño */
+  height: 40px;
+  border-radius: 50%;
+  object-fit: contain;
+}
+
+.logo-beyondquest:hover {
+  filter: drop-shadow(0 0 15px rgba(189, 0, 255, 0.95));
+}

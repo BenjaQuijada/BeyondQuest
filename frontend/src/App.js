@@ -897,7 +897,18 @@ function App() {
   return (
     <div className="app-container">
       <header className="navegacion-superior">
-        <div className="logo-clearn" onClick={() => setVistaActual('cursos')} style={{ cursor: 'pointer', marginRight: '30px' }}>BeyondQuest</div>
+        <div 
+          onClick={() => setVistaActual('cursos')} 
+          style={{ display: 'flex', alignItems: 'center', cursor: 'pointer', marginRight: '30px', gap: '12px' }}
+        >
+          <img 
+            src="/logo192.png" 
+            alt="BeyondQuest Logo" 
+            className="logo-beyondquest" 
+            style={{ width: '35px', height: '35px' }} 
+          />
+          <span className="logo-clearn" style={{ margin: 0 }}>BeyondQuest</span>
+        </div>
         <div className="breadcrumb">
           <span className={vistaActual !== 'cursos' ? "breadcrumb-link" : ""} onClick={() => vistaActual !== 'cursos' && setVistaActual('cursos')}>Estudiante</span> 
           {vistaActual !== 'cursos' && <> {'>'} <span className={vistaActual === 'editor' ? "breadcrumb-link" : ""} onClick={() => vistaActual === 'editor' && setVistaActual('dashboard')}>{cursoActivo ? cursoActivo.nombre : 'Programación Avanzada'}</span> </>}
