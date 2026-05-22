@@ -19,69 +19,109 @@ const EvaluacionModal = ({
   const [mostrarPromptIA, setMostrarPromptIA] = useState(false);
 
   const getPromptIA = (tipoEval) => {
-    let pautasEspecificas = '';
+    const isOriginalAdaptation = tipoEval === 'Tareas' || tipoEval === 'Actividades' || tipoEval === 'Interrogaciones';
     
+    let instruccionPrincipal = '';
+    let pautasEspecificas = '';
+    let instruccionesDiseno = '';
+
     if (tipoEval === 'Sets') {
+      instruccionPrincipal = `Tu objetivo es transformar materiales de estudio técnicos en una evaluación interactiva de alto rigor académico bajo la estética ciberpunk galáctica de "BeyondQuest" para el tipo de evaluación "Sets".`;
       pautasEspecificas = `
 - ENFOQUE DE SETS (PRÁCTICA PARA PRINCIPIANTES):
   - Las explicaciones deben ser extremadamente exhaustivas, paso a paso, asumiendo cero conocimiento previo de la materia.
   - Divide el problema conceptual en sub-pasos lógicos y explícalos de forma detallada antes del enunciado.
   - Diseña los ejercicios para guiar al alumno desde la sintaxis básica hasta la resolución del problema.`;
-    } else if (tipoEval === 'Tareas' || tipoEval === 'Actividades') {
-      pautasEspecificas = `
-- ENFOQUE DE TAREAS / ACTIVIDADES (ACUMULATIVO Y MULTI-ARCHIVO):
-  - Diseña las preguntas de manera que se complementen o dependan secuencialmente unas de otras.
-  - Para preguntas que requieran importar funciones resueltas en otras preguntas, instruye al generador de IA a incluir esas dependencias ya resueltas en la sección de "soporte".
-  - Ejemplo: Si la Pregunta 2 requiere código de la Pregunta 1, la Pregunta 2 debe incluir un archivo en "soporte" con la solución correcta a la Pregunta 1 (ej: "solucion_p1.py") para que el estudiante pueda hacer "from solucion_p1 import ..." sin problemas.
-  - Recuerda incluir los campos "nombre_archivo" (ej: "main.py") y "soporte" (lista de objetos con "nombre" y "contenido") para estructurar las dependencias.`;
-    } else if (tipoEval === 'Compilados') {
-      pautasEspecificas = `
-- ENFOQUE DE COMPILADOS (PRÁCTICA INTENSIVA DE CONCEPTO):
-  - Enfócate en un único concepto específico y avanzado del lenguaje (ej: Generadores, Decoradores, Programación Multithreading, Manejo de Archivos Binarios, etc.).
-  - Los ejercicios deben desafiar al alumno a dominar todos los rincones de ese concepto específico a través de retos intensivos y rigurosos.`;
-    } else if (tipoEval === 'Interrogaciones') {
-      pautasEspecificas = `
-- ENFOQUE DE INTERROGACIONES (EVALUACIONES TEÓRICO-PRÁCTICAS DE ALTO RIGOR):
-  - Adapta la evaluación a un nivel conceptual severo, equivalente a una prueba o examen presencial de cátedra universitaria.
-  - Los desafíos deben exigir el análisis abstracto de estructuras complejas, optimizaciones de tiempo de ejecución (Big O) y manejo perfecto de casos extremos de manera rigurosa.`;
-    } else {
-      pautasEspecificas = `
-- ENFOQUE GENERAL:
-  - Mantén un equilibrio práctico y teórico que incentive al estudiante a resolver los problemas de manera óptima.`;
-    }
-
-    return `# ROL: Arquitecto de Contenido Educativo Senior (Especialidad BeyondQuest)
-Tu objetivo es transformar materiales de estudio técnicos en una evaluación interactiva de alto rigor académico bajo la estética ciberpunk galáctica de "BeyondQuest" para el tipo de evaluación "${tipoEval}".
-
-# INSTRUCCIONES ESPECÍFICAS DE "${tipoEval}":
-${pautasEspecificas}
-
-# INSTRUCCIONES DE DISEÑO GENERAL:
+      
+      instruccionesDiseno = `
 1. ANÁLISIS DE CONCEPTOS: Identifica los pilares técnicos en el material que se proporcionará (apuntes, código, o celdas de Jupyter Notebook).
 2. DENSIDAD DE EJERCICIOS: Genera un mínimo de 2 preguntas por cada concepto clave identificado.
 3. CURVA DE DIFICULTAD (ESTRICTA):
    - Pregunta 1 de cada concepto: Nivel MEDIO. Enfoque en la implementación correcta y uso estándar de sintaxis.
    - Pregunta 2 (y posteriores): Nivel DIFÍCIL. Enfoque en optimización, manejo de casos de borde (edge cases), integración de múltiples estructuras o lógica avanzada.
-4. CALIBRACIÓN DE TEST CASES: Cada pregunta debe contar con exactamente 10 casos de prueba que cubran:
+4. CALIBRACIÓN DE TEST CASES: Cada pregunta debe contar con exactamente 10 casos de prueba creados por ti que cubran:
    - Entradas estándar.
    - Entradas vacías o nulas.
    - Valores extremos o negativos.
    - Tipos de datos variados si el problema lo permite.
 5. FORMATO DE INPUT: El campo "input" DEBE ser código ejecutable (driver code) en una sola línea (o usando \\n para saltos) que llame a la función y la imprima. Ejemplo: "print(solucion([1, 2, 3]))".
 6. SOPORTE MULTI-ARCHIVO: Si la pregunta requiere archivos de apoyo (ej: librerías mock, módulos de datos predefinidos, o soluciones acumulativas previas), colócalos en la lista "soporte". Además, especifica en "nombre_archivo" el nombre de archivo en el que el alumno escribirá su código (por defecto es "main.py").
-7. NARRATIVA: Los enunciados deben ser profesionales, detallados y creadivos, bajo una estética de ciencia ficción técnica o ciberpunk galáctico, completamente en español.
+7. NARRATIVA: Los enunciados deben ser profesionales, detallados y creativos, bajo una estética de ciencia ficción técnica o ciberpunk galáctico, completamente en español.`;
+
+    } else if (tipoEval === 'Compilados') {
+      instruccionPrincipal = `Tu objetivo es transformar materiales de estudio técnicos en una evaluación interactiva de alto rigor académico bajo la estética ciberpunk galáctica de "BeyondQuest" para el tipo de evaluación "Compilados".`;
+      pautasEspecificas = `
+- ENFOQUE DE COMPILADOS (PRÁCTICA INTENSIVA DE CONCEPTO):
+  - Enfócate en un único concepto específico y avanzado del lenguaje (ej: Generadores, Decoradores, Programación Multithreading, Manejo de Archivos Binarios, etc.).
+  - Los ejercicios deben desafiar al alumno a dominar todos los rincones de ese concepto específico a través de retos intensivos y rigurosos.`;
+      
+      instruccionesDiseno = `
+1. ANÁLISIS DE CONCEPTOS: Identifica los pilares técnicos en el material que se proporcionará (apuntes, código, o celdas de Jupyter Notebook).
+2. DENSIDAD DE EJERCICIOS: Genera un mínimo de 2 preguntas por cada concepto clave identificado.
+3. CURVA DE DIFICULTAD (ESTRICTA):
+   - Pregunta 1 de cada concepto: Nivel MEDIO. Enfoque en la implementación correcta y uso estándar de sintaxis.
+   - Pregunta 2 (y posteriores): Nivel DIFÍCIL. Enfoque en optimización, manejo de casos de borde (edge cases), integración de múltiples estructuras o lógica avanzada.
+4. CALIBRACIÓN DE TEST CASES: Cada pregunta debe contar con exactamente 10 casos de prueba creados por ti que cubran:
+   - Entradas estándar.
+   - Entradas vacías o nulas.
+   - Valores extremos o negativos.
+   - Tipos de datos variados si el problema lo permite.
+5. FORMATO DE INPUT: El campo "input" DEBE ser código ejecutable (driver code) en una sola línea (o usando \\n para saltos) que llame a la función y la imprima. Ejemplo: "print(solucion([1, 2, 3]))".
+6. SOPORTE MULTI-ARCHIVO: Si la pregunta requiere archivos de apoyo (ej: librerías mock, módulos de datos predefinidos, o soluciones acumulativas previas), colócalos en la lista "soporte". Además, especifica en "nombre_archivo" el nombre de archivo en el que el alumno escribirá su código (por defecto es "main.py").
+7. NARRATIVA: Los enunciados deben ser profesionales, detallados y creativos, bajo una estética de ciencia ficción técnica o ciberpunk galáctico, completamente en español.`;
+
+    } else if (tipoEval === 'Tareas' || tipoEval === 'Actividades') {
+      instruccionPrincipal = `Tu objetivo es ADAPTAR fielmente una tarea o actividad escolar/universitaria existente en una evaluación interactiva estructurada para la plataforma "BeyondQuest". La prioridad absoluta es lograr una adaptación lo más fiel posible, de modo que al resolver la tarea en la plataforma, el alumno también complete su tarea original de forma idéntica, beneficiándose del entorno visual, el IDE y la excelente organización de la misma.`;
+      pautasEspecificas = `
+- ENFOQUE DE ADAPTACIÓN FIEL (SIN REQUERIR DENSIDADES, CURVAS NI NARRATIVA CIBERPUNK):
+  - No apliques densidades mínimas de preguntas ni curvas de dificultad (MEDIO/DIFÍCIL) artificiales.
+  - No agregues estéticas de ciencia ficción ni ciberpunk galáctico. Preserva estrictamente el tono profesional, formal y el texto del enunciado académico original.
+  - Si la tarea contiene archivos de código iniciales, plantillas, datasets o bibliotecas accesorias provistas por la cátedra, colócalos exactamente en la sección "soporte" con sus nombres de archivo y códigos correspondientes para que la importación funcione correctamente en la plataforma.
+  - Coloca en "nombre_archivo" el nombre exacto de la entrega oficial requerida por la universidad (ej: "tarea.py", "solucion.py", "mates.py").`;
+      
+      instruccionesDiseno = `
+1. TRADUCCIÓN FIEL: Vuelca la descripción original, formato y restricciones al campo "objetivo" de forma clara, profesional e idéntica.
+2. CRITERIO DE SEPARACIÓN POR PREGUNTAS: Las tareas y actividades traen sus propios casos de prueba (test cases) originales. Analiza estos archivos y define cómo se deben separar las preguntas de la evaluación en base a cómo se distribuyen y separan estos test cases.
+3. ADAPTACIÓN DE TEST CASES ORIGINALES: Debes integrar los test cases originales que ya trae la tarea (los cuales suelen ser archivos Python provistos por el curso). Configura los casos de prueba en BeyondQuest para que ejecuten y verifiquen estas llamadas oficiales.
+4. USO DE ARCHIVOS SOPORTE PARA TEST CASES ORIGINALES: Como los test cases oficiales suelen ser archivos Python complejos, puedes adaptarlos subiendo estos scripts de prueba al panel de "Archivos Soporte". Esto permite que el backend ejecute el verificador original y compruebe las aserciones oficiales de la tarea sin alterar las reglas del curso.
+5. FORMATO DE INPUT: El campo "input" DEBE ser driver code ejecutable que realice las llamadas correspondientes a las pruebas oficiales de la tarea, e imprima el resultado esperado para compararlo con el "output".`;
+
+    } else if (tipoEval === 'Interrogaciones') {
+      instruccionPrincipal = `Tu objetivo es ADAPTAR de forma idéntica y con el máximo rigor académico una interrogación, certamen o examen teórico-práctico presencial existente a la plataforma interactiva "BeyondQuest". La prioridad absoluta es la fidelidad conceptual al examen presencial original.`;
+      pautasEspecificas = `
+- ENFOQUE DE RIGOR ACADÉMICO REAL:
+  - Mantén los enunciados, restricciones conceptuales, requerimientos de complejidad algorítmica (Big O) y el nivel formal y estricto del examen original.
+  - No apliques densidades mínimas de preguntas ni curvas de dificultad (MEDIO/DIFÍCIL) artificiales, ni uses estéticas de ciencia ficción, ciberpunk o narrativas inventadas.
+  - Preserva el tono formal y el enunciado oficial en español.
+  - Si el examen original provee diagramas, estructuras de clases base o librerías de utilidad, estructúralas y colócalas exactamente en la sección "soporte" con sus nombres de archivo correspondientes.`;
+      
+      instruccionesDiseno = `
+1. FIDELIDAD DEL ENUNCIADO: Vuelca los enunciados oficiales de las preguntas de la interrogación en el campo "objetivo" con todas sus restricciones específicas de implementación y optimización originales.
+2. CALIBRACIÓN DE TEST CASES (SI APLICA): Dado que las interrogaciones tradicionalmente se escriben en papel/PDF y no traen test cases automáticos de fábrica, DEBES diseñar y calibrar exactamente 10 casos de prueba creados por ti muy rigurosos. Estos deben asegurar la precisión del código, cubriendo entradas estándar, vacías o nulas, límites, valores extremos o negativos, y tipos de datos variados para que el juez interactivo de BeyondQuest pueda calificar la solución del estudiante.
+3. FORMATO DE INPUT: El campo "input" DEBE ser código ejecutable (driver code) en una sola línea (o usando \\n para saltos) que llame a la función o clase de la interrogación y la imprima para validarla.
+4. SOPORTE DE ARCHIVOS: Sube cualquier código inicial, datasets de ejemplo, o plantillas provistas por el examen a la sección de "soporte".`;
+    }
+
+    return `# ROL: Arquitecto de Contenido Educativo Senior (Especialidad BeyondQuest)
+${instruccionPrincipal}
+
+# INSTRUCCIONES ESPECÍFICAS DE "${tipoEval}":
+${pautasEspecificas}
+
+# INSTRUCCIONES DE DISEÑO:
+${instruccionesDiseno}
 
 # FORMATO DE SALIDA (JSON ESTRICTO):
 Debes responder ÚNICAMENTE con un objeto JSON válido. No incluyas explicaciones adicionales fuera del JSON.
 
 {
-  "titulo": "Nombre de la Misión",
+  "titulo": "Nombre de la Misión o Evaluación",
   "tipo": "${tipoEval}",
-  "contenido": "Breve resumen teórico (Markdown) con los conceptos clave, reglas de oro y tips de eficiencia.",
+  "contenido": "Breve resumen teórico (Markdown) o consideraciones generales del enunciado original.",
   "preguntas": [
     {
-      "titulo": "1. Nombre del Desafío",
-      "objetivo": "Enunciado inmersivo y detallado con las restricciones técnicas específicas.",
+      "titulo": "1. Nombre del Ejercicio",
+      "objetivo": "Enunciado oficial y detallado con restricciones específicas.",
       "nombre_archivo": "main.py", // Nombre de archivo de solución para el alumno
       "soporte": [
         {
@@ -96,8 +136,8 @@ Debes responder ÚNICAMENTE con un objeto JSON válido. No incluyas explicacione
   ]
 }
 
-# MATERIAL DE ESTUDIO A PROCESAR:
-[PEGA AQUÍ EL CONTENIDO DE TUS ARCHIVOS O APUNTES]`;
+# MATERIAL DE EVALUACIÓN ORIGINAL A PROCESAR:
+[PEGA AQUÍ EL ENUNCIADO, INSTRUCCIONES, ARCHIVOS BASE O CASOS DE PRUEBA DE TU EVALUACIÓN]`;
   };
 
   useEffect(() => {
