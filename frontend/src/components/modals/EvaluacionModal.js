@@ -19,8 +19,6 @@ const EvaluacionModal = ({
   const [mostrarPromptIA, setMostrarPromptIA] = useState(false);
 
   const getPromptIA = (tipoEval) => {
-    const isOriginalAdaptation = tipoEval === 'Tareas' || tipoEval === 'Actividades' || tipoEval === 'Interrogaciones';
-    
     let instruccionPrincipal = '';
     let pautasEspecificas = '';
     let instruccionesDiseno = '';
