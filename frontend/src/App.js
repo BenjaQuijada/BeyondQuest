@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import Editor from '@monaco-editor/react';
-import { Book, FlaskConical, Code2, PenLine, Save, FolderOpen, Play, Files } from 'lucide-react';
+import { Book, BookOpen, FlaskConical, Code2, PenLine, Save, FolderOpen, Play, Files } from 'lucide-react';
 import HistorialModal from './components/modals/HistorialModal';
 import CursoModal from './components/modals/CursoModal';
 import EvaluacionModal from './components/modals/EvaluacionModal';
@@ -1206,6 +1206,9 @@ function App() {
               <div className="barra-herramientas">
                 <div className="tabs-izquierdos">
                   <button onClick={() => setPestanaActiva('instrucciones')} className={`btn-tab ${pestanaActiva === 'instrucciones' ? 'activo' : ''}`} title="Instrucciones"><Book size={20}/></button>
+                  {evaluacionActual.contenido && (
+                    <button onClick={() => setPestanaActiva('materia')} className={`btn-tab ${pestanaActiva === 'materia' ? 'activo' : ''}`} title="Materia Global"><BookOpen size={20}/></button>
+                  )}
                   {preguntaActual?.soporte && preguntaActual.soporte.length > 0 && (
                     <button onClick={() => { setPestanaActiva('soporte'); setArchivoSoporteActivoIdx(0); }} className={`btn-tab ${pestanaActiva === 'soporte' ? 'activo' : ''}`} title="Archivos Soporte"><Files size={20}/></button>
                   )}
@@ -1225,9 +1228,32 @@ function App() {
               <div className="contenido-pestana">
                 {pestanaActiva === 'instrucciones' && (
                   <>
-                    <h1>{preguntaActual?.titulo || "Pregunta"}</h1>
-                    <h2>Objetivo</h2>
-                    <p style={{ whiteSpace: 'pre-wrap' }}>{preguntaActual?.objetivo || "Sin objetivo definido."}</p>
+                    <h1 style={{ color: 'var(--text-main)', marginBottom: '15px' }}>{preguntaActual?.titulo || "Pregunta"}</h1>
+                    <h3 style={{ color: 'var(--neon-purple)', marginBottom: '15px', textTransform: 'uppercase', fontSize: '0.75rem', letterSpacing: '1px', fontWeight: 'bold' }}>Objetivo</h3>
+                    <div style={{ lineHeight: '1.6', fontSize: '1rem', color: 'var(--text-main)' }}>
+                      <ContenidosRenderer 
+                        text={preguntaActual?.objetivo} 
+                        pyodide={pyodide} 
+                        cargandoPyodide={cargandoPyodide} 
+                        errorPyodide={errorPyodide} 
+                        onRun={cargarPyodideEnCliente} 
+                      />
+                    </div>
+                  </>
+                )}
+
+                {pestanaActiva === 'materia' && evaluacionActual.contenido && (
+                  <>
+                    <h1 style={{ color: 'var(--text-main)', marginBottom: '20px' }}>Materia y Cuaderno de Apoyo</h1>
+                    <div style={{ background: 'var(--bg-panel)', borderRadius: '10px', padding: '20px', border: '1px solid #333', lineHeight: '1.6', fontSize: '1.1rem', color: 'var(--text-main)' }}>
+                      <ContenidosRenderer 
+                        text={evaluacionActual.contenido} 
+                        pyodide={pyodide} 
+                        cargandoPyodide={cargandoPyodide} 
+                        errorPyodide={errorPyodide} 
+                        onRun={cargarPyodideEnCliente} 
+                      />
+                    </div>
                   </>
                 )}
 
