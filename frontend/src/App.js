@@ -300,30 +300,20 @@ const InteractiveCodeCell = ({ initialCode, cargandoPyodide, onRun }) => {
   };
 
   const lineCount = code.split('\n').length;
-  const editorHeight = `${Math.max(100, lineCount * 20 + 15)}px`;
+  const editorHeight = `${Math.max(100, lineCount * 20 + 20)}px`;
 
-  // Dynamic button styling
-  let btnBackground = 'var(--neon-green)';
-  let btnColor = '#000000';
-  let btnShadow = '0 0 15px rgba(57, 255, 20, 0.6)';
+  // Dynamic button styling using CSS classes
+  let btnClass = 'btn-sandbox-run';
   let btnText = '▶ Ejecutar';
-  let btnBorder = 'none';
 
   if (cargandoPyodide) {
-    btnBackground = '#222';
-    btnColor = '#666';
-    btnShadow = 'none';
+    btnClass += ' cargando';
     btnText = '⚡ Cargando...';
   } else if (ejecutando) {
-    btnBackground = '#1e3a1e';
-    btnColor = '#779977';
-    btnShadow = 'none';
+    btnClass += ' ejecutando-estado';
     btnText = '⏳ Ejecutando...';
   } else if (haEjecutado) {
-    btnBackground = 'rgba(57, 255, 20, 0.12)';
-    btnColor = 'rgba(57, 255, 20, 0.7)';
-    btnShadow = 'none';
-    btnBorder = '1px solid rgba(57, 255, 20, 0.35)';
+    btnClass += ' ejecutado';
     btnText = '✔ Ejecutado';
   }
 
@@ -339,21 +329,7 @@ const InteractiveCodeCell = ({ initialCode, cargandoPyodide, onRun }) => {
         <button 
           onClick={handleRun} 
           disabled={ejecutando || cargandoPyodide}
-          style={{
-            background: btnBackground,
-            color: btnColor,
-            border: btnBorder,
-            padding: '5px 14px',
-            borderRadius: '4px',
-            cursor: (ejecutando || cargandoPyodide) ? 'not-allowed' : 'pointer',
-            fontWeight: 'bold',
-            fontSize: '0.85rem',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '5px',
-            boxShadow: btnShadow,
-            transition: 'all 0.2s'
-          }}
+          className={btnClass}
         >
           {btnText}
         </button>
@@ -377,7 +353,8 @@ const InteractiveCodeCell = ({ initialCode, cargandoPyodide, onRun }) => {
             automaticLayout: true,
             fontSize: 13,
             fontFamily: 'Consolas, "Courier New", monospace',
-            wordWrap: 'on',
+            wordWrap: 'off',
+            lineHeight: 20,
             scrollbar: {
               vertical: 'hidden',
               verticalScrollbarSize: 0,

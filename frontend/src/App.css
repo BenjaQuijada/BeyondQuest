@@ -6,6 +6,7 @@
   --bg-panel: #161824;
   --neon-cyan: #00f0ff;
   --neon-purple: #bd00ff;
+  --neon-green: #39ff14;
   --text-main: #e0e2ea;
   --text-muted: #8b8d98;
 }
@@ -780,4 +781,66 @@ body {
   0% { opacity: 0.6; }
   50% { opacity: 1; }
   100% { opacity: 0.6; }
+}
+
+/* Botón Run del Sandbox Interactivo */
+.btn-sandbox-run {
+  background: var(--neon-green);
+  color: #000000;
+  border: none;
+  padding: 6px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  box-shadow: 0 0 15px rgba(57, 255, 20, 0.4);
+  transition: all 0.2s ease-in-out;
+}
+
+.btn-sandbox-run:hover:not(:disabled) {
+  background: #3ffb1a;
+  box-shadow: 0 0 25px rgba(57, 255, 20, 0.7);
+  transform: translateY(-1px);
+}
+
+.btn-sandbox-run:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-sandbox-run:disabled {
+  cursor: not-allowed;
+}
+
+/* Estado de ejecutado - oscurecido */
+.btn-sandbox-run.ejecutado {
+  background: rgba(57, 255, 20, 0.08) !important;
+  color: rgba(57, 255, 20, 0.5) !important;
+  border: 1px solid rgba(57, 255, 20, 0.25) !important;
+  box-shadow: none !important;
+}
+
+.btn-sandbox-run.ejecutado:hover:not(:disabled) {
+  background: rgba(57, 255, 20, 0.15) !important;
+  color: rgba(57, 255, 20, 0.8) !important;
+  border-color: rgba(57, 255, 20, 0.4) !important;
+  box-shadow: 0 0 10px rgba(57, 255, 20, 0.15) !important;
+  transform: none !important;
+}
+
+/* Estado de cargando o ejecutando */
+.btn-sandbox-run.cargando {
+  background: #222 !important;
+  color: #666 !important;
+  border: 1px solid #333 !important;
+  box-shadow: none !important;
+}
+
+.btn-sandbox-run.ejecutando-estado {
+  background: #1e3a1e !important;
+  color: #779977 !important;
+  border: 1px solid #2e4d2e !important;
+  box-shadow: none !important;
 }
