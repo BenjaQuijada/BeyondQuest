@@ -109,6 +109,30 @@ ${pautasEspecificas}
 # INSTRUCCIONES DE DISEÑO:
 ${instruccionesDiseno}
 
+# FORMATO DE CONTENIDO INTERACTIVO Y VISUAL (MANDATORIO PARA EL CAMPO "contenido"):
+La plataforma "BeyondQuest" renderiza la sección de "contenido" con soporte avanzado de Markdown e interactividad en el cliente. DEBES estructurar la teoría o material de apoyo del curso en el campo "contenido" haciendo uso de estos 4 elementos visuales premium:
+
+1. Celdas Ejecutables de Python WASM (Tipo Jupyter Notebook): Siempre que expliques teoría o des ejemplos de código, insértalos dentro de bloques de código interactivos con el lenguaje 'python' o 'interactive'. El estudiante podrá editarlos y ejecutarlos en vivo en el navegador. Ejemplo:
+   \`\`\`python
+   # Código interactivo de prueba
+   def ejemplo():
+       print("¡Prueba modificando este código!")
+   ejemplo()
+   \`\`\`
+
+2. Bloques de Alerta Neón (Callouts): Rompe los muros de texto plano utilizando bloques de cita de Markdown (>) iniciados con tags especiales o emojis:
+   - 💡 Pistas y Buenas Prácticas (Borde Cyan): Inicia el bloque con \`> [!TIP]\` o \`💡\`.
+   - ⚠️ Casos Borde y Advertencias (Borde Naranja): Inicia el bloque con \`> [!WARNING]\` o \`⚠️\` (esencial para advertir sobre excepciones, TypeErrors o desbordamientos).
+   - 🧪 Fundamento Científico Profundo (Borde Púrpura): Inicia el bloque con \`> [!SCIENCE]\` o \`🧪\` (ideal para notación Big O, conceptos de bajo nivel o algoritmos avanzados).
+
+3. Toggles Colapsables de Andamiaje: Para explicaciones de alta densidad, desgloses paso a paso o respuestas explicadas que el alumno deba intentar resolver primero por su cuenta, escóndelas usando las etiquetas HTML \`<details>\` y \`<summary>\`. Ejemplo:
+   <details>
+   <summary>💡 Guía de Resolución Paso a Paso (Haz clic aquí para expandir)</summary>
+   Aquí colocas la explicación paso a paso o la pista más detallada...
+   </details>
+
+4. Resaltado Condicional de Keywords Técnicas: Enmarca siempre las palabras clave de control o conceptos técnicos de Python (como StopIteration, try-except, yield, __iter__, __next__, lambda, raise, generator, decorator, etc.) entre acentos graves (\`palabra\`) para que el frontend les aplique de manera automática un resaltado cyan neón brillante.
+
 # FORMATO DE SALIDA (JSON ESTRICTO):
 Debes responder ÚNICAMENTE con un objeto JSON válido. No incluyas explicaciones adicionales fuera del JSON.
 
