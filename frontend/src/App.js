@@ -257,6 +257,7 @@ const InteractiveCodeCell = ({ initialCode, cargandoPyodide, onRun }) => {
   const [code, setCode] = useState(initialCode || '');
   const [logs, setLogs] = useState([]);
   const [ejecutando, setEjecutando] = useState(false);
+  const [haEjecutado, setHaEjecutado] = useState(false);
 
   const handleRun = async () => {
     setEjecutando(true);
@@ -289,12 +290,42 @@ const InteractiveCodeCell = ({ initialCode, cargandoPyodide, onRun }) => {
       } else {
         setLogs(outputLines);
       }
+      setHaEjecutado(true);
     } catch (e) {
       setLogs([`[ERROR] Excepción de Python:\n${e.message}`]);
+      setHaEjecutado(true);
     } finally {
       setEjecutando(false);
     }
   };
+
+  const lineCount = code.split('\n').length;
+  const editorHeight = `${Math.max(100, lineCount * 20 + 15)}px`;
+
+  // Dynamic button styling
+  let btnBackground = 'var(--neon-green)';
+  let btnColor = '#000000';
+  let btnShadow = '0 0 15px rgba(57, 255, 20, 0.6)';
+  let btnText = '▶ Ejecutar';
+  let btnBorder = 'none';
+
+  if (cargandoPyodide) {
+    btnBackground = '#222';
+    btnColor = '#666';
+    btnShadow = 'none';
+    btnText = '⚡ Cargando...';
+  } else if (ejecutando) {
+    btnBackground = '#1e3a1e';
+    btnColor = '#779977';
+    btnShadow = 'none';
+    btnText = '⏳ Ejecutando...';
+  } else if (haEjecutado) {
+    btnBackground = 'rgba(57, 255, 20, 0.12)';
+    btnColor = 'rgba(57, 255, 20, 0.7)';
+    btnShadow = 'none';
+    btnBorder = '1px solid rgba(57, 255, 20, 0.35)';
+    btnText = '✔ Ejecutado';
+  }
 
   return (
     <div className="interactive-code-cell">
@@ -309,10 +340,10 @@ const InteractiveCodeCell = ({ initialCode, cargandoPyodide, onRun }) => {
           onClick={handleRun} 
           disabled={ejecutando || cargandoPyodide}
           style={{
-            background: ejecutando ? '#333' : 'var(--neon-green)',
-            color: ejecutando ? '#999' : '#000',
-            border: 'none',
-            padding: '5px 12px',
+            background: btnBackground,
+            color: btnColor,
+            border: btnBorder,
+            padding: '5px 14px',
             borderRadius: '4px',
             cursor: (ejecutando || cargandoPyodide) ? 'not-allowed' : 'pointer',
             fontWeight: 'bold',
@@ -320,29 +351,38 @@ const InteractiveCodeCell = ({ initialCode, cargandoPyodide, onRun }) => {
             display: 'flex',
             alignItems: 'center',
             gap: '5px',
-            boxShadow: ejecutando ? 'none' : '0 0 10px rgba(57, 255, 20, 0.4)',
+            boxShadow: btnShadow,
             transition: 'all 0.2s'
           }}
         >
-          {cargandoPyodide ? '⚡ Cargando...' : ejecutando ? '⏳ Ejecutando...' : '▶ Ejecutar'}
+          {btnText}
         </button>
       </div>
       
-      <div style={{ height: '160px', width: '100%', position: 'relative' }}>
+      <div style={{ height: editorHeight, width: '100%', position: 'relative' }}>
         <Editor
           height="100%"
           width="100%"
           language="python"
           theme="vs-dark"
           value={code}
-          onChange={(newVal) => setCode(newVal)}
+          onChange={(newVal) => {
+            setCode(newVal);
+            setHaEjecutado(false); // Reset executed state on modification
+          }}
           options={{
             minimap: { enabled: false },
             lineNumbers: 'on',
             scrollBeyondLastLine: false,
             automaticLayout: true,
             fontSize: 13,
-            fontFamily: 'Consolas, "Courier New", monospace'
+            fontFamily: 'Consolas, "Courier New", monospace',
+            wordWrap: 'on',
+            scrollbar: {
+              vertical: 'hidden',
+              verticalScrollbarSize: 0,
+              alwaysConsumeMouseWheel: false
+            }
           }}
         />
       </div>
@@ -368,6 +408,7 @@ const InteractiveCodeCell = ({ initialCode, cargandoPyodide, onRun }) => {
     </div>
   );
 };
+
 
 const ContenidosRenderer = ({ text, pyodide, cargandoPyodide, errorPyodide, onRun }) => {
   const blocks = parseMarkdownBlocks(text);
