@@ -29,10 +29,15 @@ def crear_evaluacion(evaluacion: Evaluacion, user_id: str = Header(default="defa
     
     preguntas_con_id = []
     for i, p in enumerate(evaluacion.preguntas):
+        soporte_list = []
+        if p.soporte:
+            soporte_list = [{"nombre": s.nombre, "contenido": s.contenido} for s in p.soporte]
         preguntas_con_id.append({
             "id": i + 1,
             "titulo": p.titulo,
             "objetivo": p.objetivo,
+            "nombre_archivo": p.nombre_archivo or "main.py",
+            "soporte": soporte_list,
             "casos_prueba": [{"input": c.input, "output": c.output} for c in p.casos_prueba]
         })
     
@@ -58,10 +63,15 @@ def editar_evaluacion(eval_id: int, evaluacion: Evaluacion, user_id: str = Heade
         if e["id"] == eval_id:
             preguntas_con_id = []
             for j, p in enumerate(evaluacion.preguntas):
+                soporte_list = []
+                if p.soporte:
+                    soporte_list = [{"nombre": s.nombre, "contenido": s.contenido} for s in p.soporte]
                 preguntas_con_id.append({
                     "id": j + 1,
                     "titulo": p.titulo,
                     "objetivo": p.objetivo,
+                    "nombre_archivo": p.nombre_archivo or "main.py",
+                    "soporte": soporte_list,
                     "casos_prueba": [{"input": c.input, "output": c.output} for c in p.casos_prueba]
                 })
             
@@ -75,6 +85,7 @@ def editar_evaluacion(eval_id: int, evaluacion: Evaluacion, user_id: str = Heade
             return {"status": "editado", "evaluacion": evaluaciones[i]}
             
     return {"status": "error", "mensaje": "Evaluación no encontrada"}
+
 
 
 @router.delete("/{eval_id}")

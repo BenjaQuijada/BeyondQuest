@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import Editor from '@monaco-editor/react';
-import { Book, FlaskConical, Code2, PenLine, Save, FolderOpen, Play } from 'lucide-react';
+import { Book, FlaskConical, Code2, PenLine, Save, FolderOpen, Play, Files } from 'lucide-react';
 import HistorialModal from './components/modals/HistorialModal';
 import CursoModal from './components/modals/CursoModal';
 import EvaluacionModal from './components/modals/EvaluacionModal';
@@ -91,6 +91,7 @@ function App() {
   const codigoSinCambios = codigoUltimoGuardado[sesionKey] !== undefined && codigoActual === codigoUltimoGuardado[sesionKey];
 
   const [pestanaActiva, setPestanaActiva] = useState('instrucciones');
+  const [archivoSoporteActivoIdx, setArchivoSoporteActivoIdx] = useState(0);
   const [testSeleccionado, setTestSeleccionado] = useState(0);
   const [historialAbierto, setHistorialAbierto] = useState(false);
   const [historialCodigos, setHistorialCodigos] = useState([]);
@@ -208,6 +209,15 @@ function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [evaluacionActivaId, preguntaActivaId]);
 
+  useEffect(() => {
+    setArchivoSoporteActivoIdx(0);
+    const evaluacionActual = evaluaciones.find(e => e.id === evaluacionActivaId);
+    const preguntaActual = evaluacionActual?.preguntas?.find(p => p.id === preguntaActivaId);
+    if ((!preguntaActual?.soporte || preguntaActual.soporte.length === 0) && pestanaActiva === 'soporte') {
+      setPestanaActiva('instrucciones');
+    }
+  }, [preguntaActivaId, evaluacionActivaId, evaluaciones, pestanaActiva]);
+
   const guardarCodigoBackend = async (codigo = codigoActual, resultados = resultadosActuales, silently = false) => {
     try {
       const apiUrl = process.env.REACT_APP_API_URL || "http://localhost:8000";
@@ -243,7 +253,9 @@ function App() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           codigo: codigoActual,
-          input_data: inputPersonalizado
+          input_data: inputPersonalizado,
+          id_evaluacion: evaluacionActivaId,
+          id_pregunta: preguntaActivaId
         })
       });
       const datos = await resp.json();
@@ -628,6 +640,9 @@ function App() {
               <div className="barra-herramientas">
                 <div className="tabs-izquierdos">
                   <button onClick={() => setPestanaActiva('instrucciones')} className={`btn-tab ${pestanaActiva === 'instrucciones' ? 'activo' : ''}`} title="Instrucciones"><Book size={20}/></button>
+                  {preguntaActual?.soporte && preguntaActual.soporte.length > 0 && (
+                    <button onClick={() => { setPestanaActiva('soporte'); setArchivoSoporteActivoIdx(0); }} className={`btn-tab ${pestanaActiva === 'soporte' ? 'activo' : ''}`} title="Archivos Soporte"><Files size={20}/></button>
+                  )}
                   <button onClick={() => setPestanaActiva('test_cases')} className={`btn-tab ${pestanaActiva === 'test_cases' ? 'activo' : ''}`} title="Test Cases Públicos"><FlaskConical size={20}/></button>
                   <button onClick={() => setPestanaActiva('comparacion')} className={`btn-tab ${pestanaActiva === 'comparacion' ? 'activo' : ''}`} title="Comparación de outputs"><Code2 size={20}/></button>
                   <button onClick={() => setPestanaActiva('personalizado')} className={`btn-tab ${pestanaActiva === 'personalizado' ? 'activo' : ''}`} title="Test Case Personalizado"><PenLine size={20}/></button>
@@ -814,6 +829,67 @@ function App() {
                   </div>
                 )}
 
+                {pestanaActiva === 'soporte' && preguntaActual?.soporte && preguntaActual.soporte.length > 0 && (
+                  <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
+                    <h2 style={{ color: 'var(--neon-blue)', textShadow: '0 0 10px rgba(0, 240, 255, 0.3)', marginBottom: '5px' }}>Archivos Soporte</h2>
+                    <p style={{ marginBottom: '15px', color: 'var(--text-muted)', fontSize: '0.9rem' }}>
+                      Estos archivos se encuentran en el mismo directorio que tu solución y pueden ser importados en tu código.
+                    </p>
+                    <div style={{ display: 'flex', flexGrow: 1, border: '1px solid #333', borderRadius: '8px', overflow: 'hidden', minHeight: '300px' }}>
+                      {/* Sidebar explorer */}
+                      <div style={{ width: '180px', background: 'rgba(0,0,0,0.2)', borderRight: '1px solid #333', display: 'flex', flexDirection: 'column', flexShrink: 0 }}>
+                        <div style={{ padding: '10px', fontSize: '0.8rem', textTransform: 'uppercase', color: 'var(--text-muted)', borderBottom: '1px solid #333', fontWeight: 'bold' }}>
+                          📂 Archivos
+                        </div>
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: '2px', padding: '5px', overflowY: 'auto' }}>
+                          {preguntaActual.soporte.map((file, idx) => (
+                            <button
+                              key={idx}
+                              onClick={() => setArchivoSoporteActivoIdx(idx)}
+                              style={{
+                                padding: '8px 10px',
+                                textAlign: 'left',
+                                background: archivoSoporteActivoIdx === idx ? 'rgba(0, 240, 255, 0.1)' : 'transparent',
+                                color: archivoSoporteActivoIdx === idx ? 'white' : 'var(--text-muted)',
+                                border: 'none',
+                                borderRadius: '4px',
+                                cursor: 'pointer',
+                                fontSize: '0.85rem',
+                                fontFamily: 'monospace',
+                                transition: 'all 0.2s',
+                                overflow: 'hidden',
+                                textOverflow: 'ellipsis',
+                                whiteSpace: 'nowrap'
+                              }}
+                              title={file.nombre}
+                            >
+                              📄 {file.nombre || `archivo_${idx + 1}.py`}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                      {/* Read-only Monaco Editor */}
+                      <div style={{ flexGrow: 1, position: 'relative', height: '100%', background: '#1e1e1e' }}>
+                        <Editor
+                          key={`${preguntaActivaId}-${archivoSoporteActivoIdx}`}
+                          height="100%"
+                          defaultLanguage="python"
+                          theme="vs-dark"
+                          value={preguntaActual.soporte[archivoSoporteActivoIdx]?.contenido || ""}
+                          options={{
+                            readOnly: true,
+                            minimap: { enabled: false },
+                            fontSize: 13,
+                            wordWrap: "on",
+                            automaticLayout: true,
+                            domReadOnly: true
+                          }}
+                        />
+                      </div>
+                    </div>
+                  </div>
+                )}
+
                 {pestanaActiva === 'personalizado' && (
                   <>
                     <h2>Test Case Personalizado</h2>
@@ -849,7 +925,7 @@ function App() {
 
           <section className="panel-editor" style={{ width: pantallaCompleta ? '100%' : '50%', flexBasis: pantallaCompleta ? '100%' : '50%', flexGrow: 1, flexShrink: 0, display: 'flex', flexDirection: 'column', borderLeft: pantallaCompleta ? 'none' : '1px solid #333', minWidth: 0 }}>
             <div className="editor-tab" style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: '#1e1e1e', padding: '10px 20px', borderBottom: '1px solid #333'}}>
-              <span style={{ color: 'white', fontWeight: 'bold' }}>code.py - Editor</span>
+              <span style={{ color: 'white', fontWeight: 'bold' }}>{preguntaActual?.nombre_archivo || 'code.py'} - Editor</span>
               
               <div style={{ display: 'flex', gap: '10px' }}>
                 <button 

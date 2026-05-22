@@ -13,10 +13,18 @@ class CasoPrueba(BaseModel):
     output: str
 
 
+class SoporteFile(BaseModel):
+    nombre: str
+    contenido: str
+
+
 class Pregunta(BaseModel):
     titulo: str
     objetivo: str
     casos_prueba: List[CasoPrueba]
+    soporte: Optional[List[SoporteFile]] = []
+    nombre_archivo: Optional[str] = "main.py"
+
 
 class Evaluacion(BaseModel):
     titulo: str
@@ -36,3 +44,6 @@ class CodigoGuardar(BaseModel):
 class EnvioPersonalizado(BaseModel):
     codigo: str
     input_data: str
+    id_evaluacion: Optional[int] = None
+    id_pregunta: Optional[int] = None
+
