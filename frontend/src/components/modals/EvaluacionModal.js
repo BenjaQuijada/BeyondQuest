@@ -133,9 +133,15 @@ La plataforma "BeyondQuest" renderiza la sección de "contenido" con soporte ava
 
 4. Resaltado Condicional de Keywords Técnicas: Enmarca siempre las palabras clave de control o conceptos técnicos de Python (como StopIteration, try-except, yield, __iter__, __next__, lambda, raise, generator, decorator, etc.) entre acentos graves (\`palabra\`) para que el frontend les aplique de manera automática un resaltado cyan neón brillante.
 
-# FORMATO DE SALIDA (JSON ESTRICTO):
-Debes responder ÚNICAMENTE con un objeto JSON válido. No incluyas explicaciones adicionales fuera del JSON.
+# 🚨 REGLAS ESTRICTAS DE FORMATO Y ENTREGA (MANDATORIO):
+1. **ENTREGA EN UN ÚNICO BLOQUE DE CÓDIGO JSON:** Debes estructurar toda tu respuesta en un ÚNICO bloque de código JSON (delimitado por \`\`\`json al inicio y \`\`\` al final).
+2. **CERO EXPLICACIONES O PROSA EN EL CHAT:** NO escribas introducciones, explicaciones, aclaraciones, conclusiones ni resúmenes antes ni después del bloque JSON. La respuesta debe comenzar directamente con el bloque de código JSON y finalizar inmediatamente al cerrarlo.
+3. **NO DIVIDAS EL CONTENIDO EN MÚLTIPLES BLOQUES O ARCHIVOS:** No utilices herramientas del chat (como artifacts de Claude) para separar la teoría de los ejercicios. Todo, absolutamente todo (título, contenido, preguntas, archivos de soporte y casos de prueba) debe estar unificado dentro del mismo objeto JSON de la respuesta.
+4. **JSON 100% VÁLIDO PARA IMPORTACIÓN DIRECTA:** No incluyas comentarios inline (como \`//...\` o \`/*...*/\`), ya que invalidan el JSON y provocan errores de importación. Escapa correctamente todas las comillas internas (especialmente dentro de los bloques de código y test cases en Python, usando \\" para representar comillas dobles en JSON).
+5. **CONTENIDO COMPLETO (SIN MARCADORES DE POSICIÓN):** No dejes enunciados a la mitad ni utilices "..." en la teoría ni en los casos de prueba. Entrega todo el material completamente desarrollado y listo para descargar e importar.
 
+# FORMATO DE SALIDA (ESTRUCTURA DE JSON ESTRICTA):
+\`\`\`json
 {
   "titulo": "Nombre de la Misión o Evaluación",
   "tipo": "${tipoEval}",
@@ -144,7 +150,7 @@ Debes responder ÚNICAMENTE con un objeto JSON válido. No incluyas explicacione
     {
       "titulo": "1. Nombre del Ejercicio",
       "objetivo": "Enunciado oficial y detallado con restricciones específicas.",
-      "nombre_archivo": "main.py", // Nombre de archivo de solución para el alumno
+      "nombre_archivo": "main.py",
       "soporte": [
         {
           "nombre": "helper.py",
@@ -157,6 +163,7 @@ Debes responder ÚNICAMENTE con un objeto JSON válido. No incluyas explicacione
     }
   ]
 }
+\`\`\`
 
 # MATERIAL DE EVALUACIÓN ORIGINAL A PROCESAR:
 [PEGA AQUÍ EL ENUNCIADO, INSTRUCCIONES, ARCHIVOS BASE O CASOS DE PRUEBA DE TU EVALUACIÓN]`;
