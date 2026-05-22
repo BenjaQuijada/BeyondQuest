@@ -116,6 +116,14 @@ const parseMarkdownBlocks = (text) => {
   let currentBlockType = null;
   let currentBlockLines = [];
   
+  const flush = () => {
+    if (currentBlockLines.length > 0) {
+      flushCurrentBlock(blocks, currentBlockType, currentBlockLines);
+      currentBlockLines = [];
+      currentBlockType = null;
+    }
+  };
+  
   let detailsOpen = false;
   let detailsSummary = 'Ver más';
   let detailsLines = [];
@@ -139,14 +147,14 @@ const parseMarkdownBlocks = (text) => {
     }
     
     if (line.trim().startsWith('```')) {
-      flushCurrentBlock(blocks, currentBlockType, currentBlockLines);
+      flush();
       currentBlockType = 'code';
       currentBlockLines = [line];
       continue;
     }
 
     if (line.trim().startsWith('<details>')) {
-      flushCurrentBlock(blocks, currentBlockType, currentBlockLines);
+      flush();
       detailsOpen = true;
       detailsSummary = 'Ver más';
       detailsLines = [];
@@ -182,24 +190,24 @@ const parseMarkdownBlocks = (text) => {
     }
 
     if (line.startsWith('# ')) {
-      flushCurrentBlock(blocks, currentBlockType, currentBlockLines);
+      flush();
       blocks.push({ type: 'h1', text: line.substring(2) });
       continue;
     }
     if (line.startsWith('## ')) {
-      flushCurrentBlock(blocks, currentBlockType, currentBlockLines);
+      flush();
       blocks.push({ type: 'h2', text: line.substring(3) });
       continue;
     }
     if (line.startsWith('### ')) {
-      flushCurrentBlock(blocks, currentBlockType, currentBlockLines);
+      flush();
       blocks.push({ type: 'h3', text: line.substring(4) });
       continue;
     }
 
     if (line.trim().startsWith('- ') || line.trim().startsWith('* ')) {
       if (currentBlockType !== 'list') {
-        flushCurrentBlock(blocks, currentBlockType, currentBlockLines);
+        flush();
         currentBlockType = 'list';
       }
       currentBlockLines.push(line.trim().substring(2));
@@ -208,7 +216,7 @@ const parseMarkdownBlocks = (text) => {
 
     if (line.trim().startsWith('>')) {
       if (currentBlockType !== 'blockquote') {
-        flushCurrentBlock(blocks, currentBlockType, currentBlockLines);
+        flush();
         currentBlockType = 'blockquote';
       }
       currentBlockLines.push(line.trim().substring(1).trim());
@@ -216,24 +224,24 @@ const parseMarkdownBlocks = (text) => {
     }
 
     if (line.trim() === '---' || line.trim() === '***') {
-      flushCurrentBlock(blocks, currentBlockType, currentBlockLines);
+      flush();
       blocks.push({ type: 'hr' });
       continue;
     }
 
     if (line.trim() === '') {
-      flushCurrentBlock(blocks, currentBlockType, currentBlockLines);
+      flush();
       continue;
     }
 
     if (currentBlockType !== 'p' && currentBlockType !== null) {
-      flushCurrentBlock(blocks, currentBlockType, currentBlockLines);
+      flush();
     }
     currentBlockType = 'p';
     currentBlockLines.push(line);
   }
 
-  flushCurrentBlock(blocks, currentBlockType, currentBlockLines);
+  flush();
   if (detailsOpen) {
     blocks.push({
       type: 'details',
