@@ -9,7 +9,533 @@ import SandboxTerminal from './components/SandboxTerminal';
 import LoginScreen from './components/LoginScreen';
 import './App.css';
 
+// ==========================================
+// RENDERIZADOR DE CONTENIDOS AVANZADO (WASM & MARKDOWN)
+// ==========================================
+
+const renderStyles = (text) => {
+  const boldParts = text.split(/\*\*(.*?)\*\*/g);
+  return boldParts.map((part, index) => {
+    if (index % 2 === 1) {
+      return <strong key={`b-${index}`}>{part}</strong>;
+    }
+    const italicParts = part.split(/\*(.*?)\*/g);
+    return italicParts.map((iPart, iIndex) => {
+      if (iIndex % 2 === 1) {
+        return <em key={`i-${iIndex}`}>{iPart}</em>;
+      }
+      return iPart;
+    });
+  });
+};
+
+const renderInlineText = (text) => {
+  if (!text) return '';
+  const parts = [];
+  const backtickRegex = /`(.*?)`/g;
+  let match;
+  let lastIndex = 0;
+  
+  const keywords = [
+    'StopIteration', 'try-except', 'try', 'except', 'yield', 
+    '__iter__', '__next__', 'next', 'lambda', 'generator', 
+    'decorator', 'raise', 'finally', 'with', 'as'
+  ];
+  
+  while ((match = backtickRegex.exec(text)) !== null) {
+    const textBefore = text.substring(lastIndex, match.index);
+    if (textBefore) {
+      parts.push(...renderStyles(textBefore));
+    }
+    
+    const codeContent = match[1];
+    const isKeyword = keywords.includes(codeContent.trim()) || 
+                      codeContent.includes('__') || 
+                      keywords.some(k => codeContent.includes(k));
+    
+    parts.push(
+      <code 
+        key={`code-${match.index}`} 
+        className={isKeyword ? "keyword-tech-highlight" : "code-normal"}
+      >
+        {codeContent}
+      </code>
+    );
+    
+    lastIndex = backtickRegex.lastIndex;
+  }
+  
+  const textAfter = text.substring(lastIndex);
+  if (textAfter) {
+    parts.push(...renderStyles(textAfter));
+  }
+  
+  return parts;
+};
+
+const flushCurrentBlock = (blocks, type, lines) => {
+  if (lines.length === 0) return;
+  if (type === 'p') {
+    blocks.push({ type: 'p', text: lines.join(' ') });
+  } else if (type === 'list') {
+    blocks.push({ type: 'list', items: [...lines] });
+  } else if (type === 'blockquote') {
+    const content = lines.join('\n');
+    let calloutType = 'standard';
+    let cleanContent = content;
+    
+    if (content.startsWith('[!TIP]') || content.startsWith('[!PISTA]')) {
+      calloutType = 'tip';
+      cleanContent = content.replace(/^\[!(TIP|PISTA)\]\s*/i, '');
+    } else if (content.startsWith('[!WARNING]') || content.startsWith('[!BORDER]') || content.startsWith('[!ALERT]')) {
+      calloutType = 'warning';
+      cleanContent = content.replace(/^\[!(WARNING|BORDER|ALERT)\]\s*/i, '');
+    } else if (content.startsWith('[!NOTE]') || content.startsWith('[!SCIENCE]') || content.startsWith('[!THEORY]')) {
+      calloutType = 'science';
+      cleanContent = content.replace(/^\[!(NOTE|SCIENCE|THEORY)\]\s*/i, '');
+    } else if (content.includes('💡')) {
+      calloutType = 'tip';
+      cleanContent = content.replace('💡', '').trim();
+    } else if (content.includes('⚠️')) {
+      calloutType = 'warning';
+      cleanContent = content.replace('⚠️', '').trim();
+    } else if (content.includes('🧪')) {
+      calloutType = 'science';
+      cleanContent = content.replace('🧪', '').trim();
+    }
+    
+    blocks.push({ type: 'blockquote', calloutType, content: cleanContent });
+  }
+};
+
+const parseMarkdownBlocks = (text) => {
+  if (!text) return [];
+  const lines = text.split(/\r?\n/);
+  const blocks = [];
+  
+  let currentBlockType = null;
+  let currentBlockLines = [];
+  
+  let detailsOpen = false;
+  let detailsSummary = 'Ver más';
+  let detailsLines = [];
+
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    
+    if (currentBlockType === 'code') {
+      if (line.trim().startsWith('```')) {
+        blocks.push({
+          type: 'code',
+          lang: currentBlockLines[0].substring(3).trim(),
+          content: currentBlockLines.slice(1).join('\n')
+        });
+        currentBlockType = null;
+        currentBlockLines = [];
+      } else {
+        currentBlockLines.push(line);
+      }
+      continue;
+    }
+    
+    if (line.trim().startsWith('```')) {
+      flushCurrentBlock(blocks, currentBlockType, currentBlockLines);
+      currentBlockType = 'code';
+      currentBlockLines = [line];
+      continue;
+    }
+
+    if (line.trim().startsWith('<details>')) {
+      flushCurrentBlock(blocks, currentBlockType, currentBlockLines);
+      detailsOpen = true;
+      detailsSummary = 'Ver más';
+      detailsLines = [];
+      continue;
+    }
+    
+    if (detailsOpen) {
+      if (line.trim().startsWith('</details>')) {
+        blocks.push({
+          type: 'details',
+          summary: detailsSummary,
+          content: detailsLines.join('\n')
+        });
+        detailsOpen = false;
+        continue;
+      }
+      
+      if (line.trim().startsWith('<summary>') && line.trim().endsWith('</summary>')) {
+        detailsSummary = line.trim().replace('<summary>', '').replace('</summary>', '');
+        continue;
+      } else if (line.trim().startsWith('<summary>')) {
+        const match = line.match(/<summary>(.*?)<\/summary>/);
+        if (match) {
+          detailsSummary = match[1];
+        } else {
+          detailsSummary = line.replace('<summary>', '');
+        }
+        continue;
+      }
+      
+      detailsLines.push(line);
+      continue;
+    }
+
+    if (line.startsWith('# ')) {
+      flushCurrentBlock(blocks, currentBlockType, currentBlockLines);
+      blocks.push({ type: 'h1', text: line.substring(2) });
+      continue;
+    }
+    if (line.startsWith('## ')) {
+      flushCurrentBlock(blocks, currentBlockType, currentBlockLines);
+      blocks.push({ type: 'h2', text: line.substring(3) });
+      continue;
+    }
+    if (line.startsWith('### ')) {
+      flushCurrentBlock(blocks, currentBlockType, currentBlockLines);
+      blocks.push({ type: 'h3', text: line.substring(4) });
+      continue;
+    }
+
+    if (line.trim().startsWith('- ') || line.trim().startsWith('* ')) {
+      if (currentBlockType !== 'list') {
+        flushCurrentBlock(blocks, currentBlockType, currentBlockLines);
+        currentBlockType = 'list';
+      }
+      currentBlockLines.push(line.trim().substring(2));
+      continue;
+    }
+
+    if (line.trim().startsWith('>')) {
+      if (currentBlockType !== 'blockquote') {
+        flushCurrentBlock(blocks, currentBlockType, currentBlockLines);
+        currentBlockType = 'blockquote';
+      }
+      currentBlockLines.push(line.trim().substring(1).trim());
+      continue;
+    }
+
+    if (line.trim() === '---' || line.trim() === '***') {
+      flushCurrentBlock(blocks, currentBlockType, currentBlockLines);
+      blocks.push({ type: 'hr' });
+      continue;
+    }
+
+    if (line.trim() === '') {
+      flushCurrentBlock(blocks, currentBlockType, currentBlockLines);
+      continue;
+    }
+
+    if (currentBlockType !== 'p' && currentBlockType !== null) {
+      flushCurrentBlock(blocks, currentBlockType, currentBlockLines);
+    }
+    currentBlockType = 'p';
+    currentBlockLines.push(line);
+  }
+
+  flushCurrentBlock(blocks, currentBlockType, currentBlockLines);
+  if (detailsOpen) {
+    blocks.push({
+      type: 'details',
+      summary: detailsSummary,
+      content: detailsLines.join('\n')
+    });
+  }
+
+  return blocks;
+};
+
+const InteractiveCodeCell = ({ initialCode, cargandoPyodide, onRun }) => {
+  const [code, setCode] = useState(initialCode || '');
+  const [logs, setLogs] = useState([]);
+  const [ejecutando, setEjecutando] = useState(false);
+
+  const handleRun = async () => {
+    setEjecutando(true);
+    setLogs(["[SISTEMA] Iniciando sandbox de Python WASM..."]);
+    try {
+      const activePy = await onRun();
+      if (!activePy) {
+        setLogs(prev => [...prev, "[ERROR] No se pudo conectar con el intérprete de Python."]);
+        setEjecutando(false);
+        return;
+      }
+      
+      setLogs([]);
+      let outputLines = [];
+      activePy.setStdout({
+        batched: (msg) => {
+          outputLines.push(msg);
+        }
+      });
+      activePy.setStderr({
+        batched: (msg) => {
+          outputLines.push("[ERROR] " + msg);
+        }
+      });
+      
+      await activePy.runPythonAsync(code);
+      
+      if (outputLines.length === 0) {
+        setLogs(["[SISTEMA] Ejecución completada con éxito (sin salida stdout)"]);
+      } else {
+        setLogs(outputLines);
+      }
+    } catch (e) {
+      setLogs([`[ERROR] Excepción de Python:\n${e.message}`]);
+    } finally {
+      setEjecutando(false);
+    }
+  };
+
+  return (
+    <div className="interactive-code-cell">
+      <div className="cell-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: '#141622', padding: '10px 15px', borderBottom: '1px solid #333' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+          <span style={{ fontSize: '1.2rem' }}>🐍</span>
+          <span style={{ fontWeight: 'bold', color: 'var(--neon-green)', fontSize: '0.85rem', fontFamily: 'monospace', textShadow: '0 0 5px rgba(57, 255, 20, 0.2)' }}>
+            Sandbox Python Interactivo
+          </span>
+        </div>
+        <button 
+          onClick={handleRun} 
+          disabled={ejecutando || cargandoPyodide}
+          style={{
+            background: ejecutando ? '#333' : 'var(--neon-green)',
+            color: ejecutando ? '#999' : '#000',
+            border: 'none',
+            padding: '5px 12px',
+            borderRadius: '4px',
+            cursor: (ejecutando || cargandoPyodide) ? 'not-allowed' : 'pointer',
+            fontWeight: 'bold',
+            fontSize: '0.85rem',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '5px',
+            boxShadow: ejecutando ? 'none' : '0 0 10px rgba(57, 255, 20, 0.4)',
+            transition: 'all 0.2s'
+          }}
+        >
+          {cargandoPyodide ? '⚡ Cargando...' : ejecutando ? '⏳ Ejecutando...' : '▶ Ejecutar'}
+        </button>
+      </div>
+      
+      <div style={{ height: '160px', width: '100%', position: 'relative' }}>
+        <Editor
+          height="100%"
+          width="100%"
+          language="python"
+          theme="vs-dark"
+          value={code}
+          onChange={(newVal) => setCode(newVal)}
+          options={{
+            minimap: { enabled: false },
+            lineNumbers: 'on',
+            scrollBeyondLastLine: false,
+            automaticLayout: true,
+            fontSize: 13,
+            fontFamily: 'Consolas, "Courier New", monospace'
+          }}
+        />
+      </div>
+
+      <div className="cell-terminal" style={{ background: '#08080c', padding: '12px 15px', borderTop: '1px solid #333', minHeight: '60px', fontFamily: 'Consolas, monospace', fontSize: '0.85rem' }}>
+        <div style={{ color: '#666', borderBottom: '1px solid #222', paddingBottom: '5px', marginBottom: '8px', fontSize: '0.75rem', display: 'flex', justifyContent: 'space-between', fontWeight: 'bold' }}>
+          <span>SALIDA DE LA CONSOLA</span>
+          {ejecutando && <span style={{ color: 'var(--neon-cyan)', animation: 'pulse 1s infinite' }}>● EJECUTANDO</span>}
+        </div>
+        {logs.length === 0 ? (
+          <div style={{ color: '#444', fontStyle: 'italic' }}>Sin ejecuciones previas... presiona Ejecutar para probar.</div>
+        ) : (
+          <pre style={{ margin: 0, whiteSpace: 'pre-wrap', color: '#e0e0e0', lineHeight: '1.4' }}>
+            {logs.map((log, idx) => {
+              let color = '#e0e0e0';
+              if (log.startsWith('[ERROR]')) color = '#e74c3c';
+              if (log.startsWith('[SISTEMA]')) color = 'var(--neon-cyan)';
+              return <div key={idx} style={{ color }}>{log}</div>;
+            })}
+          </pre>
+        )}
+      </div>
+    </div>
+  );
+};
+
+const ContenidosRenderer = ({ text, pyodide, cargandoPyodide, errorPyodide, onRun }) => {
+  const blocks = parseMarkdownBlocks(text);
+  
+  if (blocks.length === 0) {
+    return <div style={{ color: 'var(--text-muted)' }}>No hay contenidos adicionales para esta evaluación.</div>;
+  }
+
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
+      {blocks.map((block, idx) => {
+        switch (block.type) {
+          case 'h1':
+            return <h1 key={idx} style={{ color: 'var(--text-main)', marginTop: '20px', marginBottom: '10px', fontSize: '1.8rem', borderBottom: '1px solid #222', paddingBottom: '10px' }}>{renderInlineText(block.text)}</h1>;
+          case 'h2':
+            return <h2 key={idx} style={{ color: 'var(--neon-purple)', marginTop: '25px', marginBottom: '10px', fontSize: '1.4rem' }}>{renderInlineText(block.text)}</h2>;
+          case 'h3':
+            return <h3 key={idx} style={{ color: 'var(--neon-cyan)', marginTop: '20px', marginBottom: '8px', fontSize: '1.2rem' }}>{renderInlineText(block.text)}</h3>;
+          case 'p':
+            return <p key={idx} style={{ color: 'var(--text-muted)', lineHeight: '1.6', fontSize: '1.05rem', margin: '8px 0' }}>{renderInlineText(block.text)}</p>;
+          case 'list':
+            return (
+              <ul key={idx} style={{ paddingLeft: '20px', color: 'var(--text-muted)', lineHeight: '1.6', fontSize: '1.05rem', margin: '8px 0' }}>
+                {block.items.map((item, iIdx) => (
+                  <li key={iIdx} style={{ marginBottom: '6px' }}>{renderInlineText(item)}</li>
+                ))}
+              </ul>
+            );
+          case 'code':
+            if (block.lang.toLowerCase().includes('python') || block.lang.toLowerCase() === 'interactive') {
+              return (
+                <InteractiveCodeCell
+                  key={idx}
+                  initialCode={block.content}
+                  pyodide={pyodide}
+                  cargandoPyodide={cargandoPyodide}
+                  errorPyodide={errorPyodide}
+                  onRun={onRun}
+                />
+              );
+            }
+            return (
+              <pre key={idx} style={{ background: '#141622', padding: '15px', borderRadius: '6px', border: '1px solid #333', overflowX: 'auto', fontFamily: 'Consolas, monospace', fontSize: '0.95rem' }}>
+                <code style={{ color: '#e0e0e0' }}>{block.content}</code>
+              </pre>
+            );
+          case 'blockquote':
+            if (block.calloutType === 'tip') {
+              return (
+                <div key={idx} style={{
+                  borderLeft: '4px solid var(--neon-cyan)',
+                  background: 'rgba(0, 240, 255, 0.02)',
+                  boxShadow: 'inset 0 0 10px rgba(0, 240, 255, 0.05)',
+                  padding: '15px 20px',
+                  borderRadius: '4px',
+                  margin: '15px 0',
+                  display: 'flex',
+                  gap: '15px',
+                  alignItems: 'flex-start'
+                }}>
+                  <span style={{ fontSize: '1.4rem' }}>💡</span>
+                  <div>
+                    <strong style={{ display: 'block', color: 'var(--neon-cyan)', marginBottom: '5px', textTransform: 'uppercase', fontSize: '0.75rem', letterSpacing: '1px', fontWeight: 'bold' }}>Pistas y Buenas Prácticas</strong>
+                    <div style={{ margin: 0, fontSize: '0.98rem', color: 'var(--text-main)', lineHeight: '1.5' }}>{renderInlineText(block.content)}</div>
+                  </div>
+                </div>
+              );
+            }
+            if (block.calloutType === 'warning') {
+              return (
+                <div key={idx} style={{
+                  borderLeft: '4px solid #f39c12',
+                  background: 'rgba(243, 156, 18, 0.02)',
+                  boxShadow: 'inset 0 0 10px rgba(243, 156, 18, 0.05)',
+                  padding: '15px 20px',
+                  borderRadius: '4px',
+                  margin: '15px 0',
+                  display: 'flex',
+                  gap: '15px',
+                  alignItems: 'flex-start'
+                }}>
+                  <span style={{ fontSize: '1.4rem' }}>⚠️</span>
+                  <div>
+                    <strong style={{ display: 'block', color: '#f39c12', marginBottom: '5px', textTransform: 'uppercase', fontSize: '0.75rem', letterSpacing: '1px', fontWeight: 'bold' }}>Casos de Borde y Alertas</strong>
+                    <div style={{ margin: 0, fontSize: '0.98rem', color: 'var(--text-main)', lineHeight: '1.5' }}>{renderInlineText(block.content)}</div>
+                  </div>
+                </div>
+              );
+            }
+            if (block.calloutType === 'science') {
+              return (
+                <div key={idx} style={{
+                  borderLeft: '4px solid var(--neon-purple)',
+                  background: 'rgba(188, 19, 254, 0.02)',
+                  boxShadow: 'inset 0 0 10px rgba(188, 19, 254, 0.05)',
+                  padding: '15px 20px',
+                  borderRadius: '4px',
+                  margin: '15px 0',
+                  display: 'flex',
+                  gap: '15px',
+                  alignItems: 'flex-start'
+                }}>
+                  <span style={{ fontSize: '1.4rem' }}>🧪</span>
+                  <div>
+                    <strong style={{ display: 'block', color: 'var(--neon-purple)', marginBottom: '5px', textTransform: 'uppercase', fontSize: '0.75rem', letterSpacing: '1px', fontWeight: 'bold' }}>Explicación Científica Profunda</strong>
+                    <div style={{ margin: 0, fontSize: '0.98rem', color: 'var(--text-main)', lineHeight: '1.5' }}>{renderInlineText(block.content)}</div>
+                  </div>
+                </div>
+              );
+            }
+            return (
+              <blockquote key={idx} style={{ borderLeft: '4px solid #555', padding: '10px 20px', margin: '15px 0', background: 'rgba(255, 255, 255, 0.01)', color: 'var(--text-muted)', fontStyle: 'italic' }}>
+                {renderInlineText(block.content)}
+              </blockquote>
+            );
+          case 'details':
+            return (
+              <details key={idx} className="neon-details">
+                <summary>
+                  <span>{block.summary}</span>
+                  <span className="details-arrow">▼</span>
+                </summary>
+                <div style={{ padding: '20px', borderTop: '1px solid rgba(255, 255, 255, 0.05)', background: '#0b0c13', fontSize: '1rem', color: 'var(--text-main)' }}>
+                  <ContenidosRenderer text={block.content} pyodide={pyodide} cargandoPyodide={cargandoPyodide} errorPyodide={errorPyodide} onRun={onRun} />
+                </div>
+              </details>
+            );
+          case 'hr':
+            return <hr key={idx} style={{ borderColor: 'rgba(255,255,255,0.05)', margin: '20px 0' }} />;
+          default:
+            return null;
+        }
+      })}
+    </div>
+  );
+};
+
 function App() {
+  const [pyodide, setPyodide] = useState(null);
+  const [cargandoPyodide, setCargandoPyodide] = useState(false);
+  const [errorPyodide, setErrorPyodide] = useState(null);
+
+  const cargarPyodideEnCliente = async () => {
+    if (pyodide) return pyodide;
+    if (cargandoPyodide) return;
+    
+    setCargandoPyodide(true);
+    try {
+      if (!window.loadPyodide) {
+        const script = document.createElement('script');
+        script.src = "https://cdn.jsdelivr.net/pyodide/v0.25.0/full/pyodide.js";
+        script.async = true;
+        document.body.appendChild(script);
+        
+        await new Promise((resolve, reject) => {
+          script.onload = resolve;
+          script.onerror = () => reject(new Error("No se pudo cargar la librería Pyodide desde el CDN."));
+        });
+      }
+      
+      const pyInstance = await window.loadPyodide({
+        indexURL: "https://cdn.jsdelivr.net/pyodide/v0.25.0/full/"
+      });
+      
+      await pyInstance.runPythonAsync("print('Pyodide inicializado!')");
+      setPyodide(pyInstance);
+      setCargandoPyodide(false);
+      return pyInstance;
+    } catch (err) {
+      console.error("Error al cargar Pyodide:", err);
+      setErrorPyodide(err.message);
+      setCargandoPyodide(false);
+      return null;
+    }
+  };
+
   const [usuarioActual, setUsuarioActual] = useState(() => {
     const savedUser = localStorage.getItem('clearn_user');
     return savedUser ? JSON.parse(savedUser) : null;
@@ -563,9 +1089,49 @@ function App() {
         }}>
           {preguntaActivaId === 'contenidos' ? (
             <div style={{ flexGrow: 1, padding: '40px', overflowY: 'auto', backgroundColor: 'var(--bg-dark)' }}>
-              <h1 style={{ color: 'var(--text-main)', marginBottom: '30px' }}>Contenidos y Material de Apoyo</h1>
-              <div style={{ background: 'var(--bg-panel)', borderRadius: '10px', padding: '30px', border: '1px solid #333', whiteSpace: 'pre-wrap', lineHeight: '1.6', fontSize: '1.1rem', color: 'var(--text-main)' }}>
-                {evaluacionActual.contenido || "No hay contenidos adicionales para esta evaluación."}
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '30px' }}>
+                <h1 style={{ color: 'var(--text-main)', margin: 0 }}>Contenidos y Material de Apoyo</h1>
+                {!pyodide && (
+                  <button 
+                    onClick={cargarPyodideEnCliente}
+                    disabled={cargandoPyodide}
+                    style={{
+                      background: 'rgba(0, 240, 255, 0.1)',
+                      border: '1px solid var(--neon-cyan)',
+                      color: 'var(--neon-cyan)',
+                      padding: '8px 16px',
+                      borderRadius: '5px',
+                      cursor: cargandoPyodide ? 'not-allowed' : 'pointer',
+                      fontSize: '0.85rem',
+                      fontWeight: 'bold',
+                      transition: 'all 0.2s',
+                      boxShadow: '0 0 10px rgba(0, 240, 255, 0.1)'
+                    }}
+                  >
+                    {cargandoPyodide ? '⏳ Preparando Python...' : '⚡ Pre-cargar Sandbox Python (Pyodide WASM)'}
+                  </button>
+                )}
+                {pyodide && (
+                  <span style={{ fontSize: '0.8rem', color: 'var(--neon-green)', fontWeight: 'bold', border: '1px solid rgba(57, 255, 20, 0.3)', padding: '5px 10px', borderRadius: '4px', background: 'rgba(57, 255, 20, 0.05)', fontFamily: 'monospace' }}>
+                    ● Intérprete Python WASM Listo en Cliente
+                  </span>
+                )}
+              </div>
+              
+              {errorPyodide && (
+                <div style={{ background: 'rgba(231, 76, 60, 0.05)', border: '1px solid #e74c3c', color: '#e74c3c', padding: '15px', borderRadius: '6px', marginBottom: '20px', fontSize: '0.9rem' }}>
+                  <strong>⚠️ Error al inicializar Pyodide WASM localmente:</strong> {errorPyodide}. Las celdas se ejecutarán con menor rapidez o fallarán.
+                </div>
+              )}
+
+              <div style={{ background: 'var(--bg-panel)', borderRadius: '10px', padding: '30px', border: '1px solid #333', lineHeight: '1.6', fontSize: '1.1rem', color: 'var(--text-main)' }}>
+                <ContenidosRenderer 
+                  text={evaluacionActual.contenido} 
+                  pyodide={pyodide} 
+                  cargandoPyodide={cargandoPyodide} 
+                  errorPyodide={errorPyodide} 
+                  onRun={cargarPyodideEnCliente} 
+                />
               </div>
             </div>
           ) : preguntaActivaId === 'revisar' ? (
