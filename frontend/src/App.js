@@ -1548,7 +1548,7 @@ function App() {
                     </button>
                     
                     {consolaActual && consolaActual !== 'Esperando ejecución...' && (
-                      <div style={{ background: 'var(--test-case-bg)', padding: '15px', borderRadius: '8px', border: '1px solid var(--border-color)', fontFamily: 'monospace', color: '#00f0ff', whiteSpace: 'pre-wrap', overflowY: 'auto' }}>
+                      <div style={{ background: 'var(--test-case-bg)', padding: '15px', borderRadius: '8px', border: '1px solid var(--border-color)', fontFamily: 'monospace', color: 'var(--neon-cyan)', whiteSpace: 'pre-wrap', overflowY: 'auto' }}>
                         <span style={{color: 'var(--text-muted)', display: 'block', marginBottom: '10px'}}>Output de Consola:</span>
                         {consolaActual}
                       </div>

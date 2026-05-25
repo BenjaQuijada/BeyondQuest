@@ -42,7 +42,7 @@ body.light-mode {
   --bg-panel: #ffffff; /* Crisp white panels and cards */
   --text-main: #0f172a; /* Slate-900 high contrast dark charcoal */
   --text-muted: #475569; /* Slate-600 secondary details text */
-  --neon-cyan: #3b82f6; /* Slate clean blue accent */
+  --neon-cyan: #0284c7; /* Slate clean ocean/cobalt blue accent */
   --neon-purple: #4f46e5; /* Slate clean indigo accent */
   --neon-green: #10b981; /* Slate clean emerald accent */
   --border-color: #e2e8f0; /* Slate-200 premium borders */
@@ -758,6 +758,13 @@ body {
   border-radius: 4px;
   text-shadow: 0 0 6px rgba(0, 240, 255, 0.35);
   font-size: 0.9em;
+}
+
+body.light-mode .keyword-tech-highlight {
+  background-color: #e0f2fe;
+  border-color: rgba(3, 105, 161, 0.2);
+  color: #0369a1;
+  text-shadow: none;
 }
 
 .code-normal {

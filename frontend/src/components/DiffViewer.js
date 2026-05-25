@@ -35,9 +35,9 @@ const DiffViewer = ({ oldValue, newValue, mode = "obtained" }) => {
           border = '1px solid rgba(255, 107, 107, 0.3)';
         } else if (mode === "expected" && part.removed) {
           // Characters expected but missed by the user
-          color = '#00f0ff'; // Neon cyan (BeyondQuest branding!)
-          backgroundColor = 'rgba(0, 240, 255, 0.1)';
-          border = '1px dashed rgba(0, 240, 255, 0.4)';
+          color = 'var(--neon-cyan)';
+          backgroundColor = 'var(--bg-panel-hover)';
+          border = '1px dashed var(--border-color)';
         } else if (mode === "full") {
           // Legacy full diff (fallback)
           color = part.added ? '#2ecc71' : part.removed ? '#e74c3c' : 'inherit';
