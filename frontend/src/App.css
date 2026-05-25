@@ -9,6 +9,36 @@
   --neon-green: #39ff14;
   --text-main: #e0e2ea;
   --text-muted: #8b8d98;
+  --border-color: rgba(255, 255, 255, 0.1);
+  --bg-panel-hover: rgba(255, 255, 255, 0.05);
+  --bg-dark-transparent: rgba(13, 14, 21, 0.85);
+  --test-case-bg: #000000;
+  --test-case-text: #ffffff;
+  --editor-bg: #090a0f;
+  --input-bg: rgba(0, 0, 0, 0.5);
+  --active-tab-bg: rgba(189, 0, 255, 0.1);
+  --shadow-color: rgba(189, 0, 255, 0.2);
+  --modal-header-bg: #161824;
+}
+
+body.light-mode {
+  --bg-dark: #f5f6f9;
+  --bg-panel: #ffffff;
+  --neon-cyan: #0088cc;
+  --neon-purple: #9b00e8;
+  --neon-green: #10b981;
+  --text-main: #181922;
+  --text-muted: #626575;
+  --border-color: rgba(0, 0, 0, 0.08);
+  --bg-panel-hover: rgba(0, 0, 0, 0.03);
+  --bg-dark-transparent: rgba(245, 246, 249, 0.85);
+  --test-case-bg: #eef1f6;
+  --test-case-text: #181922;
+  --editor-bg: #fdfdfd;
+  --input-bg: #f0f1f4;
+  --active-tab-bg: rgba(155, 0, 232, 0.08);
+  --shadow-color: rgba(155, 0, 232, 0.15);
+  --modal-header-bg: #f9fafb;
 }
 
 * {
@@ -38,7 +68,7 @@ body {
   padding: 15px 30px;
   background-color: var(--bg-panel);
   border-bottom: 2px solid var(--neon-purple);
-  box-shadow: 0 0 15px rgba(189, 0, 255, 0.2);
+  box-shadow: 0 0 15px var(--shadow-color);
 }
 
 .logo-clearn {
@@ -100,7 +130,7 @@ body {
 .lista-ejercicios {
   width: 250px;
   background-color: var(--bg-panel);
-  border-right: 1px solid rgba(255, 255, 255, 0.1);
+  border-right: 1px solid var(--border-color);
   padding: 20px 0;
 }
 
@@ -118,7 +148,7 @@ body {
 
 .lista-ejercicios li:hover {
   color: var(--text-main);
-  background-color: rgba(255, 255, 255, 0.05);
+  background-color: var(--bg-panel-hover);
 }
 
 .lista-ejercicios li.activo {
@@ -139,7 +169,7 @@ body {
   flex: 1;
   display: flex;
   flex-direction: column;
-  border-right: 1px solid rgba(255, 255, 255, 0.1);
+  border-right: 1px solid var(--border-color);
   background-color: var(--bg-dark);
 }
 
@@ -148,7 +178,7 @@ body {
   justify-content: space-between;
   padding: 10px 20px;
   background-color: var(--bg-panel);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid var(--border-color);
   align-items: center;
 }
 
@@ -177,8 +207,8 @@ body {
 
 .btn-tab.activo {
   color: var(--neon-purple);
-  background: rgba(189, 0, 255, 0.1);
-  box-shadow: 0 0 10px rgba(189, 0, 255, 0.2);
+  background: var(--active-tab-bg);
+  box-shadow: 0 0 10px var(--shadow-color);
 }
 
 .acciones-derechas {
@@ -256,8 +286,8 @@ body {
 }
 
 .test-case-item {
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--bg-panel-hover);
+  border: 1px solid var(--border-color);
   border-radius: 8px;
   margin-bottom: 15px;
   padding: 15px;
@@ -278,16 +308,16 @@ body {
 
 .test-case-box {
   flex: 1;
-  background: #000;
+  background: var(--test-case-bg);
   padding: 10px;
   border-radius: 5px;
   font-family: monospace;
-  color: #fff;
+  color: var(--test-case-text);
   white-space: pre-wrap;
 }
 
 .historial-item {
-  background: rgba(255,255,255,0.02);
+  background: var(--bg-panel-hover);
   border-left: 3px solid var(--neon-purple);
   padding: 15px;
   margin-bottom: 15px;
@@ -303,7 +333,7 @@ body {
   flex: 1;
   display: flex;
   flex-direction: column;
-  background-color: #090a0f;
+  background-color: var(--editor-bg);
 }
 
 .editor-tab {
@@ -312,7 +342,7 @@ body {
   font-family: 'Fira Code', monospace;
   font-size: 14px;
   color: var(--text-muted);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid var(--border-color);
 }
 
 .caja-codigo {
@@ -500,7 +530,7 @@ body {
   left: 0;
   width: 100vw;
   height: 100vh;
-  background-color: rgba(13, 14, 21, 0.85); /* Fondo oscuro semitransparente */
+  background-color: var(--bg-dark-transparent); /* Fondo semitransparente adaptativo */
   backdrop-filter: blur(8px);
   display: flex;
   justify-content: center;
@@ -583,8 +613,8 @@ body {
 .input-neon,
 .textarea-neon {
   width: 100%;
-  background-color: rgba(0, 0, 0, 0.5);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background-color: var(--input-bg);
+  border: 1px solid var(--border-color);
   border-radius: 8px;
   color: var(--text-main);
   padding: 12px 15px;
@@ -605,8 +635,8 @@ body {
 }
 
 .casos-prueba-section {
-  background-color: rgba(255, 255, 255, 0.02);
-  border: 1px dashed rgba(255, 255, 255, 0.2);
+  background-color: var(--bg-panel-hover);
+  border: 1px dashed var(--border-color);
   border-radius: 10px;
   padding: 20px;
   margin-top: 10px;

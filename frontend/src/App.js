@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import Editor from '@monaco-editor/react';
-import { Book, BookOpen, FlaskConical, Code2, PenLine, Save, FolderOpen, Play, Files } from 'lucide-react';
+import { Book, BookOpen, FlaskConical, Code2, PenLine, Save, FolderOpen, Play, Files, Sun, Moon } from 'lucide-react';
 import HistorialModal from './components/modals/HistorialModal';
 import CursoModal from './components/modals/CursoModal';
 import EvaluacionModal from './components/modals/EvaluacionModal';
@@ -253,7 +253,8 @@ const parseMarkdownBlocks = (text) => {
   return blocks;
 };
 
-const InteractiveCodeCell = ({ initialCode, cargandoPyodide, onRun }) => {
+
+const InteractiveCodeCell = ({ initialCode, cargandoPyodide, onRun, theme = 'dark' }) => {
   const [code, setCode] = useState(initialCode || '');
   const [logs, setLogs] = useState([]);
   const [ejecutando, setEjecutando] = useState(false);
@@ -340,7 +341,7 @@ const InteractiveCodeCell = ({ initialCode, cargandoPyodide, onRun }) => {
           height="100%"
           width="100%"
           language="python"
-          theme="vs-dark"
+          theme={theme === 'dark' ? 'vs-dark' : 'light'}
           value={code}
           onChange={(newVal) => {
             setCode(newVal);
@@ -387,7 +388,7 @@ const InteractiveCodeCell = ({ initialCode, cargandoPyodide, onRun }) => {
 };
 
 
-const ContenidosRenderer = ({ text, pyodide, cargandoPyodide, errorPyodide, onRun }) => {
+const ContenidosRenderer = ({ text, pyodide, cargandoPyodide, errorPyodide, onRun, theme = 'dark' }) => {
   const blocks = parseMarkdownBlocks(text);
   
   if (blocks.length === 0) {
@@ -424,6 +425,7 @@ const ContenidosRenderer = ({ text, pyodide, cargandoPyodide, errorPyodide, onRu
                   cargandoPyodide={cargandoPyodide}
                   errorPyodide={errorPyodide}
                   onRun={onRun}
+                  theme={theme}
                 />
               );
             }
@@ -509,7 +511,7 @@ const ContenidosRenderer = ({ text, pyodide, cargandoPyodide, errorPyodide, onRu
                   <span className="details-arrow">▼</span>
                 </summary>
                 <div style={{ padding: '20px', borderTop: '1px solid rgba(255, 255, 255, 0.05)', background: '#0b0c13', fontSize: '1rem', color: 'var(--text-main)' }}>
-                  <ContenidosRenderer text={block.content} pyodide={pyodide} cargandoPyodide={cargandoPyodide} errorPyodide={errorPyodide} onRun={onRun} />
+                  <ContenidosRenderer text={block.content} pyodide={pyodide} cargandoPyodide={cargandoPyodide} errorPyodide={errorPyodide} onRun={onRun} theme={theme} />
                 </div>
               </details>
             );
@@ -574,6 +576,20 @@ function App() {
       localStorage.removeItem('clearn_user');
     }
   }, [usuarioActual]);
+
+  const [theme, setTheme] = useState(() => {
+    return localStorage.getItem('theme') || 'dark';
+  });
+
+  useEffect(() => {
+    if (theme === 'light') {
+      document.body.classList.add('light-mode');
+    } else {
+      document.body.classList.remove('light-mode');
+    }
+    localStorage.setItem('theme', theme);
+  }, [theme]);
+
   const [vistaActual, setVistaActual] = useState('cursos');
   const [sandboxAbierto, setSandboxAbierto] = useState(false);
   const [menuCuentaAbierto, setMenuCuentaAbierto] = useState(false);
@@ -1157,6 +1173,7 @@ function App() {
                   cargandoPyodide={cargandoPyodide} 
                   errorPyodide={errorPyodide} 
                   onRun={cargarPyodideEnCliente} 
+                  theme={theme}
                 />
               </div>
             </div>
@@ -1263,6 +1280,7 @@ function App() {
                         cargandoPyodide={cargandoPyodide} 
                         errorPyodide={errorPyodide} 
                         onRun={cargarPyodideEnCliente} 
+                        theme={theme}
                       />
                     </div>
                   </>
@@ -1278,6 +1296,7 @@ function App() {
                         cargandoPyodide={cargandoPyodide} 
                         errorPyodide={errorPyodide} 
                         onRun={cargarPyodideEnCliente} 
+                        theme={theme}
                       />
                     </div>
                   </>
@@ -1396,14 +1415,16 @@ function App() {
                                   <div style={{ flex: 1, overflowX: 'auto' }}>
                                     <span style={{color: '#8b8d98', display: 'block', marginBottom: '10px'}}>Output esperado</span>
                                     <div className="test-case-box" style={{ background: 'rgba(0,0,0,0.5)', minHeight: '80px' }}>
-                                      {caso.output}
+                                      {res.estado === 'pasado' ? caso.output : (
+                                        <DiffViewer oldValue={caso.output} newValue={res.obtenido !== "" ? res.obtenido : ""} mode="expected" />
+                                      )}
                                     </div>
                                   </div>
                                   <div style={{ flex: 1, overflowX: 'auto' }}>
                                     <span style={{color: '#8b8d98', display: 'block', marginBottom: '10px'}}>Tu output</span>
                                     <div className="test-case-box" style={{ background: 'rgba(0,0,0,0.5)', minHeight: '80px' }}>
                                       {res.estado === 'pasado' ? caso.output : (
-                                        <DiffViewer oldValue={caso.output} newValue={res.obtenido !== "" ? res.obtenido : ""} />
+                                        <DiffViewer oldValue={caso.output} newValue={res.obtenido !== "" ? res.obtenido : ""} mode="obtained" />
                                       )}
                                     </div>
                                   </div>
@@ -1492,7 +1513,7 @@ function App() {
                           key={`${preguntaActivaId}-${archivoSoporteActivoIdx}`}
                           height="100%"
                           defaultLanguage="python"
-                          theme="vs-dark"
+                          theme={theme === 'dark' ? 'vs-dark' : 'light'}
                           value={preguntaActual.soporte[archivoSoporteActivoIdx]?.contenido || ""}
                           options={{
                             readOnly: true,
@@ -1563,7 +1584,7 @@ function App() {
               <Editor
                 height="100%"
                 defaultLanguage="python"
-                theme="vs-dark"
+                theme={theme === 'dark' ? 'vs-dark' : 'light'}
                 value={codigoActual}
                 onChange={(value) => actualizarSesion('codigo', value || '')}
                 options={{
@@ -1620,6 +1641,24 @@ function App() {
             title="Abrir Sandbox"
           >
             {'>_'}
+          </button>
+          <button 
+            onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+            style={{
+              background: 'transparent', 
+              border: '1px solid var(--text-muted)', 
+              color: 'var(--text-main)', 
+              padding: '5px 8px', 
+              borderRadius: '5px', 
+              cursor: 'pointer', 
+              display: 'flex', 
+              alignItems: 'center', 
+              justifyContent: 'center',
+              transition: 'all 0.2s ease'
+            }}
+            title={theme === 'dark' ? "Cambiar a Modo Claro" : "Cambiar a Modo Oscuro"}
+          >
+            {theme === 'dark' ? <Sun size={18} style={{ color: '#ffb300' }} /> : <Moon size={18} style={{ color: 'var(--neon-purple)' }} />}
           </button>
           <div style={{ position: 'relative' }}>
             <div 
