@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import Editor from '@monaco-editor/react';
 
-const SandboxTerminal = ({ abierto, onClose }) => {
+const SandboxTerminal = ({ abierto, onClose, theme = 'dark' }) => {
   const [codigo, setCodigo] = useState('print("Probando el Sandbox...")');
   const [inputData, setInputData] = useState('');
   const [outputData, setOutputData] = useState('');
@@ -45,10 +45,10 @@ const SandboxTerminal = ({ abierto, onClose }) => {
       right: '20px',
       width: '600px',
       height: '500px',
-      backgroundColor: '#161824',
-      border: '1px solid #333',
+      backgroundColor: 'var(--bg-panel)',
+      border: '1px solid var(--border-color)',
       borderRadius: '10px',
-      boxShadow: '0 10px 30px rgba(0,0,0,0.5)',
+      boxShadow: '0 10px 30px rgba(0,0,0,0.3)',
       display: 'flex',
       flexDirection: 'column',
       zIndex: 1000,
@@ -60,46 +60,52 @@ const SandboxTerminal = ({ abierto, onClose }) => {
         justifyContent: 'space-between',
         alignItems: 'center',
         padding: '10px 20px',
-        backgroundColor: '#1e1e2e',
-        borderBottom: '1px solid #333',
-        cursor: 'move' // Placeholder for draggability if needed later
+        backgroundColor: 'var(--bg-dark)',
+        borderBottom: '1px solid var(--border-color)',
+        cursor: 'move'
       }}>
         <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
           <span style={{ color: 'var(--neon-purple)', fontWeight: 'bold' }}>{'>>'}</span>
-          <span style={{ color: 'white', fontWeight: 'bold' }}>Sandbox</span>
+          <span style={{ color: 'var(--text-main)', fontWeight: 'bold' }}>Sandbox</span>
         </div>
         
         <div style={{ display: 'flex', gap: '5px' }}>
           <button 
             onClick={() => setPestana('codigo')} 
             style={{ 
-              background: pestana === 'codigo' ? 'rgba(0, 240, 255, 0.2)' : 'transparent', 
+              background: pestana === 'codigo' ? 'var(--active-tab-bg)' : 'transparent', 
               border: pestana === 'codigo' ? '1px solid var(--neon-cyan)' : '1px solid transparent', 
               color: pestana === 'codigo' ? 'var(--neon-cyan)' : 'var(--text-muted)', 
-              padding: '5px 15px', borderRadius: '5px', cursor: 'pointer' 
+              padding: '5px 15px', borderRadius: '5px', cursor: 'pointer',
+              fontWeight: 'bold',
+              transition: 'all 0.2s ease'
             }}
           >Código</button>
           <button 
             onClick={() => setPestana('input')} 
             style={{ 
-              background: pestana === 'input' ? 'rgba(0, 240, 255, 0.2)' : 'transparent', 
+              background: pestana === 'input' ? 'var(--active-tab-bg)' : 'transparent', 
               border: pestana === 'input' ? '1px solid var(--neon-cyan)' : '1px solid transparent', 
               color: pestana === 'input' ? 'var(--neon-cyan)' : 'var(--text-muted)', 
-              padding: '5px 15px', borderRadius: '5px', cursor: 'pointer' 
+              padding: '5px 15px', borderRadius: '5px', cursor: 'pointer',
+              fontWeight: 'bold',
+              transition: 'all 0.2s ease'
             }}
           >Input</button>
           <button 
             onClick={() => setPestana('output')} 
             style={{ 
-              background: pestana === 'output' ? 'rgba(0, 240, 255, 0.2)' : 'transparent', 
+              background: pestana === 'output' ? 'var(--active-tab-bg)' : 'transparent', 
               border: pestana === 'output' ? '1px solid var(--neon-cyan)' : '1px solid transparent', 
               color: pestana === 'output' ? 'var(--neon-cyan)' : 'var(--text-muted)', 
-              padding: '5px 15px', borderRadius: '5px', cursor: 'pointer' 
+              padding: '5px 15px', borderRadius: '5px', cursor: 'pointer',
+              fontWeight: 'bold',
+              transition: 'all 0.2s ease'
             }}
           >Output</button>
         </div>
 
-        <button onClick={onClose} style={{ background: 'transparent', border: 'none', color: '#e74c3c', fontSize: '1.2rem', cursor: 'pointer' }}>✕</button>
+        <button onClick={onClose} style={{ background: 'transparent', border: 'none', color: '#e74c3c', fontSize: '1.2rem', cursor: 'pointer', fontWeight: 'bold' }}>✕</button>
       </div>
 
       {/* Content */}
@@ -109,7 +115,7 @@ const SandboxTerminal = ({ abierto, onClose }) => {
             <Editor
               height="100%"
               defaultLanguage="python"
-              theme="vs-dark"
+              theme={theme === 'dark' ? 'vs-dark' : 'light'}
               value={codigo}
               onChange={(value) => setCodigo(value || '')}
               options={{ minimap: { enabled: false }, fontSize: 14 }}
@@ -122,7 +128,7 @@ const SandboxTerminal = ({ abierto, onClose }) => {
                 background: ejecutando ? '#555' : 'var(--neon-purple)', 
                 color: 'white', border: 'none', padding: '10px 20px', borderRadius: '5px', 
                 cursor: ejecutando ? 'not-allowed' : 'pointer', fontWeight: 'bold',
-                boxShadow: '0 4px 15px rgba(0,0,0,0.3)'
+                boxShadow: '0 4px 15px rgba(0,0,0,0.15)'
               }}
             >
               {ejecutando ? 'Ejecutando...' : '▶ Ejecutar'}
@@ -131,15 +137,15 @@ const SandboxTerminal = ({ abierto, onClose }) => {
         )}
         
         {pestana === 'input' && (
-          <div style={{ flexGrow: 1, padding: '20px', display: 'flex', flexDirection: 'column' }}>
+          <div style={{ flexGrow: 1, padding: '20px', display: 'flex', flexDirection: 'column', background: 'var(--bg-panel)' }}>
             <p style={{ color: 'var(--text-muted)', marginBottom: '10px' }}>Ingresa la entrada estándar (stdin):</p>
             <textarea
               value={inputData}
               onChange={(e) => setInputData(e.target.value)}
               style={{
-                flexGrow: 1, background: 'rgba(0,0,0,0.3)', border: '1px solid #333', 
+                flexGrow: 1, background: 'var(--input-bg)', border: '1px solid var(--border-color)', 
                 color: 'var(--text-main)', padding: '15px', borderRadius: '5px', 
-                fontFamily: 'monospace', resize: 'none'
+                fontFamily: 'monospace', resize: 'none', outline: 'none'
               }}
               placeholder="Escribe el input aquí..."
             />
@@ -147,14 +153,14 @@ const SandboxTerminal = ({ abierto, onClose }) => {
         )}
         
         {pestana === 'output' && (
-          <div style={{ flexGrow: 1, padding: '20px', display: 'flex', flexDirection: 'column' }}>
+          <div style={{ flexGrow: 1, padding: '20px', display: 'flex', flexDirection: 'column', background: 'var(--bg-panel)' }}>
             <p style={{ color: 'var(--text-muted)', marginBottom: '10px' }}>Salida de ejecución:</p>
             <div style={{
-              flexGrow: 1, background: 'rgba(0,0,0,0.5)', border: '1px solid #333', 
-              color: '#00f0ff', padding: '15px', borderRadius: '5px', 
+              flexGrow: 1, background: 'var(--test-case-bg)', border: '1px solid var(--border-color)', 
+              color: 'var(--neon-cyan)', padding: '15px', borderRadius: '5px', 
               fontFamily: 'monospace', whiteSpace: 'pre-wrap', overflowY: 'auto'
             }}>
-              {outputData || <span style={{ color: '#555' }}>El output aparecerá aquí...</span>}
+              {outputData || <span style={{ color: 'var(--text-muted)', fontStyle: 'italic' }}>El output aparecerá aquí...</span>}
             </div>
           </div>
         )}

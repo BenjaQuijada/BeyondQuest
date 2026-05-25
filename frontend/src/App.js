@@ -320,7 +320,7 @@ const InteractiveCodeCell = ({ initialCode, cargandoPyodide, onRun, theme = 'dar
 
   return (
     <div className="interactive-code-cell">
-      <div className="cell-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: '#141622', padding: '10px 15px', borderBottom: '1px solid #333' }}>
+      <div className="cell-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: 'var(--bg-panel)', padding: '10px 15px', borderBottom: '1px solid var(--border-color)' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
           <span style={{ fontSize: '1.2rem' }}>🐍</span>
           <span style={{ fontWeight: 'bold', color: 'var(--neon-green)', fontSize: '0.85rem', fontFamily: 'monospace', textShadow: '0 0 5px rgba(57, 255, 20, 0.2)' }}>
@@ -365,17 +365,17 @@ const InteractiveCodeCell = ({ initialCode, cargandoPyodide, onRun, theme = 'dar
         />
       </div>
 
-      <div className="cell-terminal" style={{ background: '#08080c', padding: '12px 15px', borderTop: '1px solid #333', minHeight: '60px', fontFamily: 'Consolas, monospace', fontSize: '0.85rem' }}>
-        <div style={{ color: '#666', borderBottom: '1px solid #222', paddingBottom: '5px', marginBottom: '8px', fontSize: '0.75rem', display: 'flex', justifyContent: 'space-between', fontWeight: 'bold' }}>
+      <div className="cell-terminal" style={{ background: 'var(--test-case-bg)', padding: '12px 15px', borderTop: '1px solid var(--border-color)', minHeight: '60px', fontFamily: 'Consolas, monospace', fontSize: '0.85rem' }}>
+        <div style={{ color: 'var(--text-muted)', borderBottom: '1px solid var(--border-color)', paddingBottom: '5px', marginBottom: '8px', fontSize: '0.75rem', display: 'flex', justifyContent: 'space-between', fontWeight: 'bold' }}>
           <span>SALIDA DE LA CONSOLA</span>
           {ejecutando && <span style={{ color: 'var(--neon-cyan)', animation: 'pulse 1s infinite' }}>● EJECUTANDO</span>}
         </div>
         {logs.length === 0 ? (
-          <div style={{ color: '#444', fontStyle: 'italic' }}>Sin ejecuciones previas... presiona Ejecutar para probar.</div>
+          <div style={{ color: 'var(--text-muted)', fontStyle: 'italic' }}>Sin ejecuciones previas... presiona Ejecutar para probar.</div>
         ) : (
-          <pre style={{ margin: 0, whiteSpace: 'pre-wrap', color: '#e0e0e0', lineHeight: '1.4' }}>
+          <pre style={{ margin: 0, whiteSpace: 'pre-wrap', color: 'var(--text-main)', lineHeight: '1.4' }}>
             {logs.map((log, idx) => {
-              let color = '#e0e0e0';
+              let color = 'var(--text-main)';
               if (log.startsWith('[ERROR]')) color = '#e74c3c';
               if (log.startsWith('[SISTEMA]')) color = 'var(--neon-cyan)';
               return <div key={idx} style={{ color }}>{log}</div>;
@@ -400,7 +400,7 @@ const ContenidosRenderer = ({ text, pyodide, cargandoPyodide, errorPyodide, onRu
       {blocks.map((block, idx) => {
         switch (block.type) {
           case 'h1':
-            return <h1 key={idx} style={{ color: 'var(--text-main)', marginTop: '20px', marginBottom: '10px', fontSize: '1.8rem', borderBottom: '1px solid #222', paddingBottom: '10px' }}>{renderInlineText(block.text)}</h1>;
+            return <h1 key={idx} style={{ color: 'var(--text-main)', marginTop: '20px', marginBottom: '10px', fontSize: '1.8rem', borderBottom: '1px solid var(--border-color)', paddingBottom: '10px' }}>{renderInlineText(block.text)}</h1>;
           case 'h2':
             return <h2 key={idx} style={{ color: 'var(--neon-purple)', marginTop: '25px', marginBottom: '10px', fontSize: '1.4rem' }}>{renderInlineText(block.text)}</h2>;
           case 'h3':
@@ -430,8 +430,8 @@ const ContenidosRenderer = ({ text, pyodide, cargandoPyodide, errorPyodide, onRu
               );
             }
             return (
-              <pre key={idx} style={{ background: '#141622', padding: '15px', borderRadius: '6px', border: '1px solid #333', overflowX: 'auto', fontFamily: 'Consolas, monospace', fontSize: '0.95rem' }}>
-                <code style={{ color: '#e0e0e0' }}>{block.content}</code>
+              <pre key={idx} style={{ background: 'var(--test-case-bg)', padding: '15px', borderRadius: '6px', border: '1px solid var(--border-color)', overflowX: 'auto', fontFamily: 'Consolas, monospace', fontSize: '0.95rem' }}>
+                <code style={{ color: 'var(--text-main)' }}>{block.content}</code>
               </pre>
             );
           case 'blockquote':
@@ -510,13 +510,13 @@ const ContenidosRenderer = ({ text, pyodide, cargandoPyodide, errorPyodide, onRu
                   <span>{block.summary}</span>
                   <span className="details-arrow">▼</span>
                 </summary>
-                <div style={{ padding: '20px', borderTop: '1px solid rgba(255, 255, 255, 0.05)', background: '#0b0c13', fontSize: '1rem', color: 'var(--text-main)' }}>
+                <div style={{ padding: '20px', borderTop: '1px solid var(--border-color)', background: 'var(--bg-dark)', fontSize: '1rem', color: 'var(--text-main)' }}>
                   <ContenidosRenderer text={block.content} pyodide={pyodide} cargandoPyodide={cargandoPyodide} errorPyodide={errorPyodide} onRun={onRun} theme={theme} />
                 </div>
               </details>
             );
           case 'hr':
-            return <hr key={idx} style={{ borderColor: 'rgba(255,255,255,0.05)', margin: '20px 0' }} />;
+            return <hr key={idx} style={{ borderColor: 'var(--border-color)', margin: '20px 0' }} />;
           default:
             return null;
         }
@@ -1062,8 +1062,8 @@ function App() {
       <div className="contenedor-principal" style={{ display: 'flex', flexDirection: 'row', width: '100%', height: 'calc(100vh - 60px)' }}>
         
         {!pantallaCompleta && (
-          <aside style={{ width: '250px', background: 'var(--panel-bg)', borderRight: '1px solid #333', overflowY: 'auto', display: 'flex', flexDirection: 'column' }}>
-            <div style={{ padding: '20px', borderBottom: '1px solid #333' }}>
+          <aside style={{ width: '250px', background: 'var(--bg-panel)', borderRight: '1px solid var(--border-color)', overflowY: 'auto', display: 'flex', flexDirection: 'column' }}>
+            <div style={{ padding: '20px', borderBottom: '1px solid var(--border-color)' }}>
               <button
                 onClick={() => setVistaActual('dashboard')}
                 style={{ background: 'transparent', color: 'var(--neon-cyan)', border: 'none', cursor: 'pointer', fontWeight: 'bold' }}
@@ -1079,10 +1079,10 @@ function App() {
                   cursor: 'pointer',
                   background: preguntaActivaId === 'contenidos' ? 'rgba(0, 240, 255, 0.1)' : 'transparent',
                   borderLeft: preguntaActivaId === 'contenidos' ? '4px solid var(--neon-cyan)' : '4px solid transparent',
-                  color: preguntaActivaId === 'contenidos' ? 'white' : 'var(--text-muted)',
+                  color: preguntaActivaId === 'contenidos' ? 'var(--text-main)' : 'var(--text-muted)',
                   transition: 'all 0.2s',
                   marginBottom: '10px',
-                  borderBottom: '1px solid #333'
+                  borderBottom: '1px solid var(--border-color)'
                 }}
               >
                 📖 Contenidos
@@ -1096,7 +1096,7 @@ function App() {
                     cursor: 'pointer',
                     background: preguntaActivaId === p.id ? 'rgba(0, 240, 255, 0.1)' : 'transparent',
                     borderLeft: preguntaActivaId === p.id ? '4px solid var(--neon-cyan)' : '4px solid transparent',
-                    color: preguntaActivaId === p.id ? 'white' : 'var(--text-muted)',
+                    color: preguntaActivaId === p.id ? 'var(--text-main)' : 'var(--text-muted)',
                     transition: 'all 0.2s'
                   }}
                 >
@@ -1110,10 +1110,10 @@ function App() {
                   cursor: 'pointer',
                   background: preguntaActivaId === 'revisar' ? 'rgba(0, 240, 255, 0.1)' : 'transparent',
                   borderLeft: preguntaActivaId === 'revisar' ? '4px solid var(--neon-cyan)' : '4px solid transparent',
-                  color: preguntaActivaId === 'revisar' ? 'white' : 'var(--text-muted)',
+                  color: preguntaActivaId === 'revisar' ? 'var(--text-main)' : 'var(--text-muted)',
                   transition: 'all 0.2s',
                   marginTop: '10px',
-                  borderTop: '1px solid #333'
+                  borderTop: '1px solid var(--border-color)'
                 }}
               >
                 ≡ Revisar
@@ -1166,7 +1166,7 @@ function App() {
                 </div>
               )}
 
-              <div style={{ background: 'var(--bg-panel)', borderRadius: '10px', padding: '30px', border: '1px solid #333', lineHeight: '1.6', fontSize: '1.1rem', color: 'var(--text-main)' }}>
+              <div style={{ background: 'var(--bg-panel)', borderRadius: '10px', padding: '30px', border: '1px solid var(--border-color)', lineHeight: '1.6', fontSize: '1.1rem', color: 'var(--text-main)' }}>
                 <ContenidosRenderer 
                   text={evaluacionActual.contenido} 
                   pyodide={pyodide} 
@@ -1193,7 +1193,7 @@ function App() {
                   const puntajeObtenido = totalCasos > 0 ? Math.round((correctos / totalCasos) * 100) : 0;
                   
                   return (
-                    <div key={p.id} style={{ background: 'var(--bg-panel)', borderRadius: '10px', padding: '20px', border: '1px solid #333' }}>
+                    <div key={p.id} style={{ background: 'var(--bg-panel)', borderRadius: '10px', padding: '20px', border: '1px solid var(--border-color)' }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '15px' }}>
                         <div>
                           <h3 style={{ margin: 0, color: 'var(--text-main)' }}>{idx + 1}. {p.titulo}</h3>
@@ -1289,7 +1289,7 @@ function App() {
                 {pestanaActiva === 'materia' && evaluacionActual.contenido && (
                   <>
                     <h1 style={{ color: 'var(--text-main)', marginBottom: '20px' }}>Materia y Cuaderno de Apoyo</h1>
-                    <div style={{ background: 'var(--bg-panel)', borderRadius: '10px', padding: '20px', border: '1px solid #333', lineHeight: '1.6', fontSize: '1.1rem', color: 'var(--text-main)' }}>
+                    <div style={{ background: 'var(--bg-panel)', borderRadius: '10px', padding: '20px', border: '1px solid var(--border-color)', lineHeight: '1.6', fontSize: '1.1rem', color: 'var(--text-main)' }}>
                       <ContenidosRenderer 
                         text={evaluacionActual.contenido} 
                         pyodide={pyodide} 
@@ -1411,18 +1411,18 @@ function App() {
                               <h4 style={{ color: 'var(--text-main)', marginBottom: '10px' }}>Comparación de outputs</h4>
                               
                               {res && (res.estado === 'fallado' || res.estado === 'pasado') ? (
-                                <div style={{ display: 'flex', gap: '15px', background: 'rgba(255,255,255,0.02)', padding: '15px', borderRadius: '8px', border: '1px solid #333' }}>
+                                <div style={{ display: 'flex', gap: '15px', background: 'var(--bg-panel-hover)', padding: '15px', borderRadius: '8px', border: '1px solid var(--border-color)' }}>
                                   <div style={{ flex: 1, overflowX: 'auto' }}>
-                                    <span style={{color: '#8b8d98', display: 'block', marginBottom: '10px'}}>Output esperado</span>
-                                    <div className="test-case-box" style={{ background: 'rgba(0,0,0,0.5)', minHeight: '80px' }}>
+                                    <span style={{color: 'var(--text-muted)', display: 'block', marginBottom: '10px'}}>Output esperado</span>
+                                    <div className="test-case-box" style={{ background: 'var(--test-case-bg)', color: 'var(--test-case-text)', minHeight: '80px' }}>
                                       {res.estado === 'pasado' ? caso.output : (
                                         <DiffViewer oldValue={caso.output} newValue={res.obtenido !== "" ? res.obtenido : ""} mode="expected" />
                                       )}
                                     </div>
                                   </div>
                                   <div style={{ flex: 1, overflowX: 'auto' }}>
-                                    <span style={{color: '#8b8d98', display: 'block', marginBottom: '10px'}}>Tu output</span>
-                                    <div className="test-case-box" style={{ background: 'rgba(0,0,0,0.5)', minHeight: '80px' }}>
+                                    <span style={{color: 'var(--text-muted)', display: 'block', marginBottom: '10px'}}>Tu output</span>
+                                    <div className="test-case-box" style={{ background: 'var(--test-case-bg)', color: 'var(--test-case-text)', minHeight: '80px' }}>
                                       {res.estado === 'pasado' ? caso.output : (
                                         <DiffViewer oldValue={caso.output} newValue={res.obtenido !== "" ? res.obtenido : ""} mode="obtained" />
                                       )}
@@ -1430,27 +1430,27 @@ function App() {
                                   </div>
                                 </div>
                               ) : res && res.estado === 'error' ? (
-                                <div style={{ background: 'rgba(255,255,255,0.02)', padding: '15px', borderRadius: '8px', border: '1px solid #333' }}>
+                                <div style={{ background: 'var(--bg-panel-hover)', padding: '15px', borderRadius: '8px', border: '1px solid var(--border-color)' }}>
                                   <span style={{color: '#e74c3c', display: 'block', marginBottom: '10px'}}>Error</span>
-                                  <div className="test-case-box" style={{ color: '#e74c3c', background: 'rgba(0,0,0,0.5)', minHeight: '80px' }}>{res.error}</div>
+                                  <div className="test-case-box" style={{ color: '#e74c3c', background: 'var(--test-case-bg)', minHeight: '80px' }}>{res.error}</div>
                                 </div>
                               ) : res && res.estado === 'timeout' ? (
-                                <div style={{ background: 'rgba(255,255,255,0.02)', padding: '15px', borderRadius: '8px', border: '1px solid #333' }}>
+                                <div style={{ background: 'var(--bg-panel-hover)', padding: '15px', borderRadius: '8px', border: '1px solid var(--border-color)' }}>
                                   <span style={{color: '#9b59b6', display: 'block', marginBottom: '10px'}}>Timeout (Demasiado lento)</span>
-                                  <div className="test-case-box" style={{ color: '#9b59b6', background: 'rgba(0,0,0,0.5)', minHeight: '80px' }}>
+                                  <div className="test-case-box" style={{ color: '#9b59b6', background: 'var(--test-case-bg)', minHeight: '80px' }}>
                                     El código tardó más de 1 segundo en ejecutarse. Esto suele ocurrir por un bucle infinito (while True) o por usar la función input() sin proporcionar la entrada correcta.
                                   </div>
                                 </div>
                               ) : (
-                                <div style={{ background: 'rgba(255,255,255,0.02)', padding: '15px', borderRadius: '8px', border: '1px solid #333' }}>
+                                <div style={{ background: 'var(--bg-panel-hover)', padding: '15px', borderRadius: '8px', border: '1px solid var(--border-color)' }}>
                                   <div style={{ display: 'flex', gap: '15px' }}>
                                     <div style={{ flex: 1, overflowX: 'auto' }}>
-                                      <span style={{color: '#8b8d98', display: 'block', marginBottom: '10px'}}>Output esperado</span>
-                                      <div className="test-case-box" style={{ background: 'rgba(0,0,0,0.5)', minHeight: '80px' }}>{caso.output}</div>
+                                      <span style={{color: 'var(--text-muted)', display: 'block', marginBottom: '10px'}}>Output esperado</span>
+                                      <div className="test-case-box" style={{ background: 'var(--test-case-bg)', color: 'var(--test-case-text)', minHeight: '80px' }}>{caso.output}</div>
                                     </div>
                                     <div style={{ flex: 1, overflowX: 'auto' }}>
-                                      <span style={{color: '#8b8d98', display: 'block', marginBottom: '10px'}}>Tu output</span>
-                                      <div className="test-case-box" style={{ background: 'rgba(0,0,0,0.5)', minHeight: '80px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#555' }}>
+                                      <span style={{color: 'var(--text-muted)', display: 'block', marginBottom: '10px'}}>Tu output</span>
+                                      <div className="test-case-box" style={{ background: 'var(--test-case-bg)', minHeight: '80px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--text-muted)' }}>
                                         (Ejecuta tu código)
                                       </div>
                                     </div>
@@ -1459,7 +1459,7 @@ function App() {
                               )}
 
                               <h4 style={{ color: 'var(--text-main)', marginTop: '20px', marginBottom: '10px' }}>Input</h4>
-                              <div className="test-case-box" style={{ background: 'rgba(255,255,255,0.02)', border: '1px solid #333' }}>{caso.input || "(Vacío)"}</div>
+                              <div className="test-case-box" style={{ background: 'var(--bg-panel-hover)', border: '1px solid var(--border-color)' }}>{caso.input || "(Vacío)"}</div>
                             </div>
                           );
                         })()}
@@ -1474,10 +1474,10 @@ function App() {
                     <p style={{ marginBottom: '15px', color: 'var(--text-muted)', fontSize: '0.9rem' }}>
                       Estos archivos se encuentran en el mismo directorio que tu solución y pueden ser importados en tu código.
                     </p>
-                    <div style={{ display: 'flex', flexGrow: 1, border: '1px solid #333', borderRadius: '8px', overflow: 'hidden', minHeight: '300px' }}>
+                    <div style={{ display: 'flex', flexGrow: 1, border: '1px solid var(--border-color)', borderRadius: '8px', overflow: 'hidden', minHeight: '300px' }}>
                       {/* Sidebar explorer */}
-                      <div style={{ width: '180px', background: 'rgba(0,0,0,0.2)', borderRight: '1px solid #333', display: 'flex', flexDirection: 'column', flexShrink: 0 }}>
-                        <div style={{ padding: '10px', fontSize: '0.8rem', textTransform: 'uppercase', color: 'var(--text-muted)', borderBottom: '1px solid #333', fontWeight: 'bold' }}>
+                      <div style={{ width: '180px', background: 'var(--bg-dark)', borderRight: '1px solid var(--border-color)', display: 'flex', flexDirection: 'column', flexShrink: 0 }}>
+                        <div style={{ padding: '10px', fontSize: '0.8rem', textTransform: 'uppercase', color: 'var(--text-muted)', borderBottom: '1px solid var(--border-color)', fontWeight: 'bold' }}>
                           📂 Archivos
                         </div>
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '2px', padding: '5px', overflowY: 'auto' }}>
@@ -1488,8 +1488,8 @@ function App() {
                               style={{
                                 padding: '8px 10px',
                                 textAlign: 'left',
-                                background: archivoSoporteActivoIdx === idx ? 'rgba(0, 240, 255, 0.1)' : 'transparent',
-                                color: archivoSoporteActivoIdx === idx ? 'white' : 'var(--text-muted)',
+                                background: archivoSoporteActivoIdx === idx ? 'var(--active-tab-bg)' : 'transparent',
+                                color: archivoSoporteActivoIdx === idx ? 'var(--neon-cyan)' : 'var(--text-muted)',
                                 border: 'none',
                                 borderRadius: '4px',
                                 cursor: 'pointer',
@@ -1508,7 +1508,7 @@ function App() {
                         </div>
                       </div>
                       {/* Read-only Monaco Editor */}
-                      <div style={{ flexGrow: 1, position: 'relative', height: '100%', background: '#1e1e1e' }}>
+                      <div style={{ flexGrow: 1, position: 'relative', height: '100%', background: 'var(--editor-bg)' }}>
                         <Editor
                           key={`${preguntaActivaId}-${archivoSoporteActivoIdx}`}
                           height="100%"
@@ -1551,8 +1551,8 @@ function App() {
                     </button>
                     
                     {consolaActual && consolaActual !== 'Esperando ejecución...' && (
-                      <div style={{ background: 'rgba(0,0,0,0.5)', padding: '15px', borderRadius: '8px', border: '1px solid #333', fontFamily: 'monospace', color: '#00f0ff', whiteSpace: 'pre-wrap', overflowY: 'auto' }}>
-                        <span style={{color: '#8b8d98', display: 'block', marginBottom: '10px'}}>Output de Consola:</span>
+                      <div style={{ background: 'var(--test-case-bg)', padding: '15px', borderRadius: '8px', border: '1px solid var(--border-color)', fontFamily: 'monospace', color: '#00f0ff', whiteSpace: 'pre-wrap', overflowY: 'auto' }}>
+                        <span style={{color: 'var(--text-muted)', display: 'block', marginBottom: '10px'}}>Output de Consola:</span>
                         {consolaActual}
                       </div>
                     )}
@@ -1562,15 +1562,15 @@ function App() {
             </section>
           )}
 
-          <section className="panel-editor" style={{ width: pantallaCompleta ? '100%' : '50%', flexBasis: pantallaCompleta ? '100%' : '50%', flexGrow: 1, flexShrink: 0, display: 'flex', flexDirection: 'column', borderLeft: pantallaCompleta ? 'none' : '1px solid #333', minWidth: 0 }}>
-            <div className="editor-tab" style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: '#1e1e1e', padding: '10px 20px', borderBottom: '1px solid #333'}}>
-              <span style={{ color: 'white', fontWeight: 'bold' }}>{preguntaActual?.nombre_archivo || 'code.py'} - Editor</span>
+          <section className="panel-editor" style={{ width: pantallaCompleta ? '100%' : '50%', flexBasis: pantallaCompleta ? '100%' : '50%', flexGrow: 1, flexShrink: 0, display: 'flex', flexDirection: 'column', borderLeft: pantallaCompleta ? 'none' : '1px solid var(--border-color)', minWidth: 0 }}>
+            <div className="editor-tab" style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: 'var(--bg-panel)', padding: '10px 20px', borderBottom: '1px solid var(--border-color)'}}>
+              <span style={{ color: 'var(--text-main)', fontWeight: 'bold' }}>{preguntaActual?.nombre_archivo || 'code.py'} - Editor</span>
               
               <div style={{ display: 'flex', gap: '10px' }}>
                 <button 
                   onClick={() => setPantallaCompleta(!pantallaCompleta)}
                   style={{
-                    background: 'transparent', color: '#8b8d98', border: '1px solid #8b8d98', 
+                    background: 'transparent', color: 'var(--text-muted)', border: '1px solid var(--border-color)', 
                     padding: '8px 15px', borderRadius: '5px', cursor: 'pointer', transition: 'all 0.2s'
                   }}
                   title="Pantalla Completa"
@@ -1665,7 +1665,7 @@ function App() {
               onClick={() => setMenuCuentaAbierto(!menuCuentaAbierto)}
               style={{
                 display: 'flex', alignItems: 'center', gap: '10px', cursor: 'pointer',
-                background: 'rgba(255, 255, 255, 0.05)', padding: '5px 15px', borderRadius: '20px',
+                background: 'var(--bg-panel-hover)', padding: '5px 15px', borderRadius: '20px',
                 border: '1px solid var(--neon-cyan)', transition: 'all 0.3s'
               }}
             >
@@ -1676,19 +1676,19 @@ function App() {
                   {usuarioActual.name ? usuarioActual.name.charAt(0).toUpperCase() : 'U'}
                 </div>
               )}
-              <span style={{ color: 'white', fontWeight: 'bold' }}>{usuarioActual.name || 'Usuario'}</span>
+              <span style={{ color: 'var(--text-main)', fontWeight: 'bold' }}>{usuarioActual.name || 'Usuario'}</span>
               <span style={{ color: 'var(--neon-cyan)', fontSize: '0.8rem' }}>▼</span>
             </div>
             
             {menuCuentaAbierto && (
               <div style={{
                 position: 'absolute', top: '100%', right: '0', marginTop: '10px',
-                background: '#161824', border: '1px solid #333', borderRadius: '10px',
+                background: 'var(--bg-panel)', border: '1px solid var(--border-color)', borderRadius: '10px',
                 boxShadow: '0 5px 20px rgba(0,0,0,0.5)', minWidth: '200px', zIndex: 1000,
                 overflow: 'hidden'
               }}>
-                <div style={{ padding: '15px', borderBottom: '1px solid #333' }}>
-                  <p style={{ margin: '0 0 5px 0', fontWeight: 'bold', color: 'white' }}>{usuarioActual.name}</p>
+                <div style={{ padding: '15px', borderBottom: '1px solid var(--border-color)' }}>
+                  <p style={{ margin: '0 0 5px 0', fontWeight: 'bold', color: 'var(--text-main)' }}>{usuarioActual.name}</p>
                   <p style={{ margin: 0, fontSize: '0.85rem', color: 'var(--text-muted)', wordBreak: 'break-all' }}>{usuarioActual.email}</p>
                 </div>
                 <button 
@@ -1725,7 +1725,7 @@ function App() {
         usuarioActual={usuarioActual}
       />
       
-      <SandboxTerminal abierto={sandboxAbierto} onClose={() => setSandboxAbierto(false)} />
+      <SandboxTerminal abierto={sandboxAbierto} onClose={() => setSandboxAbierto(false)} theme={theme} />
 
       <HistorialModal 
         historialAbierto={historialAbierto} setHistorialAbierto={setHistorialAbierto}
