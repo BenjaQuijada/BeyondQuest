@@ -19,26 +19,58 @@
   --active-tab-bg: rgba(189, 0, 255, 0.1);
   --shadow-color: rgba(189, 0, 255, 0.2);
   --modal-header-bg: #161824;
+
+  /* Content Callouts: Default Dark Theme (almost transparent/glow) */
+  --callout-tip-bg: rgba(0, 240, 255, 0.02);
+  --callout-tip-border: var(--neon-cyan);
+  --callout-tip-text: var(--neon-cyan);
+
+  --callout-warn-bg: rgba(243, 156, 18, 0.02);
+  --callout-warn-border: #f39c12;
+  --callout-warn-text: #f39c12;
+
+  --callout-sci-bg: rgba(188, 19, 254, 0.02);
+  --callout-sci-border: var(--neon-purple);
+  --callout-sci-text: var(--neon-purple);
+
+  --callout-quote-bg: rgba(255, 255, 255, 0.01);
+  --callout-quote-border: #555;
 }
 
 body.light-mode {
-  --bg-dark: #f5f6f9;
-  --bg-panel: #ffffff;
-  --neon-cyan: #0088cc;
-  --neon-purple: #9b00e8;
-  --neon-green: #10b981;
-  --text-main: #181922;
-  --text-muted: #626575;
-  --border-color: rgba(0, 0, 0, 0.08);
-  --bg-panel-hover: rgba(0, 0, 0, 0.03);
-  --bg-dark-transparent: rgba(245, 246, 249, 0.85);
-  --test-case-bg: #eef1f6;
-  --test-case-text: #181922;
-  --editor-bg: #fdfdfd;
-  --input-bg: #f0f1f4;
-  --active-tab-bg: rgba(155, 0, 232, 0.08);
-  --shadow-color: rgba(155, 0, 232, 0.15);
-  --modal-header-bg: #f9fafb;
+  --bg-dark: #f8fafc; /* Slate-50 page background */
+  --bg-panel: #ffffff; /* Crisp white panels and cards */
+  --text-main: #0f172a; /* Slate-900 high contrast dark charcoal */
+  --text-muted: #475569; /* Slate-600 secondary details text */
+  --neon-cyan: #3b82f6; /* Slate clean blue accent */
+  --neon-purple: #4f46e5; /* Slate clean indigo accent */
+  --neon-green: #10b981; /* Slate clean emerald accent */
+  --border-color: #e2e8f0; /* Slate-200 premium borders */
+  --bg-panel-hover: #f1f5f9; /* Slate-100 hovers */
+  --bg-dark-transparent: rgba(248, 250, 252, 0.85); /* Transparent blur overlay */
+  --test-case-bg: #f1f5f9; /* Slate-100 opaque console backgrounds */
+  --test-case-text: #0f172a; /* High contrast terminal text */
+  --editor-bg: #ffffff; /* Bright white workspace code editor */
+  --input-bg: #f8fafc; /* Slate-50 light inputs */
+  --active-tab-bg: #eef2ff; /* Indigo-50 active navigation tabs */
+  --shadow-color: rgba(79, 70, 229, 0.06); /* Extremely soft elegant shadows */
+  --modal-header-bg: #f8fafc; /* Slate-50 modals */
+
+  /* Content Callouts: Opaque high-contrast pastels */
+  --callout-tip-bg: #f0fdfa; /* Teal-50 pastel */
+  --callout-tip-border: #0d9488; /* Teal-600 */
+  --callout-tip-text: #0f766e; /* Teal-700 */
+
+  --callout-warn-bg: #fffbeb; /* Amber-50 pastel */
+  --callout-warn-border: #d97706; /* Amber-600 */
+  --callout-warn-text: #b45309; /* Amber-700 */
+
+  --callout-sci-bg: #faf5ff; /* Purple-50 pastel */
+  --callout-sci-border: #7c3aed; /* Purple-600 */
+  --callout-sci-text: #6d28d9; /* Purple-700 */
+
+  --callout-quote-bg: #f8fafc; /* Slate-50 quote */
+  --callout-quote-border: #cbd5e1; /* Slate-300 */
 }
 
 * {

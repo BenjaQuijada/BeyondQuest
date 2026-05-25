@@ -438,9 +438,8 @@ const ContenidosRenderer = ({ text, pyodide, cargandoPyodide, errorPyodide, onRu
             if (block.calloutType === 'tip') {
               return (
                 <div key={idx} style={{
-                  borderLeft: '4px solid var(--neon-cyan)',
-                  background: 'rgba(0, 240, 255, 0.02)',
-                  boxShadow: 'inset 0 0 10px rgba(0, 240, 255, 0.05)',
+                  borderLeft: '4px solid var(--callout-tip-border)',
+                  background: 'var(--callout-tip-bg)',
                   padding: '15px 20px',
                   borderRadius: '4px',
                   margin: '15px 0',
@@ -450,7 +449,7 @@ const ContenidosRenderer = ({ text, pyodide, cargandoPyodide, errorPyodide, onRu
                 }}>
                   <span style={{ fontSize: '1.4rem' }}>💡</span>
                   <div>
-                    <strong style={{ display: 'block', color: 'var(--neon-cyan)', marginBottom: '5px', textTransform: 'uppercase', fontSize: '0.75rem', letterSpacing: '1px', fontWeight: 'bold' }}>Pistas y Buenas Prácticas</strong>
+                    <strong style={{ display: 'block', color: 'var(--callout-tip-text)', marginBottom: '5px', textTransform: 'uppercase', fontSize: '0.75rem', letterSpacing: '1px', fontWeight: 'bold' }}>Pistas y Buenas Prácticas</strong>
                     <div style={{ margin: 0, fontSize: '0.98rem', color: 'var(--text-main)', lineHeight: '1.5' }}>{renderInlineText(block.content)}</div>
                   </div>
                 </div>
@@ -459,9 +458,8 @@ const ContenidosRenderer = ({ text, pyodide, cargandoPyodide, errorPyodide, onRu
             if (block.calloutType === 'warning') {
               return (
                 <div key={idx} style={{
-                  borderLeft: '4px solid #f39c12',
-                  background: 'rgba(243, 156, 18, 0.02)',
-                  boxShadow: 'inset 0 0 10px rgba(243, 156, 18, 0.05)',
+                  borderLeft: '4px solid var(--callout-warn-border)',
+                  background: 'var(--callout-warn-bg)',
                   padding: '15px 20px',
                   borderRadius: '4px',
                   margin: '15px 0',
@@ -471,7 +469,7 @@ const ContenidosRenderer = ({ text, pyodide, cargandoPyodide, errorPyodide, onRu
                 }}>
                   <span style={{ fontSize: '1.4rem' }}>⚠️</span>
                   <div>
-                    <strong style={{ display: 'block', color: '#f39c12', marginBottom: '5px', textTransform: 'uppercase', fontSize: '0.75rem', letterSpacing: '1px', fontWeight: 'bold' }}>Casos de Borde y Alertas</strong>
+                    <strong style={{ display: 'block', color: 'var(--callout-warn-text)', marginBottom: '5px', textTransform: 'uppercase', fontSize: '0.75rem', letterSpacing: '1px', fontWeight: 'bold' }}>Casos de Borde y Alertas</strong>
                     <div style={{ margin: 0, fontSize: '0.98rem', color: 'var(--text-main)', lineHeight: '1.5' }}>{renderInlineText(block.content)}</div>
                   </div>
                 </div>
@@ -480,9 +478,8 @@ const ContenidosRenderer = ({ text, pyodide, cargandoPyodide, errorPyodide, onRu
             if (block.calloutType === 'science') {
               return (
                 <div key={idx} style={{
-                  borderLeft: '4px solid var(--neon-purple)',
-                  background: 'rgba(188, 19, 254, 0.02)',
-                  boxShadow: 'inset 0 0 10px rgba(188, 19, 254, 0.05)',
+                  borderLeft: '4px solid var(--callout-sci-border)',
+                  background: 'var(--callout-sci-bg)',
                   padding: '15px 20px',
                   borderRadius: '4px',
                   margin: '15px 0',
@@ -492,14 +489,14 @@ const ContenidosRenderer = ({ text, pyodide, cargandoPyodide, errorPyodide, onRu
                 }}>
                   <span style={{ fontSize: '1.4rem' }}>🧪</span>
                   <div>
-                    <strong style={{ display: 'block', color: 'var(--neon-purple)', marginBottom: '5px', textTransform: 'uppercase', fontSize: '0.75rem', letterSpacing: '1px', fontWeight: 'bold' }}>Explicación Científica Profunda</strong>
+                    <strong style={{ display: 'block', color: 'var(--callout-sci-text)', marginBottom: '5px', textTransform: 'uppercase', fontSize: '0.75rem', letterSpacing: '1px', fontWeight: 'bold' }}>Explicación Científica Profunda</strong>
                     <div style={{ margin: 0, fontSize: '0.98rem', color: 'var(--text-main)', lineHeight: '1.5' }}>{renderInlineText(block.content)}</div>
                   </div>
                 </div>
               );
             }
             return (
-              <blockquote key={idx} style={{ borderLeft: '4px solid #555', padding: '10px 20px', margin: '15px 0', background: 'rgba(255, 255, 255, 0.01)', color: 'var(--text-muted)', fontStyle: 'italic' }}>
+              <blockquote key={idx} style={{ borderLeft: '4px solid var(--callout-quote-border)', padding: '10px 20px', margin: '15px 0', background: 'var(--callout-quote-bg)', color: 'var(--text-muted)', fontStyle: 'italic' }}>
                 {renderInlineText(block.content)}
               </blockquote>
             );
