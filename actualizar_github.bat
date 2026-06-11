@@ -7,7 +7,7 @@ echo.
 echo ========================================
 echo Subiendo FRONTEND...
 echo ========================================
-cd frontend
+cd beyondquest-frontend
 git add .
 git commit -m "%msg%"
 git push
@@ -17,10 +17,10 @@ echo.
 echo ========================================
 echo Subiendo BACKEND...
 echo ========================================
-cd backend
+cd beyondquest-backend
 git add .
 git commit -m "%msg%"
-git push origin main:master
+git push
 cd ..
 
 echo.
