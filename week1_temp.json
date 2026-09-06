@@ -1,0 +1,252 @@
+{
+  "titulo": "Semana 1: Introducción a OOP y Archivos",
+  "tipo": "Sets",
+  "contenido": "\n# Semana 1: Fundamentos y Arquitectura Orbital Avanzada\n\nBienvenido a tu primera semana de entrenamiento en BeyondQuest. Para sobrevivir en los sistemas estelares, necesitas dominar no solo la sintaxis básica, sino también el pensamiento estructurado, la Programación Orientada a Objetos (OOP) y la persistencia de datos.\n\nA continuación, encontrarás un manual exhaustivo que cubre desde cero todos los conceptos necesarios para superar las pruebas de esta semana. Lee cada sección con cuidado.\n\n---\n\n## 1. Tipos de Datos y Operaciones Básicas\n\nToda la información del universo puede reducirse a tipos de datos fundamentales. En Python, contamos con los siguientes:\n\n### Tipos Primitivos\n- **Enteros (`int`)**: Números sin parte decimal. Sirven para contar naves o misiles. Ejemplo: `cantidad = 5`.\n- **Flotantes (`float`)**: Números con decimales. Útiles para cálculos de trayectoria. Ejemplo: `pi = 3.14159`.\n- **Cadenas de texto (`str`)**: Para almacenar nombres o mensajes. Se encierran en comillas simples o dobles. Ejemplo: `nombre = \"Apolo\"`.\n- **Booleanos (`bool`)**: Verdadero o Falso. Deciden estados lógicos. Ejemplo: `motor_encendido = True`.\n\n### Estructuras de Datos Avanzadas\nPara almacenar conjuntos de información, utilizamos:\n\n#### 1. Listas (`list`)\nColecciones mutables y ordenadas de elementos. Permiten agregar, modificar y eliminar datos.\n\n```python\nnaves = [\"Apolo\", \"Viper\", \"Ghost\"]\nnaves.append(\"X-Wing\") # Agrega al final\nprint(naves[0]) # Output: Apolo\n```\n\n#### 2. Tuplas (`tuple`)\nColecciones **inmutables** y ordenadas. Una vez creadas, no se pueden modificar. Son más rápidas y seguras cuando sabes que la información no debe cambiar (como las coordenadas de un planeta).\n\n```python\ncoordenadas = (45.5, -12.3, 89.0)\n# coordenadas[0] = 50.0  <- Esto daría un TypeError\n```\n\n#### 3. Diccionarios (`dict`)\nAlmacenan información en pares **clave-valor**. Son extremadamente útiles para mapear propiedades de una entidad, como los atributos de una nave.\n\n```python\nnave = {\n    \"nombre\": \"Apolo\",\n    \"tipo\": \"Explorador\",\n    \"energia\": 100\n}\n\nprint(nave[\"nombre\"]) # Output: Apolo\nnave[\"energia\"] -= 10 # Modificando el valor\n```\n\n> [!TIP]\n> Los diccionarios son geniales para agrupar datos, pero si además necesitas que esos datos realicen **acciones** (comportamientos), los diccionarios se quedan cortos. Ahí es donde entra la Programación Orientada a Objetos.\n\n---\n\n## 2. Funciones: Automatizando Procedimientos\n\nCuando repites un bloque de código muchas veces, lo ideal es empaquetarlo en una **función**. Las funciones pueden recibir datos de entrada (parámetros) y devolver un resultado (retorno).\n\n```python\ndef calcular_combustible(distancia, peso):\n    consumo = distancia * peso * 0.5\n    return consumo\n\ncombustible_necesario = calcular_combustible(100, 2)\n```\n\n### Parámetros por Defecto\nPython permite asignar un valor por defecto a un parámetro. Si al llamar la función no proporcionas ese dato, usará el valor predeterminado.\n\n```python\ndef configurar_motor(potencia, tipo=\"Combustión\"):\n    print(f\"Motor {tipo} configurado al {potencia}%\")\n\nconfigurar_motor(80) # Usa \"Combustión\" por defecto\nconfigurar_motor(100, \"Antimateria\") # Sobrescribe el valor por defecto\n```\n\n---\n\n## 3. El Salto a Clases y Objetos (OOP)\n\nLa Programación Orientada a Objetos nos permite crear \"moldes\" (Clases) a partir de los cuales construimos entidades individuales (Objetos o Instancias). Los objetos agrupan **estado** (atributos/variables) y **comportamiento** (métodos/funciones).\n\n### La Clase y el Constructor `__init__`\nPara definir un molde, usamos la palabra clave `class`. El método `__init__` (rodeado por doble guion bajo) es el **constructor**, la función que se ejecuta automáticamente cuando \"nace\" un objeto.\n\n```python\nclass Droide:\n    def __init__(self, modelo):\n        self.modelo = modelo\n        self.bateria = 100\n        \n# Creando instancias (objetos)\nr2 = Droide(\"Astromecánico\")\nprint(r2.modelo) # Output: Astromecánico\nprint(r2.bateria) # Output: 100\n```\n\n> [!SCIENCE]\n> **El parámetro `self`:** Hace referencia a la *instancia actual* que se está creando o utilizando. Es la forma en la que el objeto se \"apunta a sí mismo\" para acceder a sus propios atributos (`self.modelo`) y métodos. Siempre debe ser el primer parámetro en los métodos de una clase.\n\n---\n\n## 4. Variables de Clase vs Variables de Instancia\n\n- **Variables de Instancia:** Definidas dentro de métodos (usualmente `__init__`) y precedidas por `self.`. Son únicas y exclusivas para cada objeto. Si modificas la `self.energia` de una nave, no afecta a la energía de las demás.\n- **Variables de Clase:** Se definen directamente bajo la declaración `class`, fuera de cualquier método. **Son compartidas por TODAS las instancias de esa clase**.\n\n```python\nclass EstacionEspacial:\n    estaciones_construidas = 0 # Variable de CLASE (Compartida)\n    \n    def __init__(self, nombre):\n        self.nombre = nombre # Variable de INSTANCIA (Única por objeto)\n        EstacionEspacial.estaciones_construidas += 1\n```\n\n<details>\n<summary>💡 ¿Cómo acceder a la variable de clase? (Haz clic aquí para expandir)</summary>\nPuedes acceder usando el nombre de la clase misma (ej. `EstacionEspacial.estaciones_construidas`) o mediante la instancia (ej. `mi_estacion.estaciones_construidas`), pero para modificarla de forma global siempre usa el nombre de la clase.\n</details>\n\n---\n\n## 5. Escudos Arriba: Encapsulamiento\n\nEn programación, no queremos que otros programadores (o nosotros mismos por error) modifiquen directamente variables críticas. Por ejemplo, nadie debería hacer `nave.energia = 9999` saltándose las reglas del juego.\n\n### La Convención del Guion Bajo (`_`)\nA diferencia de lenguajes como Java o C++, Python no tiene variables \"estrictamente privadas\" a nivel de compilador. En su lugar, usamos el **encapsulamiento por convención**: Si nombras a un atributo con un guion bajo inicial (ej. `_energia`), le estás gritando al mundo: *\"Este atributo es de uso interno, no lo toques desde afuera\"*.\n\nPara interactuar de forma segura con estos atributos protegidos, creamos **métodos**.\n\n```python\nclass Bateria:\n    def __init__(self):\n        self._carga = 0  # Atributo \"protegido\"\n        \n    def recargar(self, cantidad):\n        self._carga += cantidad\n        if self._carga > 100:\n            self._carga = 100\n            \n    def obtener_carga(self):\n        return self._carga\n```\n\n> [!WARNING]\n> Recuerda: En Python, el guion bajo `_` es una **convención**. No prohíbe el acceso a nivel de máquina, pero usar directamente `mi_objeto._carga` fuera de la clase es una pésima práctica (bad smell).\n\n---\n\n## 6. Persistencia de Datos y Manejo de Archivos (I/O)\n\nAl apagar el programa, toda la memoria RAM se limpia y tus objetos desaparecen. Para evitarlo, escribimos información en el disco duro.\n\nPython provee la función `open(ruta, modo)` para trabajar con archivos:\n- Modo `'r'` (Read): Solo lectura (falla si el archivo no existe).\n- Modo `'w'` (Write): Escribe desde cero. **Sobrescribe** todo el archivo, borrando el contenido anterior.\n- Modo `'a'` (Append): Agrega contenido al final del archivo sin borrar lo que ya existía.\n\n### Context Managers (`with`)\nSiempre debes cerrar un archivo después de abrirlo (`archivo.close()`). Para evitar olvidar esto, Python tiene el bloque `with`. Cuando el bloque de código dentro del `with` termina (por éxito o por error), Python cierra el archivo automáticamente.\n\n```python\n# Modo Write (sobrescribe)\nwith open(\"reporte.txt\", \"w\") as archivo:\n    archivo.write(\"Este es un nuevo reporte.\\n\")\n\n# Modo Append (agrega al final)\nwith open(\"reporte.txt\", \"a\") as archivo:\n    archivo.write(\"Agregando una nueva línea.\\n\")\n```\n\nNota: Es muy importante incluir saltos de línea explícitos (`\\n`) al escribir, ya que `write()` no los agrega por ti.\n",
+  "preguntas": [
+    {
+      "id": 1,
+      "titulo": "1. El Primer Paso: Diccionarios y Funciones",
+      "objetivo": "Crea una función llamada `construir_nave(nombre, tipo='Explorador')`. Esta función debe devolver un diccionario con tres claves: `'nombre'`, `'tipo'`, y `'energia'`. El valor de `'energia'` debe ser siempre `100` al crear la nave.",
+      "nombre_archivo": "main.py",
+      "soporte": [],
+      "casos_prueba": [
+        {
+          "input": "print(construir_nave('Apolo'))",
+          "output": "{'nombre': 'Apolo', 'tipo': 'Explorador', 'energia': 100}"
+        },
+        {
+          "input": "print(construir_nave('Viper', 'Caza'))",
+          "output": "{'nombre': 'Viper', 'tipo': 'Caza', 'energia': 100}"
+        },
+        {
+          "input": "print(construir_nave('Voyager'))",
+          "output": "{'nombre': 'Voyager', 'tipo': 'Explorador', 'energia': 100}"
+        },
+        {
+          "input": "print(construir_nave('Death Star', 'Destructor'))",
+          "output": "{'nombre': 'Death Star', 'tipo': 'Destructor', 'energia': 100}"
+        },
+        {
+          "input": "print(construir_nave('X-Wing', 'Caza Estelar'))",
+          "output": "{'nombre': 'X-Wing', 'tipo': 'Caza Estelar', 'energia': 100}"
+        },
+        {
+          "input": "print(construir_nave('', ''))",
+          "output": "{'nombre': '', 'tipo': '', 'energia': 100}"
+        },
+        {
+          "input": "print(construir_nave('Alpha', 'Crucero'))",
+          "output": "{'nombre': 'Alpha', 'tipo': 'Crucero', 'energia': 100}"
+        },
+        {
+          "input": "print(construir_nave('Beta'))",
+          "output": "{'nombre': 'Beta', 'tipo': 'Explorador', 'energia': 100}"
+        },
+        {
+          "input": "print(construir_nave('Gamma', tipo='Carguero'))",
+          "output": "{'nombre': 'Gamma', 'tipo': 'Carguero', 'energia': 100}"
+        },
+        {
+          "input": "print(construir_nave(tipo='Interceptor', nombre='Delta'))",
+          "output": "{'nombre': 'Delta', 'tipo': 'Interceptor', 'energia': 100}"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "titulo": "2. Transición a Objetos: Tu primera Clase",
+      "objetivo": "Transforma el diseño anterior en una clase. Define la clase `Nave`. Implementa su método `__init__(self, nombre, tipo='Explorador')`. Dentro del método, asigna los atributos `self.nombre`, `self.tipo` y `self.energia` (siempre inicializada en 100).",
+      "nombre_archivo": "main.py",
+      "soporte": [],
+      "casos_prueba": [
+        {
+          "input": "n = Nave('Apolo'); print(n.nombre, n.tipo, n.energia)",
+          "output": "Apolo Explorador 100"
+        },
+        {
+          "input": "n = Nave('Viper', 'Caza'); print(n.nombre, n.tipo, n.energia)",
+          "output": "Viper Caza 100"
+        },
+        {
+          "input": "n = Nave('Voyager'); print(n.energia)",
+          "output": "100"
+        },
+        {
+          "input": "n = Nave('Ghost', 'Sigilo'); print(n.tipo)",
+          "output": "Sigilo"
+        },
+        {
+          "input": "n = Nave('Death Star', 'Destructor'); print(n.nombre)",
+          "output": "Death Star"
+        },
+        {
+          "input": "n = Nave('', ''); print(n.nombre == '', n.tipo == '', n.energia == 100)",
+          "output": "True True True"
+        },
+        {
+          "input": "n = Nave('Alpha'); print(n.__dict__)",
+          "output": "{'nombre': 'Alpha', 'tipo': 'Explorador', 'energia': 100}"
+        },
+        {
+          "input": "n = Nave('Beta', 'Carguero'); print(n.__dict__)",
+          "output": "{'nombre': 'Beta', 'tipo': 'Carguero', 'energia': 100}"
+        },
+        {
+          "input": "n = Nave('Gamma'); n.energia = 50; print(n.energia)",
+          "output": "50"
+        },
+        {
+          "input": "n = Nave('Delta', 'Caza'); print(isinstance(n, Nave))",
+          "output": "True"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "titulo": "3. Compartiendo información: Variables de Clase y Métodos",
+      "objetivo": "Modifica la clase `Nave`. Agrega una variable de clase llamada `naves_creadas` inicializada en `0`. Cada vez que se instancie una Nave (en el `__init__`), debes sumar 1 a esta variable (`Nave.naves_creadas += 1`). Además, crea el método `estado(self)` que retorne un string con el formato: `\"[nombre] ([tipo]) - Energía: [energia]\"`.",
+      "nombre_archivo": "main.py",
+      "soporte": [],
+      "casos_prueba": [
+        {
+          "input": "Nave.naves_creadas = 0; n1 = Nave('Apolo'); print(n1.estado())",
+          "output": "Apolo (Explorador) - Energía: 100"
+        },
+        {
+          "input": "Nave.naves_creadas = 0; n1 = Nave('Apolo'); n2 = Nave('Viper', 'Caza'); print(Nave.naves_creadas)",
+          "output": "2"
+        },
+        {
+          "input": "Nave.naves_creadas = 0; n = Nave('Ghost', 'Sigilo'); print(n.estado())",
+          "output": "Ghost (Sigilo) - Energía: 100"
+        },
+        {
+          "input": "Nave.naves_creadas = 0; n = Nave('X', 'Y'); print(n.estado())",
+          "output": "X (Y) - Energía: 100"
+        },
+        {
+          "input": "Nave.naves_creadas = 0; Nave('A'); Nave('B'); Nave('C'); print(Nave.naves_creadas)",
+          "output": "3"
+        },
+        {
+          "input": "Nave.naves_creadas = 0; n = Nave('Z'); n.energia = 50; print(n.estado())",
+          "output": "Z (Explorador) - Energía: 50"
+        },
+        {
+          "input": "Nave.naves_creadas = 0; print(Nave.naves_creadas)",
+          "output": "0"
+        },
+        {
+          "input": "Nave.naves_creadas = 0; n = Nave(''); print(n.estado())",
+          "output": " (Explorador) - Energía: 100"
+        },
+        {
+          "input": "Nave.naves_creadas = 0; n1=Nave('1'); n2=Nave('2'); print(n1.naves_creadas, n2.naves_creadas)",
+          "output": "2 2"
+        },
+        {
+          "input": "Nave.naves_creadas = 0; n = Nave('Test', 'Test'); print(type(n.estado()) == str)",
+          "output": "True"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "titulo": "4. Protegiendo la Nave: Encapsulamiento",
+      "objetivo": "Aseguremos la energía. Modifica `__init__` para que el atributo sea protegido: `self._energia`. El método `estado(self)` debe seguir funcionando igual, pero accediendo a `self._energia`. Crea un método `recargar_energia(self, cantidad)` que sume a `_energia` sin pasarse de `100`. Crea un método `recibir_dano(self, cantidad)` que reste a `_energia` sin bajar de `0`.",
+      "nombre_archivo": "main.py",
+      "soporte": [],
+      "casos_prueba": [
+        {
+          "input": "Nave.naves_creadas = 0; n = Nave('Apolo'); n.recibir_dano(30); print(n.estado())",
+          "output": "Apolo (Explorador) - Energía: 70"
+        },
+        {
+          "input": "Nave.naves_creadas = 0; n = Nave('Viper', 'Caza'); n.recibir_dano(120); print(n.estado())",
+          "output": "Viper (Caza) - Energía: 0"
+        },
+        {
+          "input": "Nave.naves_creadas = 0; n = Nave('Ghost'); n.recibir_dano(50); n.recargar_energia(20); print(n.estado())",
+          "output": "Ghost (Explorador) - Energía: 70"
+        },
+        {
+          "input": "Nave.naves_creadas = 0; n = Nave('Tank'); n.recargar_energia(50); print(n.estado())",
+          "output": "Tank (Explorador) - Energía: 100"
+        },
+        {
+          "input": "Nave.naves_creadas = 0; n = Nave('Fragile'); n.recibir_dano(100); print(n._energia)",
+          "output": "0"
+        },
+        {
+          "input": "Nave.naves_creadas = 0; n = Nave('Sturdy'); n.recibir_dano(0); n.recargar_energia(0); print(n._energia)",
+          "output": "100"
+        },
+        {
+          "input": "Nave.naves_creadas = 0; n = Nave('Odd'); n.recibir_dano(10); n.recargar_energia(200); print(n._energia)",
+          "output": "100"
+        },
+        {
+          "input": "Nave.naves_creadas = 0; n = Nave('Test'); n.recibir_dano(20); print(n.__dict__)",
+          "output": "{'nombre': 'Test', 'tipo': 'Explorador', '_energia': 80}"
+        },
+        {
+          "input": "Nave.naves_creadas = 0; n = Nave('X'); n.recibir_dano(99); print(n._energia)",
+          "output": "1"
+        },
+        {
+          "input": "Nave.naves_creadas = 0; n = Nave('Z'); n.recibir_dano(101); n.recibir_dano(50); print(n._energia)",
+          "output": "0"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "titulo": "5. Bitácora Espacial: I/O (Archivos)",
+      "objetivo": "Crea una función (fuera de la clase) llamada `registrar_bitacora(nave, ruta_archivo)`. Esta función debe usar `open` en modo `'a'` (append) para escribir el `estado()` de la nave seguido de un salto de línea (`\\n`) en el archivo indicado por `ruta_archivo`. Utiliza un bloque `with` para asegurar el cierre del archivo.",
+      "nombre_archivo": "main.py",
+      "soporte": [],
+      "casos_prueba": [
+        {
+          "input": "import os; n = Nave('Apolo'); registrar_bitacora(n, 'test.txt'); print(open('test.txt').read().strip()); os.remove('test.txt')",
+          "output": "Apolo (Explorador) - Energía: 100"
+        },
+        {
+          "input": "import os; n = Nave('Viper', 'Caza'); n.recibir_dano(50); registrar_bitacora(n, 'test2.txt'); print(open('test2.txt').read().strip()); os.remove('test2.txt')",
+          "output": "Viper (Caza) - Energía: 50"
+        },
+        {
+          "input": "import os; n1 = Nave('A'); n2 = Nave('B'); registrar_bitacora(n1, 'test3.txt'); registrar_bitacora(n2, 'test3.txt'); print(open('test3.txt').read().splitlines()); os.remove('test3.txt')",
+          "output": "['A (Explorador) - Energía: 100', 'B (Explorador) - Energía: 100']"
+        },
+        {
+          "input": "import os; n = Nave('X'); n.recibir_dano(100); registrar_bitacora(n, 'test4.txt'); print(open('test4.txt').read() == 'X (Explorador) - Energía: 0\\n'); os.remove('test4.txt')",
+          "output": "True"
+        },
+        {
+          "input": "import os; n = Nave('Y'); registrar_bitacora(n, 'temp_bit.log'); print('temp_bit.log' in os.listdir('.')); os.remove('temp_bit.log')",
+          "output": "True"
+        },
+        {
+          "input": "import os; n = Nave('Ghost'); n.recibir_dano(10); registrar_bitacora(n, 't5.txt'); print(open('t5.txt').read() == 'Ghost (Explorador) - Energía: 90\\n'); os.remove('t5.txt')",
+          "output": "True"
+        },
+        {
+          "input": "import os; n = Nave('Z'); registrar_bitacora(n, 't6.txt'); text = open('t6.txt').read(); print(text[-1] == '\\n'); os.remove('t6.txt')",
+          "output": "True"
+        },
+        {
+          "input": "import os; open('t7.txt', 'w').write('Inicio\\n'); n = Nave('A'); registrar_bitacora(n, 't7.txt'); print(open('t7.txt').read().splitlines()); os.remove('t7.txt')",
+          "output": "['Inicio', 'A (Explorador) - Energía: 100']"
+        },
+        {
+          "input": "import os; n = Nave('W'); registrar_bitacora(n, 't8.txt'); print(len(open('t8.txt').read().splitlines())); os.remove('t8.txt')",
+          "output": "1"
+        },
+        {
+          "input": "import os; n = Nave('M'); n.recibir_dano(1); registrar_bitacora(n, 't9.txt'); print('Energía: 99' in open('t9.txt').read()); os.remove('t9.txt')",
+          "output": "True"
+        }
+      ]
+    }
+  ]
+}
